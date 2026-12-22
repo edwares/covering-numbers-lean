@@ -1,0 +1,88 @@
+version: "v0.4"
+project:
+  name: "The covering number C(17,9,4) is 28"
+  description: >-
+    A family of nine-element subsets of seventeen points that covers every
+    four-element subset has at least 28 members. Lean verifies both this
+    lower bound and a covering with exactly 28 blocks. The lower bound
+    excludes a fourteen-row triple covering with eleven unique incidence
+    supports by analyzing repeated supports and pairs meeting five times.
+  authors: ["Eric Dwares"]
+  responsible_maintainers: ["Eric Dwares"]
+  license: "MIT"
+sources:
+  - title: "The covering number C(17,9,4) is 28"
+    type: paper
+    authors: ["Eric Dwares"]
+    id: "https://hexagonmath.org/2612.05816v1"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    note: "Same exact result. The minimum-degree argument is shared. The remaining lower-bound argument differs."
+  - title: "La Jolla Covering Repository"
+    type: other
+    authors: ["D. M. Gordon"]
+    contributors:
+      - name: "Rade Belic"
+        role: "Constructor of the 28-block covering, June 12, 1997"
+    id: "https://github.com/dmgordo/LJCR/blob/459bcaf247bd8d34610d946b0465864f7d4dfa37/coverings/coverdata.json#L42961-L42969"
+    relationship: formalizes
+    note: "Lean checks the block list for the upper bound."
+  - title: "Links of minimum degree and exact covering numbers"
+    authors: ["A. Gippini Requeijo"]
+    type: paper
+    id: "https://arxiv.org/abs/2610.31696v1"
+    relationship: background
+  - title: "Classification of fourteen-block triple coverings on 8q points"
+    authors: ["B. Seleznow"]
+    type: other
+    id: "https://cairn-commons.com/claims/C-143"
+    relationship: background
+    note: "The preprint cites the classification. The Lean development avoids assuming it."
+  - title: "The family C(2m,m,3) and attainment of the Schönheim bound 14"
+    authors: ["A. Zarco"]
+    type: other
+    id: "https://github.com/alejandrozarco/covering-numbers/blob/d6cf2d3e3c14ebf85084872ccfca6d72ec070ecb/family/FAMILY.md"
+    relationship: background
+related_formalizations:
+  - id: "https://github.com/edwares/leaps-in-bounds/blob/3bf71e7c13997b689292f058bc7330b3e2b2b778/formal/LeapsInBounds/Proofs/C1794.lean"
+    relationship: builds-on
+    note: "Same proof development as the contribution to PR 679. This distribution adds an explicit statement for comparison and exact attainment."
+  - id: "https://github.com/daniel-munro/leaps-in-bounds/blob/85d33939f3f76471a928050bd7bbcef44fa7804c/formal/LeapsInBounds/Statements/CoveringDesign.lean"
+    relationship: builds-on
+    note: "Daniel Munro's MIT-licensed covering-design definitions are included in the solution."
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B40"]
+status:
+  scope: "Both bounds, with no unproved literature dependencies. The Challenge file has the intentional Comparator placeholder."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "covering_17_9_4"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI ChatGPT and Codex"
+      tool_setup: "Lean 4, Mathlib and local scripts for proof development, audit and testing."
+      prompting_notes: "Eric Dwares selected the problem and directed the work. The agents developed the proof and supporting code."
+    - method: agent
+      framework: "OpenAI ChatGPT and Codex"
+      tool_setup: "Preparation of the explicit statement, build files, verification and documentation."
+  notes: "Primarily AI-generated. No claim of human verification or of priority."
+fidelity:
+  divergences: >-
+    The formal proof excludes eleven unique supports directly.
+    It does not establish the stronger eight-support statement used by the
+    paper or verify the programs in the computational supplement.
+review:
+  status: "self-assessed"
+  notes: >-
+    Lean build, axiom audit and local exported-proof checks.
+    An earlier AI-assisted review concerned the informal result.
+    No independent human review of the formalization is claimed.
