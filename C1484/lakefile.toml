@@ -1,0 +1,27 @@
+name = "C1484"
+defaultTargets = ["Solution"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "LeapsInBounds"
+globs = ["LeapsInBounds.+"]
+
+[[lean_lib]]
+name = "C1484"
+
+[[lean_lib]]
+name = "CoveringDesigns"
+globs = ["CoveringDesigns.+"]
+
+[[lean_lib]]
+name = "Exact"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

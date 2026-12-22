@@ -1,0 +1,10 @@
+[
+  {
+    "id": "covering-design-14-8-4-lower-24",
+    "statementModule": "LeapsInBounds.Statements.CoveringDesign",
+    "statement": "LeapsInBounds.CoveringDesign.LowerBound",
+    "args": [14, 8, 4, 24],
+    "proofModule": "LeapsInBounds.Proofs.C1484",
+    "theorem": "C1484.leaps_lower24"
+  }
+]
