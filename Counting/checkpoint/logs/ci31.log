@@ -1,0 +1,64 @@
+Leaving out 340 certificates for constants outside their family's range
+pending   covering-design-10-4-2-lower-9
+pending   covering-design-10-5-3-lower-17
+pending   covering-design-10-6-4-lower-20
+pending   covering-design-10-7-3-lower-6
+pending   covering-design-10-7-4-lower-10
+pending   covering-design-11-5-3-lower-20
+pending   covering-design-11-6-4-lower-32
+pending   covering-design-11-7-3-lower-8
+pending   covering-design-11-8-4-lower-9
+pending   covering-design-12-5-2-lower-9
+pending   covering-design-12-7-5-lower-55
+pending   covering-design-12-8-4-lower-12
+pending   covering-design-13-5-2-lower-10
+pending   covering-design-13-6-3-lower-20
+pending   covering-design-13-8-6-lower-90
+pending   covering-design-14-6-3-lower-24
+pending   covering-design-14-7-4-lower-40
+pending   covering-design-15-5-2-lower-13
+pending   covering-design-15-7-4-lower-52
+pending   covering-design-15-8-3-lower-13
+pending   covering-design-15-8-5-lower-75
+pending   covering-design-16-6-2-lower-10
+pending   covering-design-16-6-3-lower-35
+pending   covering-design-16-7-2-lower-8
+pending   covering-design-16-8-5-lower-104
+pending   covering-design-7-4-3-lower-12
+pending   covering-design-8-5-4-lower-20
+pending   covering-design-9-4-2-lower-8
+pending   covering-design-9-5-3-lower-12
+pending   covering-design-9-6-3-lower-7
+pending   covering-design-9-6-5-lower-30
+5646 certificates: 5494 verified, 121 attested, 31 awaiting verification
+new covering-design-7-4-3 lower bound: none -> 12
+new covering-design-8-5-4 lower bound: none -> 20
+new covering-design-9-4-2 lower bound: none -> 8
+new covering-design-9-5-3 lower bound: none -> 12
+new covering-design-9-6-3 lower bound: none -> 7
+new covering-design-9-6-5 lower bound: none -> 30
+new covering-design-10-4-2 lower bound: none -> 9
+new covering-design-10-5-3 lower bound: none -> 17
+new covering-design-10-6-4 lower bound: none -> 20
+new covering-design-10-7-3 lower bound: none -> 6
+new covering-design-10-7-4 lower bound: none -> 10
+new covering-design-11-5-3 lower bound: none -> 20
+new covering-design-11-6-4 lower bound: none -> 32
+new covering-design-11-7-3 lower bound: none -> 8
+new covering-design-11-8-4 lower bound: none -> 9
+new covering-design-12-5-2 lower bound: none -> 9
+new covering-design-12-7-5 lower bound: none -> 55
+new covering-design-12-8-4 lower bound: none -> 12
+new covering-design-13-5-2 lower bound: none -> 10
+new covering-design-13-6-3 lower bound: none -> 20
+new covering-design-13-8-6 lower bound: none -> 90
+new covering-design-14-6-3 lower bound: none -> 24
+new covering-design-14-7-4 lower bound: none -> 40
+new covering-design-15-5-2 lower bound: none -> 13
+new covering-design-15-7-4 lower bound: none -> 52
+new covering-design-15-8-3 lower bound: none -> 13
+new covering-design-15-8-5 lower bound: none -> 75
+new covering-design-16-6-2 lower bound: none -> 10
+new covering-design-16-6-3 lower bound: none -> 35
+new covering-design-16-7-2 lower bound: none -> 8
+new covering-design-16-8-5 lower bound: none -> 104

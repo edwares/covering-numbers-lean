@@ -1,0 +1,7 @@
+'LeapsInBounds.Proofs.CoveringDesignSeven.lower_12_6_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.CoveringDesignThirteen.lower_13_7_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.CoveringDesignSeven.lower_13_7_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.CoveringDesignSeven.lower_14_7_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.CoveringDesignThirteen.lower_14_8_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.CoveringDesignSeven.lower_14_8_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.CoveringDesignSeven.lower_15_8_4' depends on axioms: [propext, Classical.choice, Quot.sound]

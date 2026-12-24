@@ -1,0 +1,1977 @@
+diff --git a/certificates/covering-design/covering-design-10-4-2-lower-9.yml b/certificates/covering-design/covering-design-10-4-2-lower-9.yml
+new file mode 100644
+index 0000000..7e50703
+--- /dev/null
++++ b/certificates/covering-design/covering-design-10-4-2-lower-9.yml
+@@ -0,0 +1,14 @@
++constant: covering-design-10-4-2
++bound: lower
++value: 9
++kind: lean
++lean:
++  module: LeapsInBounds.Proofs.CoveringDesignTight
++  theorem: LeapsInBounds.Proofs.CoveringDesignTight.lower_10_4_2
++submitted_by: edwares
++date: 2026-12-22
++notes: >-
++  Here 10 = 3 × (4 − 1) + 1. At most 4 points can have degree three.
++  Counting incidences gives 4 times the number of blocks at least 4 × 10 −
++  4. OpenAI ChatGPT and Codex developed and formalized the argument by
++  counting how blocks through a point of minimum degree meet another block.
+diff --git a/certificates/covering-design/covering-design-10-6-4-lower-20.yml b/certificates/covering-design/covering-design-10-6-4-lower-20.yml
+new file mode 100644
+index 0000000..ff1fa7d
+--- /dev/null
++++ b/certificates/covering-design/covering-design-10-6-4-lower-20.yml
+@@ -0,0 +1,13 @@
++constant: covering-design-10-6-4
++bound: lower
++value: 20
++kind: lean
++lean:
++  module: LeapsInBounds.Proofs.CoveringDesignLinks
++  theorem: LeapsInBounds.Proofs.CoveringDesignLinks.lower_10_6_4
++submitted_by: edwares
++date: 2026-12-22
++notes: >-
++  Applying the point-deletion inequality from PR #621 to C(9,5,3) ≥ 12 gives
++  the ceiling of 10 × 12 / 6. OpenAI ChatGPT and Codex developed and
++  formalized the argument.
+diff --git a/certificates/covering-design/covering-design-10-7-3-lower-6.yml b/certificates/covering-design/covering-design-10-7-3-lower-6.yml
+new file mode 100644
+index 0000000..e02ced3
+--- /dev/null
++++ b/certificates/covering-design/covering-design-10-7-3-lower-6.yml
+@@ -0,0 +1,14 @@
++constant: covering-design-10-7-3
++bound: lower
++value: 6
++kind: lean
++lean:
++  module: LeapsInBounds.Proofs.CoveringDesignCentre
++  theorem: LeapsInBounds.Proofs.CoveringDesignCentre.lower_10_7_3
++submitted_by: edwares
++date: 2026-12-22
++notes: >-
++  Choose a block through a minimum-degree point. Count the pairs inside that
++  block that must be covered together with each outside point, sharing the
++  cost of other blocks across those points. OpenAI ChatGPT and Codex
++  developed and formalized the argument.
+diff --git a/certificates/covering-design/covering-design-10-7-4-lower-10.yml b/certificates/covering-design/covering-design-10-7-4-lower-10.yml
+new file mode 100644
+index 0000000..76a2768
+--- /dev/null
++++ b/certificates/covering-design/covering-design-10-7-4-lower-10.yml
+@@ -0,0 +1,13 @@
++constant: covering-design-10-7-4
++bound: lower
++value: 10
++kind: lean
++lean:
++  module: LeapsInBounds.Proofs.CoveringDesignCentre
++  theorem: LeapsInBounds.Proofs.CoveringDesignCentre.lower_10_7_4
++submitted_by: edwares
++date: 2026-12-22
++notes: >-
++  Applying the point-deletion inequality from PR #621 to C(9,6,3) ≥ 7 gives
++  the ceiling of 10 × 7 / 7. OpenAI ChatGPT and Codex developed and
++  formalized the argument.
+diff --git a/certificates/covering-design/covering-design-11-5-3-lower-20.yml b/certificates/covering-design/covering-design-11-5-3-lower-20.yml
+new file mode 100644
+index 0000000..19a7211
+--- /dev/null
++++ b/certificates/covering-design/covering-design-11-5-3-lower-20.yml
+@@ -0,0 +1,13 @@
++constant: covering-design-11-5-3
++bound: lower
++value: 20
++kind: lean
++lean:
++  module: LeapsInBounds.Proofs.CoveringDesignTight
++  theorem: LeapsInBounds.Proofs.CoveringDesignTight.lower_11_5_3
++submitted_by: edwares
++date: 2026-12-22
++notes: >-
++  Apply the point-deletion theorem from PR #621 to C(10,4,2) ≥ 9. The
++  ceiling of 11 × 9 / 5 is 20. OpenAI ChatGPT and Codex formalized the
++  deduction from the pair-covering argument in the same module.
+diff --git a/certificates/covering-design/covering-design-11-7-3-lower-8.yml b/certificates/covering-design/covering-design-11-7-3-lower-8.yml
+new file mode 100644
+index 0000000..1130b4d
+--- /dev/null
++++ b/certificates/covering-design/covering-design-11-7-3-lower-8.yml
+@@ -0,0 +1,14 @@
++constant: covering-design-11-7-3
++bound: lower
++value: 8
++kind: lean
++lean:
++  module: LeapsInBounds.Proofs.CoveringDesignCentre
++  theorem: LeapsInBounds.Proofs.CoveringDesignCentre.lower_11_7_3
++submitted_by: edwares
++date: 2026-12-22
++notes: >-
++  Choose a block through a minimum-degree point. Count the pairs inside that
++  block that must be covered together with each outside point, sharing the
++  cost of other blocks across those points. OpenAI ChatGPT and Codex
++  developed and formalized the argument.
+diff --git a/certificates/covering-design/covering-design-11-8-4-lower-9.yml b/certificates/covering-design/covering-design-11-8-4-lower-9.yml
+new file mode 100644
+index 0000000..a07597e
+--- /dev/null
++++ b/certificates/covering-design/covering-design-11-8-4-lower-9.yml
+@@ -0,0 +1,13 @@
++constant: covering-design-11-8-4
++bound: lower
++value: 9
++kind: lean
++lean:
++  module: LeapsInBounds.Proofs.CoveringDesignCentre
++  theorem: LeapsInBounds.Proofs.CoveringDesignCentre.lower_11_8_4
++submitted_by: edwares
++date: 2026-12-22
++notes: >-
++  Applying the point-deletion inequality from PR #621 to C(10,7,3) ≥ 6 gives
++  the ceiling of 11 × 6 / 8. OpenAI ChatGPT and Codex developed and
++  formalized the argument.
+diff --git a/certificates/covering-design/covering-design-12-5-2-lower-9.yml b/certificates/covering-design/covering-design-12-5-2-lower-9.yml
+new file mode 100644
+index 0000000..6573975
+--- /dev/null
++++ b/certificates/covering-design/covering-design-12-5-2-lower-9.yml
+@@ -0,0 +1,14 @@
++constant: covering-design-12-5-2
++bound: lower
++value: 9
++kind: lean
++lean:
++  module: LeapsInBounds.Proofs.CoveringDesignMoments
++  theorem: LeapsInBounds.Proofs.CoveringDesignMoments.lower_12_5_2
++submitted_by: edwares
++date: 2026-12-22
++notes: >-
++  Split a unit of weight for each ordered pair of distinct blocks among
++  their common points. At each point, bound its share using the second
++  moment of pair multiplicities. OpenAI ChatGPT and Codex developed and
++  formalized the argument.
+diff --git a/certificates/covering-design/covering-design-12-8-4-lower-12.yml b/certificates/covering-design/covering-design-12-8-4-lower-12.yml
+new file mode 100644
+index 0000000..e8fa72e
+--- /dev/null
++++ b/certificates/covering-design/covering-design-12-8-4-lower-12.yml
+@@ -0,0 +1,13 @@
++constant: covering-design-12-8-4
++bound: lower
++value: 12
++kind: lean
++lean:
++  module: LeapsInBounds.Proofs.CoveringDesignCentre
++  theorem: LeapsInBounds.Proofs.CoveringDesignCentre.lower_12_8_4
++submitted_by: edwares
++date: 2026-12-22
++notes: >-
++  Applying the point-deletion inequality from PR #621 to C(11,7,3) ≥ 8 gives
++  the ceiling of 12 × 8 / 8. OpenAI ChatGPT and Codex developed and
++  formalized the argument.
+diff --git a/certificates/covering-design/covering-design-13-5-2-lower-10.yml b/certificates/covering-design/covering-design-13-5-2-lower-10.yml
+new file mode 100644
+index 0000000..68c1d8e
+--- /dev/null
++++ b/certificates/covering-design/covering-design-13-5-2-lower-10.yml
+@@ -0,0 +1,14 @@
++constant: covering-design-13-5-2
++bound: lower
++value: 10
++kind: lean
++lean:
++  module: LeapsInBounds.Proofs.CoveringDesignTight
++  theorem: LeapsInBounds.Proofs.CoveringDesignTight.lower_13_5_2
++submitted_by: edwares
++date: 2026-12-22
++notes: >-
++  Here 13 = 3 × (5 − 1) + 1. At most 5 points can have degree three.
++  Counting incidences gives 5 times the number of blocks at least 4 × 13 −
++  5. OpenAI ChatGPT and Codex developed and formalized the argument by
++  counting how blocks through a point of minimum degree meet another block.
+diff --git a/certificates/covering-design/covering-design-13-6-3-lower-20.yml b/certificates/covering-design/covering-design-13-6-3-lower-20.yml
+new file mode 100644
+index 0000000..89b6b31
+--- /dev/null
++++ b/certificates/covering-design/covering-design-13-6-3-lower-20.yml
+@@ -0,0 +1,13 @@
++constant: covering-design-13-6-3
++bound: lower
++value: 20
++kind: lean
++lean:
++  module: LeapsInBounds.Proofs.CoveringDesignMoments
++  theorem: LeapsInBounds.Proofs.CoveringDesignMoments.lower_13_6_3
++submitted_by: edwares
++date: 2026-12-22
++notes: >-
++  Applying the point-deletion inequality from PR #621 to C(12,5,2) ≥ 9 gives
++  the ceiling of 13 × 9 / 6. OpenAI ChatGPT and Codex developed and
++  formalized the argument.
+diff --git a/certificates/covering-design/covering-design-14-6-3-lower-24.yml b/certificates/covering-design/covering-design-14-6-3-lower-24.yml
+new file mode 100644
+index 0000000..380204b
+--- /dev/null
++++ b/certificates/covering-design/covering-design-14-6-3-lower-24.yml
+@@ -0,0 +1,13 @@
++constant: covering-design-14-6-3
++bound: lower
++value: 24
++kind: lean
++lean:
++  module: LeapsInBounds.Proofs.CoveringDesignTight
++  theorem: LeapsInBounds.Proofs.CoveringDesignTight.lower_14_6_3
++submitted_by: edwares
++date: 2026-12-22
++notes: >-
++  Apply the point-deletion theorem from PR #621 to C(13,5,2) ≥ 10. The
++  ceiling of 14 × 10 / 6 is 24. OpenAI ChatGPT and Codex formalized the
++  deduction from the pair-covering argument in the same module.
+diff --git a/certificates/covering-design/covering-design-14-7-4-lower-40.yml b/certificates/covering-design/covering-design-14-7-4-lower-40.yml
+new file mode 100644
+index 0000000..88ed9f1
+--- /dev/null
++++ b/certificates/covering-design/covering-design-14-7-4-lower-40.yml
+@@ -0,0 +1,13 @@
++constant: covering-design-14-7-4
++bound: lower
++value: 40
++kind: lean
++lean:
++  module: LeapsInBounds.Proofs.CoveringDesignMoments
++  theorem: LeapsInBounds.Proofs.CoveringDesignMoments.lower_14_7_4
++submitted_by: edwares
++date: 2026-12-22
++notes: >-
++  Applying the point-deletion inequality from PR #621 to C(13,6,3) ≥ 20
++  gives the ceiling of 14 × 20 / 7. OpenAI ChatGPT and Codex developed and
++  formalized the argument.
+diff --git a/certificates/covering-design/covering-design-15-5-2-lower-13.yml b/certificates/covering-design/covering-design-15-5-2-lower-13.yml
+new file mode 100644
+index 0000000..3f30ccf
+--- /dev/null
++++ b/certificates/covering-design/covering-design-15-5-2-lower-13.yml
+@@ -0,0 +1,14 @@
++constant: covering-design-15-5-2
++bound: lower
++value: 13
++kind: lean
++lean:
++  module: LeapsInBounds.Proofs.CoveringDesignMoments
++  theorem: LeapsInBounds.Proofs.CoveringDesignMoments.lower_15_5_2
++submitted_by: edwares
++date: 2026-12-22
++notes: >-
++  Split a unit of weight for each ordered pair of distinct blocks among
++  their common points. At each point, bound its share using the second
++  moment of pair multiplicities. OpenAI ChatGPT and Codex developed and
++  formalized the argument.
+diff --git a/certificates/covering-design/covering-design-15-7-4-lower-52.yml b/certificates/covering-design/covering-design-15-7-4-lower-52.yml
+new file mode 100644
+index 0000000..86ec470
+--- /dev/null
++++ b/certificates/covering-design/covering-design-15-7-4-lower-52.yml
+@@ -0,0 +1,13 @@
++constant: covering-design-15-7-4
++bound: lower
++value: 52
++kind: lean
++lean:
++  module: LeapsInBounds.Proofs.CoveringDesignTight
++  theorem: LeapsInBounds.Proofs.CoveringDesignTight.lower_15_7_4
++submitted_by: edwares
++date: 2026-12-22
++notes: >-
++  Apply the point-deletion theorem from PR #621 to C(14,6,3) ≥ 24. The
++  ceiling of 15 × 24 / 7 is 52. OpenAI ChatGPT and Codex formalized the
++  deduction from the pair-covering argument in the same module.
+diff --git a/certificates/covering-design/covering-design-15-8-3-lower-13.yml b/certificates/covering-design/covering-design-15-8-3-lower-13.yml
+new file mode 100644
+index 0000000..d1949a2
+--- /dev/null
++++ b/certificates/covering-design/covering-design-15-8-3-lower-13.yml
+@@ -0,0 +1,13 @@
++constant: covering-design-15-8-3
++bound: lower
++value: 13
++kind: lean
++lean:
++  module: LeapsInBounds.Proofs.CoveringDesignBalance
++  theorem: LeapsInBounds.Proofs.CoveringDesignBalance.lower_15_8_3
++submitted_by: edwares
++date: 2026-12-22
++notes: >-
++  A six-block link would contain 14 pairwise intersecting triples with at
++  least eight unique supports. Counting multiplicities and row sums rules
++  this out. OpenAI ChatGPT and Codex developed and formalized the argument.
+diff --git a/certificates/covering-design/covering-design-15-8-5-lower-75.yml b/certificates/covering-design/covering-design-15-8-5-lower-75.yml
+new file mode 100644
+index 0000000..d5d01d0
+--- /dev/null
++++ b/certificates/covering-design/covering-design-15-8-5-lower-75.yml
+@@ -0,0 +1,13 @@
++constant: covering-design-15-8-5
++bound: lower
++value: 75
++kind: lean
++lean:
++  module: LeapsInBounds.Proofs.CoveringDesignMoments
++  theorem: LeapsInBounds.Proofs.CoveringDesignMoments.lower_15_8_5
++submitted_by: edwares
++date: 2026-12-22
++notes: >-
++  Applying the point-deletion inequality from PR #621 to C(14,7,4) ≥ 40
++  gives the ceiling of 15 × 40 / 8. OpenAI ChatGPT and Codex developed and
++  formalized the argument.
+diff --git a/certificates/covering-design/covering-design-16-6-2-lower-10.yml b/certificates/covering-design/covering-design-16-6-2-lower-10.yml
+new file mode 100644
+index 0000000..c2cc31a
+--- /dev/null
++++ b/certificates/covering-design/covering-design-16-6-2-lower-10.yml
+@@ -0,0 +1,14 @@
++constant: covering-design-16-6-2
++bound: lower
++value: 10
++kind: lean
++lean:
++  module: LeapsInBounds.Proofs.CoveringDesignTight
++  theorem: LeapsInBounds.Proofs.CoveringDesignTight.lower_16_6_2
++submitted_by: edwares
++date: 2026-12-22
++notes: >-
++  Here 16 = 3 × (6 − 1) + 1. At most 6 points can have degree three.
++  Counting incidences gives 6 times the number of blocks at least 4 × 16 −
++  6. OpenAI ChatGPT and Codex developed and formalized the argument by
++  counting how blocks through a point of minimum degree meet another block.
+diff --git a/certificates/covering-design/covering-design-16-6-3-lower-35.yml b/certificates/covering-design/covering-design-16-6-3-lower-35.yml
+new file mode 100644
+index 0000000..7f05ccf
+--- /dev/null
++++ b/certificates/covering-design/covering-design-16-6-3-lower-35.yml
+@@ -0,0 +1,13 @@
++constant: covering-design-16-6-3
++bound: lower
++value: 35
++kind: lean
++lean:
++  module: LeapsInBounds.Proofs.CoveringDesignMoments
++  theorem: LeapsInBounds.Proofs.CoveringDesignMoments.lower_16_6_3
++submitted_by: edwares
++date: 2026-12-22
++notes: >-
++  Applying the point-deletion inequality from PR #621 to C(15,5,2) ≥ 13
++  gives the ceiling of 16 × 13 / 6. OpenAI ChatGPT and Codex developed and
++  formalized the argument.
+diff --git a/certificates/covering-design/covering-design-16-7-2-lower-8.yml b/certificates/covering-design/covering-design-16-7-2-lower-8.yml
+new file mode 100644
+index 0000000..a4cc8a6
+--- /dev/null
++++ b/certificates/covering-design/covering-design-16-7-2-lower-8.yml
+@@ -0,0 +1,14 @@
++constant: covering-design-16-7-2
++bound: lower
++value: 8
++kind: lean
++lean:
++  module: LeapsInBounds.Proofs.CoveringDesignMoments
++  theorem: LeapsInBounds.Proofs.CoveringDesignMoments.lower_16_7_2
++submitted_by: edwares
++date: 2026-12-22
++notes: >-
++  Split a unit of weight for each ordered pair of distinct blocks among
++  their common points. At each point, bound its share using the second
++  moment of pair multiplicities. OpenAI ChatGPT and Codex developed and
++  formalized the argument.
+diff --git a/certificates/covering-design/covering-design-16-8-5-lower-104.yml b/certificates/covering-design/covering-design-16-8-5-lower-104.yml
+new file mode 100644
+index 0000000..4fb97af
+--- /dev/null
++++ b/certificates/covering-design/covering-design-16-8-5-lower-104.yml
+@@ -0,0 +1,13 @@
++constant: covering-design-16-8-5
++bound: lower
++value: 104
++kind: lean
++lean:
++  module: LeapsInBounds.Proofs.CoveringDesignTight
++  theorem: LeapsInBounds.Proofs.CoveringDesignTight.lower_16_8_5
++submitted_by: edwares
++date: 2026-12-22
++notes: >-
++  Apply the point-deletion theorem from PR #621 to C(15,7,4) ≥ 52. The
++  ceiling of 16 × 52 / 8 is 104. OpenAI ChatGPT and Codex formalized the
++  deduction from the pair-covering argument in the same module.
+diff --git a/certificates/covering-design/covering-design-7-4-3-lower-12.yml b/certificates/covering-design/covering-design-7-4-3-lower-12.yml
+new file mode 100644
+index 0000000..c827ec9
+--- /dev/null
++++ b/certificates/covering-design/covering-design-7-4-3-lower-12.yml
+@@ -0,0 +1,14 @@
++constant: covering-design-7-4-3
++bound: lower
++value: 12
++kind: lean
++lean:
++  module: LeapsInBounds.Proofs.CoveringDesignLinks
++  theorem: LeapsInBounds.Proofs.CoveringDesignLinks.lower_7_4_3
++submitted_by: edwares
++date: 2026-12-22
++notes: >-
++  Count ordered pairs in a point link after excluding one more point. Pairs
++  above the minimum need excess degree at both endpoints, which exceeds the
++  available total. OpenAI ChatGPT and Codex developed and formalized the
++  argument.
+diff --git a/certificates/covering-design/covering-design-8-5-4-lower-20.yml b/certificates/covering-design/covering-design-8-5-4-lower-20.yml
+new file mode 100644
+index 0000000..d614120
+--- /dev/null
++++ b/certificates/covering-design/covering-design-8-5-4-lower-20.yml
+@@ -0,0 +1,13 @@
++constant: covering-design-8-5-4
++bound: lower
++value: 20
++kind: lean
++lean:
++  module: LeapsInBounds.Proofs.CoveringDesignLinks
++  theorem: LeapsInBounds.Proofs.CoveringDesignLinks.lower_8_5_4
++submitted_by: edwares
++date: 2026-12-22
++notes: >-
++  Applying the point-deletion inequality from PR #621 to C(7,4,3) ≥ 12 gives
++  the ceiling of 8 × 12 / 5. OpenAI ChatGPT and Codex developed and
++  formalized the argument.
+diff --git a/certificates/covering-design/covering-design-9-4-2-lower-8.yml b/certificates/covering-design/covering-design-9-4-2-lower-8.yml
+new file mode 100644
+index 0000000..4128812
+--- /dev/null
++++ b/certificates/covering-design/covering-design-9-4-2-lower-8.yml
+@@ -0,0 +1,14 @@
++constant: covering-design-9-4-2
++bound: lower
++value: 8
++kind: lean
++lean:
++  module: LeapsInBounds.Proofs.CoveringDesignMoments
++  theorem: LeapsInBounds.Proofs.CoveringDesignMoments.lower_9_4_2
++submitted_by: edwares
++date: 2026-12-22
++notes: >-
++  Split a unit of weight for each ordered pair of distinct blocks among
++  their common points. At each point, bound its share using the second
++  moment of pair multiplicities. OpenAI ChatGPT and Codex developed and
++  formalized the argument.
+diff --git a/certificates/covering-design/covering-design-9-5-3-lower-12.yml b/certificates/covering-design/covering-design-9-5-3-lower-12.yml
+new file mode 100644
+index 0000000..9ac1a24
+--- /dev/null
++++ b/certificates/covering-design/covering-design-9-5-3-lower-12.yml
+@@ -0,0 +1,14 @@
++constant: covering-design-9-5-3
++bound: lower
++value: 12
++kind: lean
++lean:
++  module: LeapsInBounds.Proofs.CoveringDesignLinks
++  theorem: LeapsInBounds.Proofs.CoveringDesignLinks.lower_9_5_3
++submitted_by: edwares
++date: 2026-12-22
++notes: >-
++  Count ordered pairs in a point link after excluding one more point. Pairs
++  above the minimum need excess degree at both endpoints, which exceeds the
++  available total. OpenAI ChatGPT and Codex developed and formalized the
++  argument.
+diff --git a/certificates/covering-design/covering-design-9-6-3-lower-7.yml b/certificates/covering-design/covering-design-9-6-3-lower-7.yml
+new file mode 100644
+index 0000000..c3edd03
+--- /dev/null
++++ b/certificates/covering-design/covering-design-9-6-3-lower-7.yml
+@@ -0,0 +1,14 @@
++constant: covering-design-9-6-3
++bound: lower
++value: 7
++kind: lean
++lean:
++  module: LeapsInBounds.Proofs.CoveringDesignCentre
++  theorem: LeapsInBounds.Proofs.CoveringDesignCentre.lower_9_6_3
++submitted_by: edwares
++date: 2026-12-22
++notes: >-
++  Choose a block through a minimum-degree point. Count the pairs inside that
++  block that must be covered together with each outside point, sharing the
++  cost of other blocks across those points. OpenAI ChatGPT and Codex
++  developed and formalized the argument.
+diff --git a/certificates/covering-design/covering-design-9-6-5-lower-30.yml b/certificates/covering-design/covering-design-9-6-5-lower-30.yml
+new file mode 100644
+index 0000000..0071234
+--- /dev/null
++++ b/certificates/covering-design/covering-design-9-6-5-lower-30.yml
+@@ -0,0 +1,13 @@
++constant: covering-design-9-6-5
++bound: lower
++value: 30
++kind: lean
++lean:
++  module: LeapsInBounds.Proofs.CoveringDesignLinks
++  theorem: LeapsInBounds.Proofs.CoveringDesignLinks.lower_9_6_5
++submitted_by: edwares
++date: 2026-12-22
++notes: >-
++  Applying the point-deletion inequality from PR #621 to C(8,5,4) ≥ 20 gives
++  the ceiling of 9 × 20 / 6. OpenAI ChatGPT and Codex developed and
++  formalized the argument.
+diff --git a/formal/LeapsInBounds/Proofs/CoveringDesignBalance.lean b/formal/LeapsInBounds/Proofs/CoveringDesignBalance.lean
+new file mode 100644
+index 0000000..405a05d
+--- /dev/null
++++ b/formal/LeapsInBounds/Proofs/CoveringDesignBalance.lean
+@@ -0,0 +1,226 @@
++module
++public import LeapsInBounds.Proofs.CoveringDesignStars
++
++/-!
++# Balanced intersecting triples
++
++In a six-row link, a support and its complement cannot both occur.
++Counting intersections with one support bounds its multiplicity.
++If eight of fourteen columns have unique supports, the only possible
++multiplicities are 3, 3 and eight ones. The two tripled supports would
++force too many distinct columns through a row outside their union.
++-/
++@[expose] public section
++namespace LeapsInBounds.Proofs.CoveringDesignBalance
++open Finset LeapsInBounds.CoveringDesign CoveringDesignCounts CoveringDesignLinks
++  CoveringDesignStars
++
++variable {α β : Type} [DecidableEq α] [DecidableEq β]
++
++theorem half (D : Finset (Finset β)) (R : Finset β) (six : R.card = 6)
++    (spec : ∀ a ∈ D, a ⊆ R ∧ a.card = 3)
++    (meet : ∀ a ∈ D, ∀ b ∈ D, (a ∩ b).Nonempty) : D.card ≤ 10 := by
++  let E := D.image (R \ ·)
++  have eq : E.card = D.card := by
++    apply card_image_of_injOn
++    intro a ha b hb h
++    have := congrArg (R \ ·) h
++    simpa only [Finset.sdiff_sdiff_eq_self (spec a ha).1, Finset.sdiff_sdiff_eq_self (spec b hb).1] using this
++  have dj : Disjoint D E := by
++    apply disjoint_left.mpr
++    intro a ha he
++    obtain ⟨b,hb,rfl⟩ := mem_image.mp he
++    obtain ⟨i,hi⟩ := meet _ ha _ hb
++    exact (mem_sdiff.mp (mem_inter.mp hi).1).2 (mem_inter.mp hi).2
++  have sub : D ∪ E ⊆ R.powersetCard 3 := by
++    intro a ha
++    apply mem_powersetCard.mpr
++    rcases mem_union.mp ha with h|h
++    · exact spec a h
++    obtain ⟨b,hb,rfl⟩ := mem_image.mp h
++    exact ⟨sdiff_subset, by rw [card_sdiff_of_subset (spec _ hb).1, six, (spec _ hb).2]⟩
++  have h := card_le_card sub
++  rw [card_union_of_disjoint dj, eq, card_powersetCard,six,show Nat.choose 6 3 = 20 by decide] at h
++  omega
++
++theorem balance (P L : Finset α) (R : Finset β) (f : α → Finset β)
++    (size : P.card = 14) (six : R.card = 6) (sub : L ⊆ P) (eight : 8 ≤ L.card)
++    (uniq : ∀ x ∈ L, ∀ y ∈ P, f x = f y → x = y)
++    (hf : ∀ x ∈ P, f x ⊆ R ∧ (f x).card = 3)
++    (hm : ∀ x ∈ P, ∀ y ∈ P, (f x ∩ f y).Nonempty)
++    (load : ∀ i ∈ R, (P.filter (i ∈ f ·)).card = 7) : False := by
++  let D := P.image f
++  let U := L.image f
++  let H := D \ U
++  let wt := fun a => (P.filter (f · = a)).card
++  have spec (a) (ha : a ∈ D) : a ⊆ R ∧ a.card = 3 := by
++    obtain ⟨x,hx,rfl⟩ := mem_image.mp ha
++    exact hf x hx
++  have meet (a) (ha : a ∈ D) (b) (hb : b ∈ D) : (a ∩ b).Nonempty := by
++    obtain ⟨x,hx,rfl⟩ := mem_image.mp ha
++    obtain ⟨y,hy,rfl⟩ := mem_image.mp hb
++    exact hm x hx y hy
++  have limit := half D R six spec meet
++  have tot (a) (ha : a ∈ D) : ∑ x ∈ P, (a ∩ f x).card = 21 := by
++    simp only [← filter_mem_eq_inter,card_filter]
++    rw [sum_comm]
++    simp only [← card_filter]
++    rw [sum_const_nat (m := 7) (fun i hi => load i ((spec a ha).1 hi)),(spec _ ha).2]
++  have cap (a) (ha : a ∈ D) : wt a ≤ 3 := by
++    have step (x) (hx : x ∈ P) :
++        1 + (if f x = a then 2 else 0) ≤ (a ∩ f x).card := by
++      split
++      · rename_i he; rw [he,inter_self,(spec a ha).2]
++      · exact card_pos.mpr (meet a ha _ (mem_image_of_mem f hx))
++    have h := sum_le_sum step
++    rw [tot a ha,sum_add_distrib,← sum_filter,sum_const,sum_const,
++        Nat.nsmul_eq_mul,Nat.nsmul_eq_mul,size] at h
++    unfold wt
++    omega
++  have usub : U ⊆ D := image_mono f sub
++  have usz : U.card = L.card :=
++    card_image_of_injOn fun x hx y hy he => uniq _ hx _ (sub hy) he
++  have one (a) (ha : a ∈ U) : wt a = 1 := by
++    obtain ⟨x,hx,rfl⟩ := mem_image.mp ha
++    apply card_eq_one.mpr
++    refine ⟨x,?_⟩
++    ext y
++    rw [mem_singleton,mem_filter]
++    exact ⟨fun h => (uniq x hx y h.1 h.2.symm).symm,by rintro rfl; exact ⟨sub hx,rfl⟩⟩
++  have wt_sum : (∑ a ∈ H, wt a) = 14 - U.card := by
++    have h := sum_sdiff (f := wt) usub
++    rw [sum_const_nat one,mul_one] at h
++    have eq : ∑ a ∈ D, wt a = 14 := by
++      unfold wt
++      rw [sum_card_fiberwise_eq_card_filter,filter_eq_self.mpr (fun _ hx => mem_image_of_mem f hx),size]
++    rw [eq] at h
++    unfold H
++    omega
++  have counts : H.card + U.card = D.card := card_sdiff_add_card_eq_card usub
++  have upper := sum_le_sum (s := H) fun a ha => cap a (mem_sdiff.mp ha).1
++  rw [sum_const,Nat.nsmul_eq_mul] at upper
++  have two : H.card = 2 := by omega
++  obtain ⟨A,B,ne,he⟩ := card_eq_two.mp two
++  have heavy : wt A = 3 ∧ wt B = 3 := by
++    rw [he,sum_pair ne] at wt_sum
++    have := cap A (mem_sdiff.mp (show A ∈ H by simp [he])).1
++    have := cap B (mem_sdiff.mp (show B ∈ H by simp [he])).1
++    omega
++  have ha := (mem_sdiff.mp (show A ∈ H by simp [he])).1
++  have hb := (mem_sdiff.mp (show B ∈ H by simp [he])).1
++  have thin : (A ∩ B).card ≤ 1 := by
++    by_contra! large
++    have step (x) (hx : x ∈ P) :
++        1 + (if f x = A then 2 else 0) + (if f x = B then 1 else 0) ≤ (A ∩ f x).card := by
++      by_cases eq : f x = A
++      · simp [eq,ne,(spec _ ha).2]
++      by_cases eq' : f x = B
++      · rw [ite_eq_right eq, ite_eq_left eq',eq']; exact large
++      rw [ite_eq_right eq,ite_eq_right eq']
++      exact card_pos.mpr (meet A ha _ (mem_image_of_mem f hx))
++    have h := sum_le_sum step
++    rw [tot A ha,sum_add_distrib,sum_add_distrib,← card_filter,← sum_filter,sum_const,sum_const,
++        Nat.nsmul_eq_mul,Nat.nsmul_eq_mul,size] at h
++    unfold wt at heavy
++    omega
++  obtain ⟨i,hi⟩ := meet A ha B hb
++  obtain ⟨ia,ib⟩ := mem_inter.mp hi
++  obtain ⟨j,hj,nj⟩ := exists_mem_notMem_of_card_lt_card (show (A ∪ B).card < R.card by
++    have := card_union_add_card_inter A B
++    rw [(spec _ ha).2,(spec _ hb).2] at this
++    have : 0 < (A ∩ B).card := card_pos.mpr ⟨i,hi⟩
++    omega)
++  obtain ⟨ja,jb⟩ := not_or.mp (mt mem_union.mpr nj)
++  let I := P.filter (i ∈ f ·)
++  let J := P.filter (j ∈ f ·)
++  let W := J \ I
++  have wsize : 6 ≤ W.card := by
++    have equal : J.card = I.card := (load _ hj).trans (load _ ((spec _ ha).1 ia)).symm
++    unfold W
++    rw [card_sdiff_comm equal]
++    have dj : Disjoint (P.filter (f · = A)) (P.filter (f · = B)) := by
++      exact disjoint_left.mpr fun x h g => ne ((mem_filter.mp h).2.symm.trans (mem_filter.mp g).2)
++    have h := card_le_card (show P.filter (f · = A) ∪ P.filter (f · = B) ⊆ I \ J by
++      intro x hx
++      rcases mem_union.mp hx with h|h
++      · simp [I,J,(mem_filter.mp h).1,(mem_filter.mp h).2,ia,ja]
++      · simp [I,J,(mem_filter.mp h).1,(mem_filter.mp h).2,ib,jb])
++    unfold wt at heavy
++    rw [card_union_of_disjoint dj,heavy.1,heavy.2] at h
++    exact h
++  have info (x) (hx : x ∈ W) : x ∈ P ∧ j ∈ f x ∧ i ∉ f x := by
++    obtain ⟨h,n⟩ := mem_sdiff.mp hx
++    exact ⟨(mem_filter.mp h).1,(mem_filter.mp h).2,fun hi => n (mem_filter.mpr ⟨(mem_filter.mp h).1,hi⟩)⟩
++  have inj : Set.InjOn f ↑W := by
++    intro x hx y hy e
++    obtain ⟨xp,jx,_⟩ := info x hx
++    have fu : f x ∈ U := by
++      by_contra no
++      have h : f x ∈ H := mem_sdiff.mpr ⟨mem_image_of_mem f xp,no⟩
++      rw [he,mem_insert,mem_singleton] at h
++      rcases h with h|h
++      · exact ja (h ▸ jx)
++      · exact jb (h ▸ jx)
++    obtain ⟨z,hz,eq⟩ := mem_image.mp fu
++    exact (uniq z hz x xp eq).symm.trans (uniq z hz y (info y hy).1 (eq.trans e))
++  let T := A.erase i ×ˢ B.erase i
++  let g : β × β → Finset β := fun p => {j,p.1,p.2}
++  have images : W.image f ⊆ T.image g := by
++    intro a h
++    obtain ⟨x,hx,rfl⟩ := mem_image.mp h
++    obtain ⟨xp,jx,ix⟩ := info x hx
++    obtain ⟨u,hu⟩ := meet A ha _ (mem_image_of_mem f xp)
++    obtain ⟨w,hw⟩ := meet B hb _ (mem_image_of_mem f xp)
++    obtain ⟨ua,ux⟩ := mem_inter.mp hu
++    obtain ⟨wb,wx⟩ := mem_inter.mp hw
++    have ui : u ≠ i := by rintro rfl; exact ix ux
++    have wi : w ≠ i := by rintro rfl; exact ix wx
++    have uw : u ≠ w := by
++      rintro rfl
++      exact ui (card_le_one_iff.mp thin (mem_inter.mpr ⟨ua,wb⟩) hi)
++    have ju : j ≠ u := by rintro rfl; exact ja ua
++    have jw : j ≠ w := by rintro rfl; exact jb wb
++    refine mem_image.mpr ⟨(u,w),mem_product.mpr
++        ⟨mem_erase.mpr ⟨ui,ua⟩,mem_erase.mpr ⟨wi,wb⟩⟩,?_⟩
++    change ({j,u,w} : Finset β) = f x
++    refine eq_of_subset_of_card_le (by intro b hb; simp at hb; rcases hb with rfl|rfl|rfl <;> assumption) ?_
++    rw [card_insert_of_notMem (by simp [ju,jw]),card_pair_eq_two_iff.mpr uw,(hf _ xp).2]
++  have h := (card_le_card images).trans card_image_le
++  rw [card_image_of_injOn inj,show T = A.erase i ×ˢ B.erase i from rfl,card_product,card_erase_of_mem ia,
++      card_erase_of_mem ib,(spec _ ha).2,(spec _ hb).2] at h
++  omega
++
++theorem lower_15_8_3 : LowerBound 15 8 3 13 := by
++  intro B hB
++  by_contra! small
++  have hp := pairs_three (p := 3) hB (by decide)
++  have low := point_min (r := 6) hB hp (by decide)
++  have mins := many hB low
++  have nine : 9 ≤ (minima B).card := by omega
++  obtain ⟨x,hx⟩ := card_pos.mp (show 0 < (minima B).card by omega)
++  have exactly (a) (ha : a ∈ minima B) (b) (ne : b ≠ a) : mult B a b = 3 := by
++    have h := pair_max hB hp ne
++    rw [is_min.mp ha] at h
++    exact le_antisymm (by omega) (hp _ _ ne)
++  refine balance (univ.erase x) ((minima B).erase x) (rows B x) (rows (rows B x))
++    (by simp) (is_min.mp hx) (erase_subset_erase _ (subset_univ _)) ?_ ?_ ?_ ?_ ?_
++  · rw [card_erase_of_mem hx]; omega
++  · intro y hy z _ same
++    exact CoveringDesignStars.unique (by omega) (by omega) low exactly hx
++      (mem_erase.mp hy).2 (mem_erase.mp hy).1 same
++  · intro y hy
++    exact ⟨filter_subset _ _,exactly _ hx _ (mem_erase.mp hy).1⟩
++  · intro y hy z hz
++    by_cases h : z = y
++    · rw [h,inter_self]
++      exact card_pos.mp (show 0 < mult B x y by rw [exactly _ hx _ (mem_erase.mp hy).1]; decide)
++    rw [intersection]
++    exact card_pos.mp (triple hB (mem_erase.mp hy).1 (mem_erase.mpr ⟨h,hz⟩))
++  · intro a ha
++    have eq : ((univ.erase x).filter (fun y => a ∈ rows (rows B x) y)) = a.erase x := by
++      ext y
++      simp only [mem_filter,mem_erase,mem_univ,true_and,and_true,mem_rows, (mem_rows.mp ha).1,
++        (mem_rows.mp ha).2]
++    rw [eq,card_erase_of_mem (mem_rows.mp ha).2,hB.1 a (mem_rows.mp ha).1]
++
++end LeapsInBounds.Proofs.CoveringDesignBalance
+diff --git a/formal/LeapsInBounds/Proofs/CoveringDesignCentre.lean b/formal/LeapsInBounds/Proofs/CoveringDesignCentre.lean
+new file mode 100644
+index 0000000..89c8ede
+--- /dev/null
++++ b/formal/LeapsInBounds/Proofs/CoveringDesignCentre.lean
+@@ -0,0 +1,243 @@
++module
++
++public import LeapsInBounds.Proofs.CoveringDesignSmall
++
++/-!
++# Counting triples across one block
++
++The common-block argument adapts CoveringDesignFive.centre from PR #621.
++In a point link with four blocks, a triangle of pairwise full unions is
++impossible when 3k < 2v + 1, since all the blocks also share the point.
++-/
++@[expose] public section
++namespace LeapsInBounds.Proofs.CoveringDesignCentre
++open Finset LeapsInBounds.CoveringDesign CoveringDesignCounts CoveringDesignLinks
++open CoveringDesignSmall CoveringDesignLift
++variable {v k : ℕ} {B : Finset (Finset (Fin v))}
++
++private theorem link (h : IsCovering v k 3 B) (hv : 3 ≤ v) (x : Fin v) :
++    IsCovering v k 2 (rows B x) := by
++  refine ⟨fun a ha => h.1 a (mem_rows.mp ha).1, ?_⟩
++  intro T ht
++  obtain ⟨U,hu,_,sz⟩ := exists_subsuperset_card_eq (subset_univ (insert x T))
++    (show (insert x T).card ≤ 3 by have := card_insert_le x T; omega)
++    (by simpa using hv)
++  obtain ⟨a,ha,hs⟩ := h.2 U sz
++  exact ⟨a,mem_rows.mpr ⟨ha,hs (hu (mem_insert_self _ _))⟩,
++    (subset_insert _ _).trans (hu.trans hs)⟩
++
++private theorem common (h : IsCovering v k 2 B) (hv : 3 ≤ v)
++    (gap : 3*k < 2*v+1) (x : Fin v) (all : ∀ a ∈ B, x ∈ a) :
++    ∃ a ∈ B, ∀ y, deg B y = 2 → y ∈ a := by
++  by_contra no
++  have outside (a) (ha : a ∈ B) : ∃ y, y ∉ a ∧ deg B y = 2 := by
++    by_contra! no'
++    exact no ⟨a,ha,fun y hy => by by_contra hya; exact no' y hya hy⟩
++  have two : 2 ≤ v := by omega
++  obtain ⟨u,_,_,su⟩ := exists_subsuperset_card_eq (empty_subset (univ : Finset (Fin v)))
++    (show (∅ : Finset (Fin v)).card ≤ 2 by simp) (by simpa using two)
++  obtain ⟨d,hd,_⟩ := h.2 u su
++  obtain ⟨w,_,hw⟩ := outside d hd
++  obtain ⟨a,ha,b,hb,ne⟩ := one_lt_card.mp (show 1 < (rows B w).card by change 1 < deg B w; omega)
++  obtain ⟨haB,hwa⟩ := mem_rows.mp ha
++  obtain ⟨hbB,hwb⟩ := mem_rows.mp hb
++  have ab := CoveringDesignFive.full_union h two hw haB hbB hwa hwb ne
++  obtain ⟨y,nya,hy⟩ := outside a haB
++  obtain ⟨z,nzb,hz⟩ := outside b hbB
++  have yb := (mem_union.mp (show y ∈ a ∪ b by rw [ab]; simp)).resolve_left nya
++  have za := (mem_union.mp (show z ∈ a ∪ b by rw [ab]; simp)).resolve_right nzb
++  obtain ⟨c,hc,hs⟩ := h.2 {y,z} (card_pair_eq_two_iff.mpr (by rintro rfl; contradiction))
++  have yc := hs (show y ∈ ({y,z} : Finset _) by simp)
++  have zc := hs (show z ∈ ({y,z} : Finset _) by simp)
++  have bc := CoveringDesignFive.full_union h two hy hbB hc yb yc (fun e => nzb (e.symm ▸ zc))
++  have ac := CoveringDesignFive.full_union h two hz haB hc za zc (fun e => nya (e.symm ▸ yc))
++  have cover : (a ∩ b) ∪ c = univ := by rw [inter_union_distrib_right,ac,bc,inter_self]
++  have e := card_union_add_card_inter a b
++  have f := card_union_add_card_inter (a ∩ b) c
++  have g : 0 < ((a ∩ b) ∩ c).card := card_pos.mpr ⟨x,mem_inter.mpr
++    ⟨mem_inter.mpr ⟨all a haB,all b hbB⟩,all c hc⟩⟩
++  rw [ab,card_univ,Fintype.card_fin,h.1 a haB,h.1 b hbB] at e
++  rw [cover,card_univ,Fintype.card_fin,h.1 c hc] at f
++  omega
++
++/-- Pick a central block A. Every other block on x contains the entire
++complement of A. -/
++private theorem centre {r : ℕ} (h : IsCovering v k 3 B) (hv : 3 ≤ v)
++    (hp : Pairs B 2) (x) (hx : deg B x = r)
++    (spec : r = 3 ∨ (r = 4 ∧ 3*k < 2*v+1)) :
++    ∃ a ∈ rows B x, ∀ y, y ∉ a → ∀ b ∈ (rows B x).erase a, y ∈ b := by
++  have pick : ∃ a ∈ rows B x, ∀ y, y ∉ a → r-1 ≤ mult B x y := by
++    rcases spec with rfl|⟨rfl,gap⟩
++    · obtain ⟨a,ha⟩ := card_pos.mp (show 0 < (rows B x).card by change 0 < deg B x; omega)
++      exact ⟨a,ha,fun y hy => hp x y (by rintro rfl; exact hy (mem_rows.mp ha).2)⟩
++    obtain ⟨a,ha,m⟩ := common (link h hv x) hv gap x (fun _ hb => (mem_rows.mp hb).2)
++    refine ⟨a,ha,?_⟩
++    intro y hy
++    have n : mult B x y ≠ 2 := fun e => hy (m y e)
++    have := hp x y (by rintro rfl; exact hy (mem_rows.mp ha).2)
++    omega
++  obtain ⟨a,ha,p⟩ := pick
++  refine ⟨a,ha,?_⟩
++  intro y hy b hb
++  have eq : rows (rows B x) y = (rows B x).erase a := by
++    apply eq_of_subset_of_card_le
++    · intro c hc
++      obtain ⟨h',yc⟩ := mem_rows.mp hc
++      exact mem_erase.mpr ⟨fun e => hy (e ▸ yc),h'⟩
++    rw [card_erase_of_mem ha,show (rows B x).card = r from hx]
++    exact p y hy
++  rw [← eq] at hb
++  exact (mem_rows.mp hb).2
++
++private theorem pay_total (Q : Finset (Finset (Fin v))) (M Y : Finset (Fin v))
++    (sz : ∀ b ∈ Q, (Y ∩ b).card + (M ∩ b).card = k) :
++    ∑ y ∈ Y, ∑ b ∈ rows Q y, pay k M b ≤ Q.card * 60 := by
++  unfold rows
++  simp_rw [sum_filter]
++  rw [sum_comm, ← sum_const_nat (s := Q) (f := fun _ => 60) (m := 60) (by intros; rfl)]
++  refine sum_le_sum fun b hb => ?_
++  rw [← sum_filter, sum_const, Nat.nsmul_eq_mul, filter_mem_eq_inter]
++  unfold pay
++  rw [show k - (M ∩ b).card = (Y ∩ b).card from by have := sz b hb; omega,mul_comm]
++  exact Nat.div_mul_le_self _ _
++
++/-- A general way to convert a lower bound on the cost of completing a
++point link into a bound for the entire covering. -/
++theorem from_cost {b r : ℕ} (w : ℕ) (hv : 3 ≤ v)
++    (point : (r-1)*(k-1) < (v-1)*2) (pair : k-2 < v-2)
++    (small : b*k < v*(r+1)) (spec : r = 3 ∨ (r = 4 ∧ 3*k < 2*v+1))
++    (localBound : ∀ (M : Finset (Fin v)) (P Z : Finset (Finset (Fin v))),
++      M.card = k-1 → P.card = r-1 → Z.card ≤ b-r →
++      Z.card + (r-1) + (v-1)*r ≤ b*k →
++      (∀ a ∈ P, (M ∩ a).card + (v-k) + 1 = k) →
++      (∀ z ∈ M, 1 ≤ deg P z) → Covers M P Z → w ≤ ∑ c ∈ Z, pay k M c)
++    (test : (b-r)*60 < (v-k)*w) : LowerBound v k 3 (b+1) := by
++  intro B h
++  by_contra! bad
++  have sb : B.card ≤ b := by omega
++  have hp := pairs_three (p := 2) h (by simpa using pair)
++  have low := point_min h hp point
++  obtain ⟨x,hx⟩ : ∃ x, deg B x = r := by
++    by_contra! no
++    have g := sum_le_sum (s := univ) (fun z _ => show r+1 ≤ deg B z by
++      have := low z; have := no z; omega)
++    rw [sum_const,Nat.nsmul_eq_mul,card_univ,Fintype.card_fin,total h] at g
++    exact small.not_ge (g.trans (Nat.mul_le_mul_right k sb))
++  obtain ⟨a,ha,cen⟩ := centre h hv hp x hx spec
++  obtain ⟨haB,hxa⟩ := mem_rows.mp ha
++  let M := a.erase x
++  let Y := univ \ a
++  let P := (rows B x).erase a
++  let Q := B \ rows B x
++  have ma : M.card = k-1 := by unfold M; rw [card_erase_of_mem hxa,h.1 a haB]
++  have ya : Y.card = v-k := by
++    unfold Y; rw [card_sdiff_of_subset (subset_univ a),card_univ,Fintype.card_fin,h.1 a haB]
++  have pr : P.card = r-1 := by unfold P; rw [card_erase_of_mem ha]; exact congrArg (·-1) hx
++  have qr : Q.card ≤ b-r := by
++    unfold Q; rw [card_sdiff_of_subset (show rows B x ⊆ B from filter_subset _ _)]
++    change B.card - deg B x ≤ b-r; omega
++  have splitRow (c : Finset (Fin v)) :
++      (Y ∩ c).card + (a ∩ c).card = c.card := by
++    rw [show Y ∩ c = c \ a by ext; simp [Y,and_comm], inter_comm a c]
++    exact card_sdiff_add_card_inter c a
++  have part (c) (hc : c ∈ Q) : (Y ∩ c).card + (M ∩ c).card = k := by
++    obtain ⟨hcb,no⟩ := mem_sdiff.mp hc
++    have nx : x ∉ c := fun h' => no (mem_rows.mpr ⟨hcb,h'⟩)
++    have eq : M ∩ c = a ∩ c := by
++      ext z
++      by_cases hz : z = x
++      · simp [hz,nx]
++      simp [M,hz]
++    rw [eq,splitRow,h.1 c hcb]
++  have col (c) (hc : c ∈ P) : (M ∩ c).card + (v-k) + 1 = k := by
++    obtain ⟨hcb,hxc⟩ := mem_rows.mp (mem_erase.mp hc).2
++    have sub : Y ⊆ c := fun y hy => cen y (mem_sdiff.mp hy).2 c hc
++    have t := splitRow c
++    rw [inter_eq_left.mpr sub,ya,h.1 c hcb] at t
++    rw [show M ∩ c = (a ∩ c).erase x by ext; simp [M],
++      card_erase_of_mem (mem_inter.mpr ⟨hxa,hxc⟩)]
++    have : 0 < (a ∩ c).card := card_pos.mpr ⟨x,mem_inter.mpr ⟨hxa,hxc⟩⟩
++    omega
++  have positive (z) (hz : z ∈ M) : 1 ≤ deg P z := by
++    have e : rows P z = (rows (rows B x) z).erase a := by ext; simp [P,and_assoc]
++    unfold deg
++    rw [e,card_erase_of_mem (mem_rows.mpr ⟨ha,(mem_erase.mp hz).2⟩)]
++    have l := hp x z (mem_erase.mp hz).1
++    unfold mult deg at l
++    omega
++  have forY (y) (hy : y ∈ Y) : w ≤ ∑ c ∈ rows Q y, pay k M c := by
++    have ny := (mem_sdiff.mp hy).2
++    apply localBound M P _ ma pr ((card_le_card (filter_subset _ _)).trans qr) _ col positive
++    · intro z hz u hu ne
++      have yz : z ≠ y := by rintro rfl; exact ny (mem_erase.mp hz).2
++      have yu : u ≠ y := by rintro rfl; exact ny (mem_erase.mp hu).2
++      obtain ⟨c,hc,s⟩ := h.2 (insert y {z,u}) (by
++        rw [card_insert_of_notMem (by simp [yz.symm,yu.symm]),card_pair_eq_two_iff.mpr ne])
++      have yc := s (show y ∈ insert y ({z,u} : Finset _) by simp)
++      refine ⟨c,?_,s (by simp),s (by simp)⟩
++      by_cases hxc : x ∈ c
++      · exact mem_union_left _ (mem_erase.mpr ⟨by rintro rfl; contradiction,
++          mem_rows.mpr ⟨hc,hxc⟩⟩)
++      exact mem_union_right _ (mem_rows.mpr ⟨mem_sdiff.mpr
++        ⟨hc,fun e => hxc (mem_rows.mp e).2⟩,yc⟩)
++    · have sub : P ⊆ rows B y := fun c hc => mem_rows.mpr
++        ⟨(mem_rows.mp (mem_erase.mp hc).2).1,cen y ny c hc⟩
++      have eq : rows Q y = rows B y \ P := by
++        ext c
++        by_cases e : c = a
++        · simp [e,ny]
++        simp [P,Q,e]
++        tauto
++      change (rows Q y).card + (r-1) + (v-1)*r ≤ b*k
++      rw [eq,card_sdiff_of_subset sub, ← pr, Nat.sub_add_cancel (card_le_card sub)]
++      exact (point_max h low y).trans (Nat.mul_le_mul_right k sb)
++  have fin := (sum_le_sum forY).trans (pay_total Q M Y part)
++  rw [sum_const,Nat.nsmul_eq_mul,ya] at fin
++  exact test.not_ge (fin.trans (Nat.mul_le_mul_right 60 qr))
++
++private theorem sum_on_M {M : Finset (Fin v)} {P : Finset (Finset (Fin v))}
++    {j : ℕ} (bound : ∀ a ∈ P, (M ∩ a).card = j) :
++    ∑ z ∈ M, deg P z = P.card * j := by rw [sum_deg,sum_const_nat bound]
++
++private theorem six_uniform {M : Finset (Fin v)} {P : Finset (Finset (Fin v))}
++    (sz : M.card = 6) (low : ∀ z ∈ M, 1 ≤ deg P z) (tot : ∑ z ∈ M, deg P z = 6) :
++    ∀ z ∈ M, deg P z = 1 := by
++  intro z hz
++  have h := point_upper low hz
++  rw [tot,sz] at h
++  have := low z hz
++  omega
++
++theorem lower_9_6_3 : LowerBound 9 6 3 7 := by
++  refine from_cost (r := 4) 60 (by decide) (by decide) (by decide)
++    (by decide) (by decide) ?_ (by decide)
++  intro M P Z n pr _ hi col pos cov
++  have thin (a) (ha : a ∈ P) : (M ∩ a).card = 2 := by have := col a ha; omega
++  apply five_cost cov n (fun a ha => (thin a ha).le) _ (by omega)
++  intro z hz
++  have h := point_upper pos hz
++  rw [sum_on_M thin,pr,n] at h
++  omega
++
++theorem lower_10_7_3 : LowerBound 10 7 3 6 := by
++  refine from_cost (r := 3) 46 (by decide) (by decide) (by decide)
++    (by decide) (by decide) ?_ (by decide)
++  intro M P Z n pr cap _ col pos cov
++  have thin (a) (ha : a ∈ P) : (M ∩ a).card = 3 := by have := col a ha; omega
++  exact six_cost cov n (fun a ha => (thin a ha).le)
++    (six_uniform n pos (by rw [sum_on_M thin,pr])) (.inl cap)
++
++theorem lower_11_7_3 : LowerBound 11 7 3 8 := by
++  refine from_cost (r := 4) 46 (by decide) (by decide) (by decide)
++    (by decide) (by decide) ?_ (by decide)
++  intro M P Z n pr cap _ col pos cov
++  have thin (a) (ha : a ∈ P) : (M ∩ a).card = 2 := by have := col a ha; omega
++  refine six_cost cov n (fun a ha => (thin a ha).le.trans (by decide))
++    (six_uniform n pos (by rw [sum_on_M thin,pr])) ?_
++  exact or_iff_not_imp_left.mpr fun h => ⟨by omega,fun a ha => (thin a ha).le⟩
++
++theorem lower_10_7_4 : LowerBound 10 7 4 10 := pointDeletion lower_9_6_3
++theorem lower_11_8_4 : LowerBound 11 8 4 9 := pointDeletion lower_10_7_3
++theorem lower_12_8_4 : LowerBound 12 8 4 12 := pointDeletion lower_11_7_3
++
++end LeapsInBounds.Proofs.CoveringDesignCentre
+diff --git a/formal/LeapsInBounds/Proofs/CoveringDesignCounts.lean b/formal/LeapsInBounds/Proofs/CoveringDesignCounts.lean
+new file mode 100644
+index 0000000..396bc6f
+--- /dev/null
++++ b/formal/LeapsInBounds/Proofs/CoveringDesignCounts.lean
+@@ -0,0 +1,110 @@
++module
++
++public import LeapsInBounds.Proofs.CoveringDesignLift
++public import Mathlib.Algebra.BigOperators.Ring.Finset
++public import Mathlib.Algebra.Order.BigOperators.Group.Finset
++public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
++
++/-! Incidence counts for arbitrary families of blocks on a finite point set. -/
++@[expose] public section
++namespace LeapsInBounds.Proofs.CoveringDesignCounts
++open Finset LeapsInBounds.CoveringDesign
++variable {v k t : ℕ} {B : Finset (Finset (Fin v))}
++
++def rows (B : Finset (Finset (Fin v))) (x : Fin v) := B.filter (x ∈ ·)
++
++def deg (B : Finset (Finset (Fin v))) (x : Fin v) := (rows B x).card
++
++def mult (B : Finset (Finset (Fin v))) (x y : Fin v) := deg (rows B x) y
++
++@[simp] theorem mem_rows {a : Finset (Fin v)} {x : Fin v} :
++    a ∈ rows B x ↔ a ∈ B ∧ x ∈ a := mem_filter
++
++theorem swap (B : Finset (Finset (Fin v))) (x y : Fin v) :
++    rows (rows B x) y = rows (rows B y) x := by ext; simp [and_comm, and_left_comm]
++
++theorem symm (B : Finset (Finset (Fin v))) (x y : Fin v) : mult B x y = mult B y x :=
++  congrArg card (swap B x y)
++
++theorem sum_deg (B : Finset (Finset (Fin v))) (S : Finset (Fin v)) :
++    ∑ x ∈ S, deg B x = ∑ a ∈ B, (S ∩ a).card := by
++  simp only [deg, rows, card_filter]
++  rw [sum_comm]
++  exact sum_congr rfl fun a _ => by rw [← card_filter, filter_mem_eq_inter]
++
++theorem total (hB : IsCovering v k t B) : ∑ x, deg B x = B.card * k := by
++  rw [sum_deg]
++  exact sum_const_nat fun a ha => by rw [univ_inter, hB.1 a ha]
++
++theorem others (hB : IsCovering v k t B) (x : Fin v) :
++    ∑ y ∈ univ.erase x, mult B x y = deg B x * (k - 1) := by
++  unfold mult
++  rw [sum_deg]
++  apply sum_const_nat
++  intro a ha
++  obtain ⟨h, hx⟩ := mem_rows.mp ha
++  rw [show univ.erase x ∩ a = a.erase x by ext; simp, card_erase_of_mem hx, hB.1 a h]
++
++theorem point_upper {α : Type} [DecidableEq α] {S : Finset α} {f : α → ℕ}
++    {m : ℕ} (h : ∀ x ∈ S, m ≤ f x) {x} (hx : x ∈ S) :
++    f x + (S.card - 1) * m ≤ ∑ y ∈ S, f y := by
++  have hh := sum_le_sum (s := S.erase x) (fun y hy => h y (mem_erase.mp hy).2)
++  rw [sum_const, Nat.nsmul_eq_mul, card_erase_of_mem hx] at hh
++  rw [← sum_erase_add _ f hx, add_comm]
++  exact Nat.add_le_add_right hh _
++
++def Pairs (B : Finset (Finset (Fin v))) (p : ℕ) : Prop :=
++  ∀ x y, y ≠ x → p ≤ mult B x y
++
++theorem pairs_two (hB : IsCovering v k 2 B) : Pairs B 1 := by
++  intro x y ne
++  obtain ⟨a,ha,s⟩ := hB.2 {y,x} (card_pair_eq_two_iff.mpr ne)
++  exact card_pos.mpr ⟨a, mem_rows.mpr ⟨mem_rows.mpr ⟨ha, s (by simp)⟩, s (by simp)⟩⟩
++
++theorem pairs_three {p : ℕ} (hB : IsCovering v k 3 B)
++    (test : (p - 1) * (k - 2) < v - 2) : Pairs B p := by
++  intro x y ne
++  let S := (univ.erase x).erase y
++  have sz : S.card = v - 2 := by
++    unfold S
++    rw [card_erase_of_mem (mem_erase.mpr ⟨ne,mem_univ _⟩),
++      card_erase_of_mem (mem_univ _), card_univ, Fintype.card_fin]
++    omega
++  have low (z) (hz : z ∈ S) : 1 ≤ deg (rows (rows B x) y) z := by
++    have nz := (mem_erase.mp hz).1
++    have nx := (mem_erase.mp (mem_erase.mp hz).2).1
++    obtain ⟨a,ha,s⟩ := hB.2 (insert z {y,x}) (by
++      rw [card_insert_of_notMem (by simp [nz,nx]),card_pair_eq_two_iff.mpr ne])
++    exact card_pos.mpr ⟨a, mem_rows.mpr ⟨mem_rows.mpr ⟨mem_rows.mpr
++      ⟨ha,s (by simp)⟩,s (by simp)⟩,s (by simp)⟩⟩
++  have hi (a) (ha : a ∈ rows (rows B x) y) : (S ∩ a).card = k - 2 := by
++    obtain ⟨ha', hy⟩ := mem_rows.mp ha
++    obtain ⟨h,hx⟩ := mem_rows.mp ha'
++    rw [show S ∩ a = (a.erase x).erase y by ext; simp [S],
++      card_erase_of_mem (mem_erase.mpr ⟨ne, hy⟩), card_erase_of_mem hx, hB.1 a h]
++    omega
++  have h := sum_le_sum low
++  rw [sum_const, Nat.nsmul_eq_mul, mul_one, sz, sum_deg, sum_const_nat hi] at h
++  by_contra! small
++  exact test.not_ge (h.trans (Nat.mul_le_mul_right _ (show mult B x y ≤ p - 1 by omega)))
++
++theorem point_min {p r : ℕ} (hB : IsCovering v k t B) (hp : Pairs B p)
++    (test : (r - 1) * (k - 1) < (v - 1) * p) (x : Fin v) : r ≤ deg B x := by
++  have h := sum_le_sum (s := univ.erase x) fun y hy => hp x y (mem_erase.mp hy).1
++  rw [sum_const, Nat.nsmul_eq_mul, card_erase_of_mem (mem_univ _), card_univ,
++      Fintype.card_fin, others hB] at h
++  by_contra! small
++  exact test.not_ge (h.trans (Nat.mul_le_mul_right _ (by omega)))
++
++theorem point_max {r : ℕ} (hB : IsCovering v k t B) (low : ∀ x, r ≤ deg B x)
++    (x : Fin v) : deg B x + (v - 1) * r ≤ B.card * k := by
++  have h := point_upper (S := univ) (f := deg B) (fun y _ => low y) (mem_univ x)
++  rwa [total hB,card_univ,Fintype.card_fin] at h
++
++theorem pair_max {p : ℕ} (hB : IsCovering v k t B) (hp : Pairs B p)
++    {x y : Fin v} (ne : y ≠ x) : mult B x y + (v - 2) * p ≤ deg B x * (k - 1) := by
++  have h := point_upper (S := univ.erase x) (f := mult B x)
++    (fun z hz => hp x z (mem_erase.mp hz).1) (mem_erase.mpr ⟨ne, mem_univ _⟩)
++  rwa [others hB,card_erase_of_mem (mem_univ _),card_univ,Fintype.card_fin,Nat.sub_sub] at h
++
++end LeapsInBounds.Proofs.CoveringDesignCounts
+diff --git a/formal/LeapsInBounds/Proofs/CoveringDesignLinks.lean b/formal/LeapsInBounds/Proofs/CoveringDesignLinks.lean
+new file mode 100644
+index 0000000..e0fcd1f
+--- /dev/null
++++ b/formal/LeapsInBounds/Proofs/CoveringDesignLinks.lean
+@@ -0,0 +1,144 @@
++module
++
++public import LeapsInBounds.Proofs.CoveringDesignCounts
++
++/-!
++# Little excess in a triple covering
++
++Write r,p for the point and pair minima. If r(k−1) = (v−1)p,
++a pair above p has two endpoints above r. With only one or two
++extra incidences, this would force too many blocks on one pair.
++-/
++@[expose] public section
++namespace LeapsInBounds.Proofs.CoveringDesignLinks
++open Finset LeapsInBounds.CoveringDesign CoveringDesignCounts CoveringDesignLift
++variable {v k t : ℕ} {B : Finset (Finset (Fin v))}
++
++theorem pair_sum (hB : IsCovering v k t B) {x y : Fin v} (ne : y ≠ x) :
++    ∑ z ∈ (univ.erase x).erase y, deg (rows (rows B x) y) z =
++      mult B x y * (k-2) := by
++  rw [sum_deg]
++  apply sum_const_nat
++  intro a ha
++  obtain ⟨ha', hy⟩ := mem_rows.mp ha
++  obtain ⟨h,hx⟩ := mem_rows.mp ha'
++  rw [show (univ.erase x).erase y ∩ a = (a.erase x).erase y by ext; simp,
++      card_erase_of_mem (mem_erase.mpr ⟨ne, hy⟩), card_erase_of_mem hx, hB.1 a h]
++  omega
++
++theorem triple (hB : IsCovering v k 3 B) {x y z : Fin v} (h : y ≠ x)
++    (hz : z ∈ (univ.erase x).erase y) : 1 ≤ deg (rows (rows B x) y) z := by
++  have nz := (mem_erase.mp hz).1
++  have nx := (mem_erase.mp (mem_erase.mp hz).2).1
++  obtain ⟨a,ha,s⟩ := hB.2 (insert z {y,x}) (by
++    rw [card_insert_of_notMem (by simp [nz,nx]),card_pair_eq_two_iff.mpr h])
++  exact card_pos.mpr ⟨a, mem_rows.mpr ⟨mem_rows.mpr ⟨mem_rows.mpr
++    ⟨ha,s (by simp)⟩,s (by simp)⟩,s (by simp)⟩⟩
++
++/-- Count ordered pairs off x,y in the blocks through x. Each occurrence
++of y uses up two sets of k−2 possible ordered pairs. -/
++theorem leave_pair (hB : IsCovering v k 3 B) {x y : Fin v} (h : y ≠ x) :
++    (v-2)*(v-3) + mult B x y * (k-2) ≤
++      (deg B x * (k-1) - mult B x y) * (k-2) := by
++  have row (z) (hz : z ∈ (univ.erase x).erase y) :
++      (v-3) + deg (rows (rows B x) y) z ≤ mult B x z * (k-2) := by
++    obtain ⟨ne,hz'⟩ := mem_erase.mp hz
++    have hx := (mem_erase.mp hz').1
++    have hh := point_upper (S := (univ.erase x).erase z)
++      (f := deg (rows (rows B x) z)) (fun _ hw => triple hB hx hw)
++      (mem_erase.mpr ⟨ne.symm,mem_erase.mpr ⟨h,mem_univ _⟩⟩)
++    rw [pair_sum hB hx, card_erase_of_mem hz',card_erase_of_mem (mem_univ _),
++        card_univ,Fintype.card_fin,mul_one] at hh
++    change mult (rows B x) z y + _ ≤ _ at hh
++    rw [symm (rows B x) z y] at hh
++    change (v-3) + mult (rows B x) y z ≤ _
++    omega
++  have hh := sum_le_sum row
++  have tot := sum_erase_add (univ.erase x) (mult B x) (mem_erase.mpr ⟨h,mem_univ _⟩)
++  rw [others hB] at tot
++  rw [sum_add_distrib, sum_const, Nat.nsmul_eq_mul, pair_sum hB h, ← sum_mul,
++    card_erase_of_mem (mem_erase.mpr ⟨h,mem_univ _⟩), card_erase_of_mem (mem_univ _),
++    card_univ, Fintype.card_fin, Nat.sub_sub, Nat.add_comm 1 1] at hh
++  rw [← tot,Nat.add_sub_cancel]
++  exact hh
++
++/-- An affine cap on pair multiplicity in terms of the partner's excess. -/
++theorem excess_sum {r p c : ℕ} (hB : IsCovering v k t B) (x : Fin v)
++    (line : ∀ y, y ≠ x → mult B x y + c*r ≤ p + c*deg B y) :
++    deg B x * (k-1) + (v-1)*(c*r) ≤ (v-1)*p + c*(B.card*k - deg B x) := by
++  have h := sum_le_sum (s := univ.erase x) fun y hy => line y (mem_erase.mp hy).1
++  have tot := sum_erase_add univ (deg B) (mem_univ x)
++  rw [total hB] at tot
++  rw [sum_add_distrib,sum_add_distrib,others hB,sum_const,sum_const,← mul_sum,
++    Nat.nsmul_eq_mul,Nat.nsmul_eq_mul,card_erase_of_mem (mem_univ _),card_univ,
++    Fintype.card_fin] at h
++  rw [← tot,Nat.add_sub_cancel]
++  exact h
++
++theorem size_from_degree {b r : ℕ} (hB : IsCovering v k t B)
++    (low : ∀ x, r ≤ deg B x) (test : (b-1)*k < v*r) (small : B.card ≤ b) :
++    B.card = b := by
++  have h := sum_le_sum (s := univ) fun x _ => low x
++  rw [sum_const,Nat.nsmul_eq_mul,card_univ,Fintype.card_fin,total hB] at h
++  by_contra ne
++  exact test.not_ge (h.trans (Nat.mul_le_mul_right k (by omega)))
++
++theorem joint {r : ℕ} (hB : IsCovering v k t B) (low : ∀ z, r ≤ deg B z)
++    {x y : Fin v} (ne : y ≠ x) : deg B x + deg B y + (v-2)*r ≤ B.card*k := by
++  have hh := point_upper (S := univ.erase x) (f := deg B)
++    (fun z _ => low z) (mem_erase.mpr ⟨ne,mem_univ _⟩)
++  have h := sum_erase_add univ (deg B) (mem_univ x)
++  rw [total hB] at h
++  rw [card_erase_of_mem (mem_univ _),card_univ,Fintype.card_fin,Nat.sub_sub,show 1+1 = (2:ℕ) by rfl] at hh
++  omega
++
++theorem lower_triple_excess {b r p : ℕ} (c : ℕ)
++    (pair : (p-1)*(k-2) < v-2) (point : (r-1)*(k-1) < (v-1)*p)
++    (size : (b-1)*k < v*r) (extra : v*r < b*k)
++    (line : ∀ d e q : Fin (b+1), r < d.val → r ≤ e.val →
++      d.val + e.val + (v-2)*r ≤ b*k →
++      q.val + (v-2)*p ≤ e.val*(k-1) →
++      (v-2)*(v-3) + q.val*(k-2) ≤ (d.val*(k-1)-q.val)*(k-2) →
++      q.val + c*r ≤ p + c*e.val)
++    (test : (v-1)*p + c*(b*k-(r+1)) < (r+1)*(k-1) + (v-1)*(c*r)) :
++    LowerBound v k 3 (b+1) := by
++  intro B hB
++  by_contra! small
++  have hp := pairs_three hB pair
++  have low := point_min hB hp point
++  have sz := size_from_degree hB low size (by omega)
++  have some_high : ∃ x, r < deg B x := by
++    by_contra! none
++    have h := sum_le_sum (s := univ) fun x _ => none x
++    rw [total hB,sz,sum_const,Nat.nsmul_eq_mul,card_univ,Fintype.card_fin] at h
++    exact extra.not_ge h
++  obtain ⟨x,hx⟩ := some_high
++  have cap (z) : deg B z ≤ b := (card_le_card (filter_subset _ _)).trans_eq sz
++  have hh := excess_sum (p := p) (c := c) (r := r) hB x (by
++    intro y ne
++    have mq : mult B x y ≤ b := (card_le_card (filter_subset _ _)).trans (cap x)
++    have hy := pair_max hB hp ne.symm
++    rw [symm B y x] at hy
++    exact line ⟨_,Nat.lt_succ_of_le (cap x)⟩ ⟨_,Nat.lt_succ_of_le (cap y)⟩
++      ⟨_,Nat.lt_succ_of_le mq⟩ hx (low y) (by simpa [sz] using joint hB low ne) hy (leave_pair hB ne))
++  rw [sz] at hh
++  have := Nat.mul_le_mul_right (k-1) (show r+1 ≤ deg B x from hx)
++  have := Nat.mul_le_mul_left c (show b*k - deg B x ≤ b*k - (r+1) by omega)
++  omega
++
++set_option maxRecDepth 4000 in
++theorem lower_7_4_3 : LowerBound 7 4 3 12 :=
++  lower_triple_excess (r := 6) (p := 3) 2 (by decide) (by decide) (by decide)
++    (by decide) (by decide +kernel) (by decide)
++
++theorem lower_8_5_4 : LowerBound 8 5 4 20 := pointDeletion lower_7_4_3
++theorem lower_9_6_5 : LowerBound 9 6 5 30 := pointDeletion lower_8_5_4
++
++set_option maxRecDepth 4000 in
++theorem lower_9_5_3 : LowerBound 9 5 3 12 :=
++  lower_triple_excess (r := 6) (p := 3) 4 (by decide) (by decide) (by decide)
++    (by decide) (by decide +kernel) (by decide)
++
++theorem lower_10_6_4 : LowerBound 10 6 4 20 := pointDeletion lower_9_5_3
++
++end LeapsInBounds.Proofs.CoveringDesignLinks
+diff --git a/formal/LeapsInBounds/Proofs/CoveringDesignMoments.lean b/formal/LeapsInBounds/Proofs/CoveringDesignMoments.lean
+new file mode 100644
+index 0000000..52ea77f
+--- /dev/null
++++ b/formal/LeapsInBounds/Proofs/CoveringDesignMoments.lean
+@@ -0,0 +1,195 @@
++module
++
++public import LeapsInBounds.Proofs.CoveringDesignCounts
++
++/-!
++# Charging ordered pairs of blocks
++
++Split a budget W for a pair of distinct blocks among their common points.
++At x, the sum of the intersection sizes minus one is the sum of q(q−1)
++over all other points y, where q counts blocks on x and y. An affine
++lower bound on each share, and an affine upper bound on q(q−1), give a
++lower bound on the total received by x. The latter sum is even.
++-/
++
++@[expose] public section
++namespace LeapsInBounds.Proofs.CoveringDesignMoments
++open Finset LeapsInBounds.CoveringDesign CoveringDesignCounts
++variable {v k t : ℕ} {B : Finset (Finset (Fin v))}
++
++private def off (B : Finset (Finset (Fin v))) (f : Finset (Fin v) → Finset (Fin v) → ℕ) :=
++  ∑ a ∈ B, ∑ b ∈ B.erase a, f a b
++
++private theorem off_const (B : Finset (Finset (Fin v))) (c : ℕ) :
++    off B (fun _ _ => c) = B.card * ((B.card - 1) * c) := by
++  apply sum_const_nat
++  intro a ha
++  rw [sum_const, Nat.nsmul_eq_mul, card_erase_of_mem ha]
++
++private theorem exchange (B : Finset (Finset (Fin v))) (S : Finset (Fin v))
++    (f : Finset (Fin v) → Finset (Fin v) → ℕ) :
++    ∑ x ∈ S, off (rows B x) f = off B (fun a b => (S ∩ (a ∩ b)).card * f a b) := by
++  have rewrite (x : Fin v) : off (rows B x) f =
++      off B (fun a b => if x ∈ a ∩ b then f a b else 0) := by
++    unfold off rows
++    rw [sum_filter]
++    refine sum_congr rfl fun a _ => ?_
++    by_cases hx : x ∈ a
++    · rw [ite_eq_left hx, show (B.filter (x ∈ ·)).erase a = (B.erase a).filter (x ∈ ·) by
++        ext; simp [and_assoc], sum_filter]
++      simp [hx]
++    · simp [hx]
++  simp_rw [rewrite]
++  unfold off
++  rw [sum_comm]
++  refine sum_congr rfl fun a _ => ?_
++  rw [sum_comm]
++  refine sum_congr rfl fun b _ => ?_
++  rw [← sum_filter, sum_const, Nat.nsmul_eq_mul, filter_mem_eq_inter]
++
++private def charge (w : ℕ) (B : Finset (Finset (Fin v))) (x : Fin v) :=
++  off (rows B x) fun a b => w / (a ∩ b).card
++
++private theorem budget (w : ℕ) (B : Finset (Finset (Fin v))) :
++    ∑ x, charge w B x ≤ B.card * ((B.card - 1) * w) := by
++  unfold charge
++  rw [exchange, ← off_const]
++  refine sum_le_sum fun a _ => sum_le_sum fun b _ => ?_
++  dsimp only
++  rw [univ_inter, mul_comm]
++  exact Nat.div_mul_le_self _ _
++
++private theorem shared (B : Finset (Finset (Fin v))) (x : Fin v) :
++    off (rows B x) (fun a b => (a ∩ b).card - 1) =
++    ∑ y ∈ univ.erase x, mult B x y * (mult B x y - 1) := by
++  have h := exchange (rows B x) (univ.erase x) (fun _ _ => 1)
++  simp_rw [off_const, mul_one] at h
++  refine Eq.trans ?_ h.symm
++  refine sum_congr rfl fun a ha => sum_congr rfl fun b hb => ?_
++  dsimp only
++  rw [show univ.erase x ∩ (a ∩ b) = (a ∩ b).erase x by ext; simp,
++    card_erase_of_mem (mem_inter.mpr ⟨(mem_rows.mp ha).2,
++      (mem_rows.mp (mem_erase.mp hb).2).2⟩)]
++
++private theorem local_charge (hB : IsCovering v k t B) (x : Fin v) (w n m : ℕ)
++    (line : ∀ s : Fin (k+1), 0 < s.val → n ≤ w / s.val + m * (s.val - 1)) :
++    deg B x * ((deg B x - 1) * n) ≤ charge w B x +
++      m * ∑ y ∈ univ.erase x, mult B x y * (mult B x y - 1) := by
++  rw [← shared]
++  unfold charge deg
++  rw [← off_const]
++  unfold off
++  simp_rw [mul_sum, ← sum_add_distrib]
++  refine sum_le_sum fun a ha => sum_le_sum fun b hb => ?_
++  have cap := (card_le_card (inter_subset_left (s₁ := a) (s₂ := b))).trans_eq
++    (hB.1 a (mem_rows.mp ha).1)
++  exact line ⟨_, Nat.lt_succ_of_le cap⟩ (card_pos.mpr ⟨x, mem_inter.mpr
++    ⟨(mem_rows.mp ha).2, (mem_rows.mp (mem_erase.mp hb).2).2⟩⟩)
++
++private theorem even_pred (q : ℕ) : q * (q-1) = 2 * (q * (q-1) / 2) := by
++  have h : (q * (q-1)) % 2 = 0 := by
++    rw [Nat.mul_mod]
++    rcases Nat.mod_two_eq_zero_or_one q with h|h
++    · simp [h]
++    · rw [show (q-1) % 2 = 0 by omega]; simp
++  omega
++
++/-- A point of degree d has pair counts q with sum d(k−1). Any affine
++upper bound q(q−1) ≤ u q − l can therefore be summed exactly. -/
++private theorem column (hB : IsCovering v k t B) {p : ℕ} (hp : Pairs B p)
++    (x : Fin v) (u l : ℕ)
++    (bound : ∀ q : Fin (deg B x+1), p ≤ q.val →
++      q.val + (v-2)*p ≤ deg B x*(k-1) → q.val*(q.val-1) + l ≤ u*q.val) :
++    ∑ y ∈ univ.erase x, mult B x y * (mult B x y - 1) ≤
++      2 * ((u*(deg B x*(k-1)) - (v-1)*l) / 2) := by
++  let f (y) := mult B x y * (mult B x y - 1)
++  have hh (y) (hy : y ∈ univ.erase x) : f y + l ≤ u * mult B x y := by
++    have h : mult B x y ≤ deg B x := card_le_card (filter_subset _ _)
++    exact bound ⟨_,Nat.lt_succ_of_le h⟩ (hp x y (mem_erase.mp hy).1)
++      (pair_max hB hp (mem_erase.mp hy).1)
++  have h := sum_le_sum hh
++  rw [sum_add_distrib, sum_const, Nat.nsmul_eq_mul, card_erase_of_mem (mem_univ _),
++    card_univ, Fintype.card_fin, ← mul_sum, others hB] at h
++  have ev : ∑ y ∈ univ.erase x, f y = 2 * ∑ y ∈ univ.erase x, f y / 2 := by
++    rw [mul_sum]
++    exact sum_congr rfl fun y _ => even_pred _
++  change ∑ y ∈ univ.erase x, f y ≤ _
++  omega
++
++/-- A row of the numerical test holds the two affine bounds for one degree.
++The entries are n,m for block intersections and u,l for point pairs. -/
++structure Lines where
++  n : ℕ
++  m : ℕ
++  u : ℕ
++  l : ℕ
++
++def Valid (v k p w a c d : ℕ) (f : Lines) : Prop :=
++  (∀ s : Fin (k+1), 0 < s.val → f.n ≤ w / s.val + f.m * (s.val - 1)) ∧
++  (∀ q : Fin (d+1), p ≤ q.val → q.val + (v-2)*p ≤ d*(k-1) →
++    q.val*(q.val-1) + f.l ≤ f.u*q.val) ∧
++  a + f.m * (2 * ((f.u*(d*(k-1)) - (v-1)*f.l) / 2)) ≤ d*((d-1)*f.n) + c*d
++
++instance (v k p w a c d : ℕ) (f : Lines) : Decidable (Valid v k p w a c d f) := by
++  unfold Valid
++  infer_instance
++
++/-- If every possible degree d pays at least a − cd, the ordered block
++pairs must supply at least va − bkc. The numerical hypotheses use only
++bounded quantification over integers. -/
++theorem lower_of_lines {b r p : ℕ} (w a c : ℕ) (line : ℕ → Lines)
++    (hp : ∀ B, IsCovering v k t B → Pairs B p)
++    (start : (r-1)*(k-1) < (v-1)*p)
++    (check : ∀ i : Fin (b+1), r ≤ i.val → i.val + (v-1)*r ≤ b*k →
++      Valid v k p w a c i.val (line i.val))
++    (test : b*((b-1)*w) + c*(b*k) < v*a) :
++    LowerBound v k t (b+1) := by
++  intro B hB
++  by_contra! small
++  have size : B.card ≤ b := by omega
++  have low := point_min hB (hp B hB) start
++  have cost (x : Fin v) (_ : x ∈ univ) : a ≤ charge w B x + c * deg B x := by
++    have dx : deg B x ≤ b := (card_le_card (filter_subset _ _)).trans size
++    obtain ⟨s,q,h⟩ := check ⟨_,Nat.lt_succ_of_le dx⟩ (low x)
++      ((point_max hB low x).trans (Nat.mul_le_mul_right k size))
++    let f := line (deg B x)
++    have lo := local_charge hB x w f.n f.m s
++    have hi := Nat.mul_le_mul_left f.m (column hB (hp B hB) x f.u f.l q)
++    change a + f.m * (2 * ((f.u*(deg B x*(k-1)) - (v-1)*f.l) / 2)) ≤
++      deg B x*((deg B x-1)*f.n) + c*deg B x at h
++    omega
++  have h := sum_le_sum cost
++  rw [sum_add_distrib, ← mul_sum, total hB, sum_const, Nat.nsmul_eq_mul,
++    card_univ, Fintype.card_fin] at h
++  exact test.not_ge (h.trans (Nat.add_le_add
++    ((budget w B).trans (Nat.mul_le_mul size (Nat.mul_le_mul_right w (by omega))))
++    (Nat.mul_le_mul_left c (Nat.mul_le_mul_right k size))))
++
++open CoveringDesignLift
++
++theorem lower_9_4_2 : LowerBound 9 4 2 8 :=
++  lower_of_lines (r := 3) (p := 1) 12 60 0
++    (fun d => if d = 3 then ⟨12,6,2,2⟩ else ⟨8,2,4,4⟩)
++    (fun _ h => pairs_two h) (by decide) (by decide) (by decide)
++
++theorem lower_12_5_2 : LowerBound 12 5 2 9 :=
++  lower_of_lines (r := 3) (p := 1) 60 360 20
++    (fun d => if d = 3 then ⟨60,30,2,2⟩ else if d ≤ 5 then ⟨40,10,d,d⟩
++      else ⟨12,0,d,d⟩)
++    (fun _ h => pairs_two h) (by decide) (by decide) (by decide)
++
++theorem lower_15_5_2 : LowerBound 15 5 2 13 :=
++  lower_of_lines (r := 4) (p := 1) 12 108 0 (fun _ => ⟨12,6,3,3⟩)
++    (fun _ h => pairs_two h) (by decide) (by decide) (by decide)
++
++theorem lower_16_7_2 : LowerBound 16 7 2 8 :=
++  lower_of_lines (r := 3) (p := 1) 12 32 0
++    (fun d => if d = 3 then ⟨8,2,3,3⟩ else ⟨6,1,4,4⟩)
++    (fun _ h => pairs_two h) (by decide) (by decide) (by decide)
++
++theorem lower_13_6_3 : LowerBound 13 6 3 20 := pointDeletion lower_12_5_2
++theorem lower_14_7_4 : LowerBound 14 7 4 40 := pointDeletion lower_13_6_3
++theorem lower_15_8_5 : LowerBound 15 8 5 75 := pointDeletion lower_14_7_4
++theorem lower_16_6_3 : LowerBound 16 6 3 35 := pointDeletion lower_15_5_2
++
++end LeapsInBounds.Proofs.CoveringDesignMoments
+diff --git a/formal/LeapsInBounds/Proofs/CoveringDesignSmall.lean b/formal/LeapsInBounds/Proofs/CoveringDesignSmall.lean
+new file mode 100644
+index 0000000..6b20821
+--- /dev/null
++++ b/formal/LeapsInBounds/Proofs/CoveringDesignSmall.lean
+@@ -0,0 +1,187 @@
++module
++
++public import LeapsInBounds.Proofs.CoveringDesignLinks
++
++/-!
++# A small link and the blocks that complete it
++
++Fix a point x and one block A through it. Write M = A − {x}.
++Suppose the other blocks P through x contain every point outside A.
++For each y outside A the blocks Z through y but off x must complete
++the pair coverage of M left by P. Each such block pays y a share
++of 60 divided by the number of points it contains outside A.
++-/
++@[expose] public section
++namespace LeapsInBounds.Proofs.CoveringDesignSmall
++open Finset LeapsInBounds.CoveringDesign CoveringDesignCounts CoveringDesignLinks
++variable {v : ℕ} {P Z : Finset (Finset (Fin v))} {M : Finset (Fin v)}
++
++def Covers (M : Finset (Fin v)) (P Z : Finset (Finset (Fin v))) : Prop :=
++  ∀ z ∈ M, ∀ w ∈ M, z ≠ w → ∃ a ∈ P ∪ Z, z ∈ a ∧ w ∈ a
++
++def pay (k : ℕ) (M : Finset (Fin v)) (a : Finset (Fin v)) :=
++  60 / (k - (M ∩ a).card)
++
++/-- Counting partners of z inside M forces an occurrence off the link. -/
++private theorem touches (cov : Covers M P Z) (big : 4 < M.card)
++    (thin : ∀ a ∈ P, (M ∩ a).card ≤ 3)
++    (few : ∀ z ∈ M, deg P z = 1 ∨ (deg P z ≤ 2 ∧ ∀ a ∈ P, (M ∩ a).card ≤ 2))
++    (z) (hz : z ∈ M) : 1 ≤ deg Z z := by
++  by_contra! low
++  have bound (w) (hw : w ∈ M.erase z) : 1 ≤ deg (rows P z) w := by
++    obtain ⟨ne,hw'⟩ := mem_erase.mp hw
++    obtain ⟨a,ha,hz',ha'⟩ := cov z hz w hw' ne.symm
++    rcases mem_union.mp ha with h|h
++    · exact card_pos.mpr ⟨a,mem_rows.mpr ⟨mem_rows.mpr ⟨h,hz'⟩,ha'⟩⟩
++    · exact (low.not_ge (card_pos.mpr ⟨a,mem_rows.mpr ⟨h,hz'⟩⟩)).elim
++  have le := sum_le_sum bound
++  rw [sum_const,Nat.nsmul_eq_mul,mul_one,card_erase_of_mem hz,sum_deg] at le
++  have num (h : ℕ) (lim : ∀ a ∈ P, (M ∩ a).card ≤ h) :
++      M.card - 1 ≤ deg P z * (h-1) := by
++    refine le.trans ?_
++    have c (a) (ha : a ∈ rows P z) : (M.erase z ∩ a).card ≤ h-1 := by
++      obtain ⟨hb,hza⟩ := mem_rows.mp ha
++      rw [show M.erase z ∩ a = (M ∩ a).erase z by ext; simp,
++        card_erase_of_mem (mem_inter.mpr ⟨hz,hza⟩)]
++      exact Nat.sub_le_sub_right (lim a hb) 1
++    simpa [deg] using sum_le_sum c
++  rcases few z hz with h|⟨h,h'⟩
++  · have := num 3 thin
++    omega
++  · have := num 2 h'
++    omega
++
++private theorem forced (cov : Covers M P Z) {z : Fin v} (hz : z ∈ M)
++    {a b : Finset (Fin v)} (ha : rows P z = {a}) (hb : rows Z z = {b}) :
++    M \ a ⊆ b := by
++  intro w hw
++  obtain ⟨hw',na⟩ := mem_sdiff.mp hw
++  have za : z ∈ a := (mem_rows.mp (show a ∈ rows P z by simp [ha])).2
++  obtain ⟨c,hc,hz',hwc⟩ := cov z hz w hw' (by rintro rfl; contradiction)
++  rcases mem_union.mp hc with h|h
++  · have hc' : c ∈ rows P z := mem_rows.mpr ⟨h,hz'⟩
++    rw [ha,mem_singleton] at hc'
++    exact (na (hc' ▸ hwc)).elim
++  · have hc' : c ∈ rows Z z := mem_rows.mpr ⟨h,hz'⟩
++    rw [hb,mem_singleton] at hc'
++    exact hc' ▸ hwc
++
++private theorem singleton_cost (cov : Covers M P Z) (sz : M.card = 6)
++    (thin : ∀ a ∈ P, (M ∩ a).card ≤ 3)
++    (uniform : ∀ z ∈ M, deg P z = 1)
++    (pos : ∀ z ∈ M, 1 ≤ deg Z z)
++    (cap : Z.card ≤ 2 ∨ (Z.card = 3 ∧ ∀ a ∈ P, (M ∩ a).card ≤ 2))
++    {z} (hz : z ∈ M) (one : deg Z z = 1) : 46 ≤ ∑ b ∈ Z, pay 7 M b := by
++  obtain ⟨a,ha⟩ := card_eq_one.mp (uniform z hz)
++  obtain ⟨b,hb⟩ := card_eq_one.mp one
++  obtain ⟨haP,hza⟩ := mem_rows.mp (show a ∈ rows P z by simp [ha])
++  obtain ⟨hbZ,hzb⟩ := mem_rows.mp (show b ∈ rows Z z by simp [hb])
++  have sub := forced cov hz ha hb
++  have bc : (M ∩ b).card ≤ 6 := (card_le_card inter_subset_left).trans_eq sz
++  have cheap (c) (_ : c ∈ Z.erase b) : 8 ≤ pay 7 M c := by
++    have h := (card_le_card (show M ∩ c ⊆ M from inter_subset_left)).trans_eq sz
++    unfold pay
++    have test : ∀ i : Fin 7, 8 ≤ 60 / (7 - i.val) := by decide
++    exact test ⟨_,Nat.lt_succ_of_le h⟩
++  have paid := sum_le_sum cheap
++  rw [sum_const,Nat.nsmul_eq_mul,card_erase_of_mem hbZ] at paid
++  by_cases all : M ⊆ b
++  · rw [← sum_erase_add Z _ hbZ]
++    have high : pay 7 M b = 60 := by simp [pay,inter_eq_left.mpr all,sz]
++    omega
++  obtain ⟨w,hw,nw⟩ := not_subset.mp all
++  have wa : w ∈ a := by by_contra no; exact nw (sub (mem_sdiff.mpr ⟨hw,no⟩))
++  rcases cap with two|⟨three,h2⟩
++  · have h : rows Z w ⊆ Z.erase b := by
++      intro c hc
++      obtain ⟨h,h'⟩ := mem_rows.mp hc
++      exact mem_erase.mpr ⟨by rintro rfl; contradiction,h⟩
++    have small := card_le_card h
++    rw [card_erase_of_mem hbZ] at small
++    have one' : (rows Z w).card = 1 := le_antisymm (by omega) (pos w hw)
++    obtain ⟨c,hc⟩ := card_eq_one.mp one'
++    have ha' : rows P w = {a} := by
++      symm
++      apply eq_of_subset_of_card_le (singleton_subset_iff.mpr (mem_rows.mpr ⟨haP,wa⟩))
++      rw [card_singleton]
++      exact (uniform w hw).le
++    have sub' := forced cov hw ha' hc
++    have hbc : c ∈ Z.erase b := h (by simp [hc])
++    have big (u) (hu : u ∈ M) :
++        1 + (if u ∈ a then 0 else 1) ≤ deg Z u := by
++      split
++      · exact pos _ hu
++      · rename_i no
++        have q := mem_sdiff.mpr ⟨hu,no⟩
++        exact one_lt_card.mpr ⟨c,mem_rows.mpr ⟨(mem_erase.mp hbc).2,sub' q⟩,
++          b,mem_rows.mpr ⟨hbZ,sub q⟩,(mem_erase.mp hbc).1⟩
++    have hh := sum_le_sum big
++    rw [sum_add_distrib,sum_const,Nat.nsmul_eq_mul,mul_one,sum_deg,sz] at hh
++    have eq : ∑ u ∈ M, (if u ∈ a then 0 else 1 : ℕ) = (M \ a).card := by
++      rw [← filter_notMem_eq_sdiff,card_filter]; simp
++    rw [eq] at hh
++    have hma := card_sdiff_add_card_inter M a
++    have smallA := thin a haP
++    have line (u) (_ : u ∈ Z) : 10*(M ∩ u).card ≤ pay 7 M u + 20 := by
++      have hu := (card_le_card (show M ∩ u ⊆ M from inter_subset_left)).trans_eq sz
++      exact (by decide : ∀ i : Fin 7, 10*i.val ≤ 60/(7-i.val)+20)
++        ⟨_,Nat.lt_succ_of_le hu⟩
++    have l := sum_le_sum line
++    rw [← mul_sum,sum_add_distrib,sum_const,Nat.nsmul_eq_mul] at l
++    omega
++  · have sub'' : insert z (M \ a) ⊆ M ∩ b := insert_subset (mem_inter.mpr ⟨hz,hzb⟩)
++      (fun u hu => mem_inter.mpr ⟨(mem_sdiff.mp hu).1,sub hu⟩)
++    have lo := card_le_card sub''
++    rw [card_insert_of_notMem (by simp [hza])] at lo
++    have hma := card_sdiff_add_card_inter M a
++    have smallA := h2 a haP
++    have hi : 30 ≤ pay 7 M b :=
++      (by decide : ∀ i : Fin 7, 5 ≤ i.val → 30 ≤ 60/(7-i.val))
++        ⟨_,Nat.lt_succ_of_le bc⟩ (by dsimp; omega)
++    rw [← sum_erase_add Z _ hbZ]
++    omega
++
++/-- Two incidences at every point already force enough total payment.
++Otherwise use a point that occurs in exactly one completing block. -/
++theorem six_cost (cov : Covers M P Z) (sz : M.card = 6)
++    (thin : ∀ a ∈ P, (M ∩ a).card ≤ 3)
++    (uniform : ∀ z ∈ M, deg P z = 1)
++    (cap : Z.card ≤ 2 ∨ (Z.card = 3 ∧ ∀ a ∈ P, (M ∩ a).card ≤ 2)) :
++    46 ≤ ∑ b ∈ Z, pay 7 M b := by
++  have pos := touches cov (by omega) thin (fun z hz => .inl (uniform z hz))
++  by_cases few : ∃ z ∈ M, deg Z z = 1
++  · obtain ⟨z,hz,eq⟩ := few
++    exact singleton_cost cov sz thin uniform pos cap hz eq
++  have two (z) (hz : z ∈ M) : 2 ≤ deg Z z := by
++    have := pos z hz
++    have n : deg Z z ≠ 1 := fun e => few ⟨z,hz,e⟩
++    omega
++  have h := sum_le_sum two
++  rw [sum_const,Nat.nsmul_eq_mul,sz,sum_deg] at h
++  have line (u) (_ : u ∈ Z) : 4*(M ∩ u).card ≤ pay 7 M u := by
++    have hu := (card_le_card (show M ∩ u ⊆ M from inter_subset_left)).trans_eq sz
++    exact (by decide : ∀ i : Fin 7, 4*i.val ≤ 60/(7-i.val)) ⟨_,Nat.lt_succ_of_le hu⟩
++  have l := sum_le_sum line
++  rw [← mul_sum] at l
++  omega
++
++theorem five_cost (cov : Covers M P Z) (sz : M.card = 5)
++    (thin : ∀ a ∈ P, (M ∩ a).card ≤ 2) (few : ∀ z ∈ M, deg P z ≤ 2)
++    (cap : Z.card ≤ 1) : 60 ≤ ∑ b ∈ Z, pay 6 M b := by
++  have pos := touches cov (by omega) (fun a ha => (thin a ha).trans (by decide))
++    (fun z hz => .inr ⟨few z hz,thin⟩)
++  obtain ⟨z,hz⟩ := card_pos.mp (show 0 < M.card by omega)
++  obtain ⟨b,hb⟩ := card_pos.mp (pos z hz)
++  have h : Z = {b} := by
++    symm
++    exact eq_of_subset_of_card_le (singleton_subset_iff.mpr (mem_rows.mp hb).1)
++      (by rw [card_singleton]; exact cap)
++  have sub : M ⊆ b := by
++    intro w hw
++    obtain ⟨c,hc⟩ := card_pos.mp (pos w hw)
++    obtain ⟨hc',h'⟩ := mem_rows.mp hc
++    rw [h,mem_singleton] at hc'
++    exact hc' ▸ h'
++  simp [h,pay,inter_eq_left.mpr sub,sz]
++
++end LeapsInBounds.Proofs.CoveringDesignSmall
+diff --git a/formal/LeapsInBounds/Proofs/CoveringDesignStars.lean b/formal/LeapsInBounds/Proofs/CoveringDesignStars.lean
+new file mode 100644
+index 0000000..7767775
+--- /dev/null
++++ b/formal/LeapsInBounds/Proofs/CoveringDesignStars.lean
+@@ -0,0 +1,86 @@
++module
++public import LeapsInBounds.Proofs.CoveringDesignLinks
++public import Mathlib.Data.Finset.Powerset
++
++/-!
++# Unique supports in a six-block link
++
++A degree-six point in a hypothetical twelve-block covering has three
++blocks in common with every other point. If the support of another
++degree-six point repeats in this link, three points use up the twelve
++blocks in four groups of three. Any fourth minimum point would then
++have odd degree.
++-/
++@[expose] public section
++namespace LeapsInBounds.Proofs.CoveringDesignStars
++open Finset LeapsInBounds.CoveringDesign CoveringDesignCounts CoveringDesignLinks
++
++variable {v k : ℕ} {B : Finset (Finset (Fin v))}
++
++def minima (B : Finset (Finset (Fin v))) := univ.filter (fun x => deg B x = 6)
++@[simp] theorem is_min {x : Fin v} : x ∈ minima B ↔ deg B x = 6 := by simp [minima]
++
++theorem many (hB : IsCovering v k 3 B) (low : ∀ x, 6 ≤ deg B x) :
++    7*v ≤ B.card*k + (minima B).card := by
++  have pt (x) (_ : x ∈ univ) : 7 ≤ deg B x + (if x ∈ minima B then 1 else 0) := by
++    have := low x
++    simp only [is_min]
++    split <;> omega
++  have h := sum_le_sum pt
++  rw [sum_const, Nat.nsmul_eq_mul,card_univ,Fintype.card_fin,sum_add_distrib,total hB,
++      ← card_filter,filter_mem_eq_inter,univ_inter,mul_comm] at h
++  exact h
++
++theorem intersection (B : Finset (Finset (Fin v))) (x y : Fin v) :
++    rows B x ∩ rows B y = rows (rows B x) y := by ext; simp; tauto
++
++theorem unique (size : B.card ≤ 12) (many : 4 ≤ (minima B).card)
++    (low : ∀ x, 6 ≤ deg B x)
++    (exactly : ∀ x ∈ minima B, ∀ y, y ≠ x → mult B x y = 3)
++    {x y z} (hx : x ∈ minima B) (hy : y ∈ minima B) (ny : y ≠ x)
++    (same : rows (rows B x) y = rows (rows B x) z) : y = z := by
++  by_contra ne
++  let X := rows B x
++  let Y := rows B y
++  let Z := rows B z
++  let A := X ∩ Y
++  have sx : X.card = 6 := is_min.mp hx
++  have sy : Y.card = 6 := is_min.mp hy
++  have sz : 6 ≤ Z.card := low z
++  have sa : A.card = 3 := by unfold A X Y; rw [intersection]; exact exactly _ hx _ ny
++  have xz : X ∩ Z = A := by unfold A X Y Z; rw [intersection,intersection,same]
++  have yz : Y ∩ Z = A := by
++    symm
++    refine eq_of_subset_of_card_le ?_ ?_
++    · intro b hb
++      exact mem_inter.mpr ⟨(mem_inter.mp hb).2,(mem_inter.mp (xz.symm ▸ hb : b ∈ X ∩ Z)).2⟩
++    · rw [sa, show Y ∩ Z = rows (rows B y) z from intersection B y z]
++      exact (exactly _ hy _ (Ne.symm ne)).le
++  have both : (X ∪ Y) ∩ Z = A := by rw [union_inter_distrib_right, xz,yz,union_self]
++  have sub (u : Fin v) : rows B u ⊆ B := filter_subset _ _
++  have all : X ∪ Y ∪ Z = B := by
++    refine eq_of_subset_of_card_le (union_subset (union_subset (sub x) (sub y)) (sub z)) ?_
++    have h := card_union_add_card_inter X Y
++    have g := card_union_add_card_inter (X ∪ Y) Z
++    rw [both] at g
++    change (X ∪ Y).card + A.card = _ at h
++    omega
++  have small : ({x,y,z} : Finset _).card < (minima B).card :=
++    (card_insert_le x {y,z}).trans_lt (by rw [card_pair_eq_two_iff.mpr ne]; omega)
++  obtain ⟨w,hw,nw⟩ := exists_mem_notMem_of_card_lt_card small
++  simp only [mem_insert,mem_singleton,not_or] at nw
++  let W := rows B w
++  have count (u) (nu : w ≠ u) : (W ∩ rows B u).card = 3 := by
++    unfold W; rw [intersection]; exact exactly w hw u nu.symm
++  have a := card_union_add_card_inter (W ∩ X) (W ∩ Y)
++  have b := card_union_add_card_inter (W ∩ (X ∪ Y)) (W ∩ Z)
++  have law (U V : Finset (Finset (Fin v))) :
++      (W ∩ U) ∩ (W ∩ V) = W ∩ (U ∩ V) := by ext; simp; tauto
++  rw [law,← inter_union_distrib_left,show (W ∩ X).card = 3 from count x nw.1,
++    show (W ∩ Y).card = 3 from count y nw.2.1] at a
++  rw [law,← inter_union_distrib_left,both,all,inter_eq_left.mpr (sub w),
++    show W.card = 6 from is_min.mp hw,show (W ∩ Z).card = 3 from count z nw.2.2] at b
++  unfold A at b
++  omega
++
++end LeapsInBounds.Proofs.CoveringDesignStars
+diff --git a/formal/LeapsInBounds/Proofs/CoveringDesignTight.lean b/formal/LeapsInBounds/Proofs/CoveringDesignTight.lean
+new file mode 100644
+index 0000000..49da014
+--- /dev/null
++++ b/formal/LeapsInBounds/Proofs/CoveringDesignTight.lean
+@@ -0,0 +1,183 @@
++module
++
++public import LeapsInBounds.Proofs.CoveringDesignLift
++import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
++import Mathlib.Algebra.Group.Action.Defs
++import Mathlib.Algebra.Order.BigOperators.Group.Finset
++
++/-!
++# Pair coverings with v = r(k − 1) + 1 and k > r
++
++Call a point tight if it occurs in exactly r blocks. The blocks through it
++partition the other points once it is removed. If there are more than k
++tight points, every block A misses some tight point x. Each block through
++x that meets A in a tight point meets A only there. At least one of the r
++blocks through x must meet A twice, since k > r. Hence A contains at most
++r − 1 tight points. Counting from any tight point now bounds their total.
++
++The last four applications reuse the point-deletion theorem from PR #621.
++-/
++
++@[expose] public section
++
++namespace LeapsInBounds.Proofs.CoveringDesignTight
++
++open Finset LeapsInBounds.CoveringDesign CoveringDesignLift
++
++variable {v k r : ℕ} {B : Finset (Finset (Fin v))}
++
++private def star (B : Finset (Finset (Fin v))) (x : Fin v) := B.filter (x ∈ ·)
++
++private def tight (B : Finset (Finset (Fin v))) (r : ℕ) :=
++  univ.filter fun x => (star B x).card = r
++
++private theorem count (A : Finset (Fin v)) (P : Finset (Finset (Fin v))) :
++    ∑ x ∈ A, (star P x).card = ∑ b ∈ P, (A ∩ b).card := by
++  simp only [star, card_filter]
++  rw [sum_comm]
++  exact sum_congr rfl fun b _ => by rw [← card_filter, filter_mem_eq_inter]
++
++private theorem meets (hB : IsCovering v k 2 B) {x y : Fin v} (hne : y ≠ x) :
++    1 ≤ (star (star B x) y).card := by
++  obtain ⟨b,hb,sub⟩ := hB.2 {y,x} (card_pair_eq_two_iff.mpr hne)
++  exact card_pos.mpr ⟨b, mem_filter.mpr ⟨mem_filter.mpr ⟨hb, sub (by simp)⟩, sub (by simp)⟩⟩
++
++/-- Count the points of A using the blocks through x. -/
++private theorem cover (hB : IsCovering v k 2 B) {x : Fin v} {A : Finset (Fin v)}
++    (hx : x ∉ A) : A.card ≤ ∑ b ∈ star B x, (A ∩ b).card := by
++  rw [← count]
++  have h := sum_le_sum (s := A) (fun y hy => meets hB (show y ≠ x from
++    fun he => hx (he ▸ hy)))
++  simpa using h
++
++private theorem others (hB : IsCovering v k 2 B) (x : Fin v) :
++    ∑ y ∈ univ.erase x, (star (star B x) y).card = (star B x).card * (k - 1) := by
++  rw [count]
++  apply sum_const_nat
++  intro b hb
++  obtain ⟨h, hx⟩ := mem_filter.mp hb
++  rw [show univ.erase x ∩ b = b.erase x by ext; simp,
++    card_erase_of_mem hx, hB.1 b h]
++
++private theorem minimum_degree (hB : IsCovering v k 2 B) (hk : 1 < k)
++    (hv : v = r * (k - 1) + 1) (x : Fin v) : r ≤ (star B x).card := by
++  have h := sum_le_sum (s := univ.erase x)
++    (fun y hy => meets hB (mem_erase.mp hy).1)
++  rw [others hB, sum_const, smul_eq_mul, mul_one, card_erase_of_mem (mem_univ x),
++    card_univ, Fintype.card_fin, show v - 1 = r * (k - 1) by omega] at h
++  exact Nat.le_of_mul_le_mul_right h (by omega)
++
++/-- Two different blocks containing a tight point have no other common point. -/
++private theorem unique (hB : IsCovering v k 2 B) (hv : v = r * (k - 1) + 1)
++    {x : Fin v} (hx : x ∈ tight B r) {a b : Finset (Fin v)}
++    (ha : a ∈ B) (hb : b ∈ B) (hne : a ≠ b) (hxa : x ∈ a) (hxb : x ∈ b)
++    {y : Fin v} (hya : y ∈ a) (hyb : y ∈ b) : y = x := by
++  by_contra h
++  have low := fun z (hz : z ∈ univ.erase x) => meets hB (mem_erase.mp hz).1
++  have eq : ∑ _z ∈ univ.erase x, 1 = ∑ z ∈ univ.erase x, (star (star B x) z).card := by
++    rw [others hB, (mem_filter.mp hx).2, sum_const, smul_eq_mul, mul_one,
++      card_erase_of_mem (mem_univ x), card_univ, Fintype.card_fin, hv, Nat.add_sub_cancel]
++  have e := (sum_eq_sum_iff_of_le low).mp eq y (mem_erase.mpr ⟨h, mem_univ _⟩)
++  exact hne (card_le_one_iff.mp e.ge (mem_filter.mpr ⟨mem_filter.mpr ⟨ha,hxa⟩,hya⟩)
++    (mem_filter.mpr ⟨mem_filter.mpr ⟨hb,hxb⟩,hyb⟩))
++
++/-- At least one of the r blocks through a tight point off a must cover
++two points of a. That block cannot meet a in any tight point. -/
++private theorem block_cap (hB : IsCovering v k 2 B) (hv : v = r * (k - 1) + 1)
++    (hrk : r < k) (many : k < (tight B r).card) (a : Finset (Fin v)) (ha : a ∈ B) :
++    (tight B r ∩ a).card < r := by
++  obtain ⟨x, hx, hxa⟩ := exists_mem_notMem_of_card_lt_card ((hB.1 a ha).trans_lt many)
++  have dx : (star B x).card = r := (mem_filter.mp hx).2
++  have big : ∃ b ∈ star B x, 1 < (a ∩ b).card := by
++    by_contra! small
++    have h := (cover hB hxa).trans (sum_le_sum small)
++    rw [sum_const, smul_eq_mul, mul_one, dx, hB.1 a ha] at h
++    exact hrk.not_ge h
++  have exclusive (b) (hb : b ∈ star B x) (z) (hz : z ∈ (tight B r ∩ a) ∩ b)
++      (y) (hy : y ∈ a ∩ b) : y = z := by
++    obtain ⟨hz', hzb⟩ := mem_inter.mp hz
++    obtain ⟨hzt, hza⟩ := mem_inter.mp hz'
++    obtain ⟨hbB, hxb⟩ := mem_filter.mp hb
++    exact unique hB hv hzt ha hbB (fun e => hxa (e.symm ▸ hxb)) hza hzb
++      (mem_inter.mp hy).1 (mem_inter.mp hy).2
++  have cap (b) (hb : b ∈ star B x) : ((tight B r ∩ a) ∩ b).card ≤ 1 := by
++    apply card_le_one_iff.mpr
++    intro y z hy hz
++    exact exclusive b hb z hz y (mem_inter.mpr
++      ⟨(mem_inter.mp (mem_inter.mp hy).1).2, (mem_inter.mp hy).2⟩)
++  have strict : ∃ b ∈ star B x, ((tight B r ∩ a) ∩ b).card < 1 := by
++    obtain ⟨b, hb, two⟩ := big
++    refine ⟨b, hb, ?_⟩
++    by_contra! nonempty
++    obtain ⟨z,hz⟩ := card_pos.mp nonempty
++    exact two.not_ge (card_le_one_iff.mpr fun hy hw =>
++      (exclusive b hb z hz _ hy).trans (exclusive b hb z hz _ hw).symm)
++  have h := (cover hB (A := tight B r ∩ a) (x := x)
++    (fun hx' => hxa (mem_inter.mp hx').2)).trans_lt (sum_lt_sum cap strict)
++  simpa [dx] using h
++
++private theorem tight_cap (hB : IsCovering v k 2 B) (hv : v = r * (k - 1) + 1)
++    (hrk : r < k) : (tight B r).card ≤ max k (1 + r * (r - 2)) := by
++  by_cases small : (tight B r).card ≤ k
++  · exact le_max_of_le_left small
++  have many := Nat.lt_of_not_ge small
++  obtain ⟨x,hx⟩ := card_pos.mp (Nat.zero_le k |>.trans_lt many)
++  have dx : (star B x).card = r := (mem_filter.mp hx).2
++  have bound (b) (hb : b ∈ star B x) : ((tight B r).erase x ∩ b).card ≤ r - 2 := by
++    obtain ⟨hbB,hxb⟩ := mem_filter.mp hb
++    have h := block_cap hB hv hrk many b hbB
++    rw [show (tight B r).erase x ∩ b = (tight B r ∩ b).erase x by
++      ext; simp, card_erase_of_mem (mem_inter.mpr ⟨hx,hxb⟩)]
++    omega
++  have h := (cover hB (notMem_erase x (tight B r))).trans (sum_le_sum bound)
++  rw [card_erase_of_mem hx, sum_const, smul_eq_mul, dx] at h
++  exact le_max_of_le_right (by omega)
++
++/-- Every non-tight point contributes at least r + 1 incidences. -/
++theorem incidence_bound (hB : IsCovering v k 2 B) (hv : v = r * (k - 1) + 1)
++    (hr : 2 ≤ r) (hrk : r < k) :
++    v * (r + 1) ≤ B.card * k + max k (1 + r * (r - 2)) := by
++  have pt (x : Fin v) (_ : x ∈ (univ : Finset (Fin v))) :
++      r + 1 ≤ (star B x).card + (if x ∈ tight B r then 1 else 0) := by
++    have h := minimum_degree hB (by omega) hv x
++    simp only [tight, mem_filter, mem_univ, true_and]
++    split <;> omega
++  have total : ∑ b ∈ B, ((univ : Finset (Fin v)) ∩ b).card = B.card * k :=
++    sum_const_nat fun b hb => by rw [univ_inter, hB.1 b hb]
++  have h := sum_le_sum pt
++  rw [sum_const, smul_eq_mul, card_univ, Fintype.card_fin, sum_add_distrib,
++    count, total, ← card_filter, filter_mem_eq_inter, univ_inter] at h
++  exact h.trans (Nat.add_le_add_left (tight_cap hB hv hrk) _)
++
++/-- A numerical test for a lower bound on any pair covering with tight parameters. -/
++theorem lowerBound_of_tight {m : ℕ} (r : ℕ) (hr : 2 ≤ r) (hrk : r < k)
++    (hv : v = r * (k - 1) + 1)
++    (test : (m - 1) * k + max k (1 + r * (r - 2)) < v * (r + 1)) :
++    LowerBound v k 2 m := by
++  intro B hB
++  by_contra! h
++  have le := Nat.mul_le_mul_right k (show B.card ≤ m - 1 by omega)
++  exact test.not_ge ((incidence_bound hB hv hr hrk).trans (Nat.add_le_add_right le _))
++
++theorem lower_10_4_2 : LowerBound 10 4 2 9 :=
++  lowerBound_of_tight 3 (by decide) (by decide) rfl (by decide)
++
++theorem lower_13_5_2 : LowerBound 13 5 2 10 :=
++  lowerBound_of_tight 3 (by decide) (by decide) rfl (by decide)
++
++theorem lower_16_6_2 : LowerBound 16 6 2 10 :=
++  lowerBound_of_tight 3 (by decide) (by decide) rfl (by decide)
++
++theorem lower_11_5_3 : LowerBound 11 5 3 20 :=
++  pointDeletion lower_10_4_2
++
++theorem lower_14_6_3 : LowerBound 14 6 3 24 :=
++  pointDeletion lower_13_5_2
++
++theorem lower_15_7_4 : LowerBound 15 7 4 52 :=
++  pointDeletion lower_14_6_3
++
++theorem lower_16_8_5 : LowerBound 16 8 5 104 :=
++  pointDeletion lower_15_7_4
++
++end LeapsInBounds.Proofs.CoveringDesignTight
+diff --git a/notes/covering-design.md b/notes/covering-design.md
+index a136c50..4865b02 100644
+--- a/notes/covering-design.md
++++ b/notes/covering-design.md
+@@ -16,9 +16,24 @@ The repository's coverings (la-jolla-covering-repository: covers.json in Zenodo
+ - Applegate, Rains and Sloane's C(13,7,6) >= 257 isn't in the repository, which gives 251.
+ - The repository's lower bounds come with no sources, and some changed between the snapshot on GitHub (2022-12) and the Zenodo release of the frozen database (2026-11), which is the one to use.
+ 
++## Pair coverings with v = r(k − 1) + 1
++
++For 2 ≤ r < k, call a point tight if its degree is r. Each pair through it occurs exactly once. If there are more than k tight points, choose a tight point outside a given block A. Its r incident blocks cover A, so at least one meets A twice. A block meeting A in a tight point can meet it only there. Thus A has at most r − 1 tight points. Counting from any tight point gives at most 1 + r(r − 2) tight points altogether in this case.
++
++[CoveringDesignTight.lean](../formal/LeapsInBounds/Proofs/CoveringDesignTight.lean) uses the larger of these two caps to bound the sum of degrees from below. The resulting pair bounds can be lifted with `CoveringDesignLift.pointDeletion`. When r(k − 1) exceeds v − 1, the uniqueness step no longer follows from the degree alone.
++
++## Counting repeated pairs and triples
++
++- [CoveringDesignMoments.lean](../formal/LeapsInBounds/Proofs/CoveringDesignMoments.lean) divides a fixed weight for each ordered pair of distinct blocks among their common points. At a point x, the sum of the intersection sizes less one over these pairs equals the sum of q(q − 1) over other points y, where q counts blocks containing x and y. Bounding this sum gives a lower bound on the weight received by x.
++- [CoveringDesignLinks.lean](../formal/LeapsInBounds/Proofs/CoveringDesignLinks.lean) bounds how often a pair can occur in a triple covering. Count partners of each remaining point in the blocks through the first point, separating the blocks through both. The resulting cap on pair multiplicities can contradict the degree required at a point above the minimum.
++- [CoveringDesignCentre.lean](../formal/LeapsInBounds/Proofs/CoveringDesignCentre.lean) chooses a block A through a point x of small degree. For every y outside A, triples through y must cover all pairs inside A minus x. [CoveringDesignSmall.lean](../formal/LeapsInBounds/Proofs/CoveringDesignSmall.lean) bounds the cost of completing the pairs left over by the other blocks through x, dividing each remaining block's weight among its points outside A.
++- [CoveringDesignStars.lean](../formal/LeapsInBounds/Proofs/CoveringDesignStars.lean) and [CoveringDesignBalance.lean](../formal/LeapsInBounds/Proofs/CoveringDesignBalance.lean) treat the six blocks through a minimum-degree point as rows. When the other points give intersecting triples of rows, at most ten different triples occur. Row sums bound the multiplicity of each triple, while a parity argument forces many of the triples to occur only once.
++
++For (10,5,3), (12,6,3) and (14,7,3), counting incidences at the candidate sizes 16, 14 and 14 forces every point to have the same degree. To test the limits of the local argument, represent each other point by the set of incident rows in a single point link. Fill columns in decreasing size, requiring pairwise intersection, column size at least three, distinct rows and row sum k − 1. Feasible single links survive in all three cases. A further test is to match the multiplicity of each triple across its three links.
++
+ ## Ideas not yet tried
+ 
+ - coveringrepository.com lists C(15,7,5) <= 186 against the repository's 189, with no covering available to automated access; a covering of that size would be a certificate.
+ 
+-- Lower bounds above the Schönheim bound in Lean: the counting argument extended with the excess of each point's degree over its minimum (as in the improved bounds for covering codes), or an exhaustive search up to symmetry whose result is checked in Lean.
++- Lower bounds above the Schönheim bound in Lean: an exhaustive search up to symmetry whose result is checked in Lean.
+ - Upper bounds below the repository's records: local search on blocks (simulated annealing or tabu, as the repository's contributors used), and coverings invariant under a cyclic or affine group, which the repository's 'hill-climb on cyclic orbits' and 'affine orbits' entries used.

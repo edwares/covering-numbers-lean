@@ -1,0 +1,4 @@
+Tested all 12,103,014 five-subsets. Found 1,302 completions.
+Classified the marked links into 17 orbits by explicit relabeling.
+Checked 22,134 pairs of links against 27,720 possible final triples of blocks each.
+No full covering with 16 blocks survived.

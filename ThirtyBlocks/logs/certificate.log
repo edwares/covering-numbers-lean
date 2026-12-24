@@ -1,0 +1,5 @@
+sharp index, zero masks 603 [7, 15, 23, 25, 27, 29, 39, 42, 43, 46, 52, 53, 54, 57, 58, 60, 71, 76, 77, 78, 82, 83, 86, 89, 90, 92, 97, 99, 101, 105, 106, 108, 113, 114, 116, 127]
+row checks Counter({'exclusion': 406, 'positive': 197, 'tight': 1}) minimum strict 2 slopes [6, 7, 8, 9, 10, 11]
+reachable 604 edges 4729
+distinct labelled extensions of representatives 3609
+labelled by size [(0, 1), (1, 35), (2, 525), (3, 4445), (4, 23555), (5, 81942), (6, 191170), (7, 300855), (8, 317730), (9, 221865), (10, 100296), (11, 29295), (12, 5950), (13, 910), (14, 105), (15, 7)] total 1278686

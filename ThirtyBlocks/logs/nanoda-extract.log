@@ -1,0 +1,86 @@
+def LeapsInBounds.CoveringDesign.IsCovering (v k t : Nat) (B : Finset (Finset (Fin v))) : Sort 0 :=
+  And (forall (b : Finset (Fin v)), Membership.mem B b → Eq (Finset.card b) k)
+    (forall (T : Finset (Fin v)),
+    Eq (Finset.card T) t → Exists (fun (b : Finset (Fin v)) => And (Membership.mem B b) (LE.le T b)))
+
+def LeapsInBounds.CoveringDesign.LowerBound (v
+    x._@.Init.Data.Nat.Basic.3525184520._hygCtx.20.Init.Data.Nat.Basic.3525184520._hygCtx._hyg.47 n
+    a._@._internal._hyg.0 :
+    Nat) :
+  Sort 0 :=
+  forall (B : Finset (Finset (Fin v))),
+  LeapsInBounds.CoveringDesign.IsCovering v
+      x._@.Init.Data.Nat.Basic.3525184520._hygCtx.20.Init.Data.Nat.Basic.3525184520._hygCtx._hyg.47 n B →
+  LE.le a._@._internal._hyg.0 (Finset.card B)
+
+def LeapsInBounds.CoveringDesign.UpperBound (v
+    x._@.Init.Data.Nat.Basic.3525184520._hygCtx.20.Init.Data.Nat.Basic.3525184520._hygCtx._hyg.47 n
+    a._@._internal._hyg.0 :
+    Nat) :
+  Sort 0 :=
+  Exists
+    (fun (B : Finset (Finset (Fin v))) =>
+    And
+      (LeapsInBounds.CoveringDesign.IsCovering v
+        x._@.Init.Data.Nat.Basic.3525184520._hygCtx.20.Init.Data.Nat.Basic.3525184520._hygCtx._hyg.47 n B)
+      (LE.le (Finset.card B) a._@._internal._hyg.0))
+
+theorem LeapsInBounds.Proofs.QuadThirty.lower (k : Nat) (hk : LE.le (OfNat.ofNat 16) k) :
+  LeapsInBounds.CoveringDesign.LowerBound (HSub.hSub (HMul.hMul (OfNat.ofNat 2) k) (OfNat.ofNat 1)) k (OfNat.ofNat 4)
+    (OfNat.ofNat 30) :=
+  _
+
+theorem LeapsInBounds.Proofs.QuadThirty.lower29 (k : Nat) (hk : LE.le (OfNat.ofNat 10) k) :
+  LeapsInBounds.CoveringDesign.LowerBound (HSub.hSub (HMul.hMul (OfNat.ofNat 2) k) (OfNat.ofNat 1)) k (OfNat.ofNat 4)
+    (OfNat.ofNat 29) :=
+  _
+
+theorem LeapsInBounds.Proofs.QuadThirty.exactFamily (k : Nat) (hk : LE.le (OfNat.ofNat 16) k)
+  (hr :
+    Or (Eq (HMod.hMod k (OfNat.ofNat 8)) (OfNat.ofNat 0))
+      (Or (Eq (HMod.hMod k (OfNat.ofNat 8)) (OfNat.ofNat 1))
+        (Or (Eq (HMod.hMod k (OfNat.ofNat 8)) (OfNat.ofNat 5)) (Eq (HMod.hMod k (OfNat.ofNat 8)) (OfNat.ofNat 7))))) :
+  And
+    (LeapsInBounds.CoveringDesign.LowerBound (HSub.hSub (HMul.hMul (OfNat.ofNat 2) k) (OfNat.ofNat 1)) k (OfNat.ofNat 4)
+      (OfNat.ofNat 30))
+    (LeapsInBounds.CoveringDesign.UpperBound (HSub.hSub (HMul.hMul (OfNat.ofNat 2) k) (OfNat.ofNat 1)) k (OfNat.ofNat 4)
+      (OfNat.ofNat 30)) :=
+  _
+
+theorem LeapsInBounds.Proofs.QuadThirty.exact_33_17_4 :
+  And (LeapsInBounds.CoveringDesign.LowerBound (OfNat.ofNat 33) (OfNat.ofNat 17) (OfNat.ofNat 4) (OfNat.ofNat 30))
+    (LeapsInBounds.CoveringDesign.UpperBound (OfNat.ofNat 33) (OfNat.ofNat 17) (OfNat.ofNat 4) (OfNat.ofNat 30)) :=
+  _
+
+theorem LeapsInBounds.Proofs.QuadThirty.exact_41_21_4 :
+  And (LeapsInBounds.CoveringDesign.LowerBound (OfNat.ofNat 41) (OfNat.ofNat 21) (OfNat.ofNat 4) (OfNat.ofNat 30))
+    (LeapsInBounds.CoveringDesign.UpperBound (OfNat.ofNat 41) (OfNat.ofNat 21) (OfNat.ofNat 4) (OfNat.ofNat 30)) :=
+  _
+
+theorem LeapsInBounds.Proofs.QuadThirty.exact_49_25_4 :
+  And (LeapsInBounds.CoveringDesign.LowerBound (OfNat.ofNat 49) (OfNat.ofNat 25) (OfNat.ofNat 4) (OfNat.ofNat 30))
+    (LeapsInBounds.CoveringDesign.UpperBound (OfNat.ofNat 49) (OfNat.ofNat 25) (OfNat.ofNat 4) (OfNat.ofNat 30)) :=
+  _
+
+theorem LeapsInBounds.Proofs.QuadThirty.exact_57_29_4 :
+  And (LeapsInBounds.CoveringDesign.LowerBound (OfNat.ofNat 57) (OfNat.ofNat 29) (OfNat.ofNat 4) (OfNat.ofNat 30))
+    (LeapsInBounds.CoveringDesign.UpperBound (OfNat.ofNat 57) (OfNat.ofNat 29) (OfNat.ofNat 4) (OfNat.ofNat 30)) :=
+  _
+
+theorem LeapsInBounds.Proofs.QuadThirty.exact_65_33_4 :
+  And (LeapsInBounds.CoveringDesign.LowerBound (OfNat.ofNat 65) (OfNat.ofNat 33) (OfNat.ofNat 4) (OfNat.ofNat 30))
+    (LeapsInBounds.CoveringDesign.UpperBound (OfNat.ofNat 65) (OfNat.ofNat 33) (OfNat.ofNat 4) (OfNat.ofNat 30)) :=
+  _
+
+theorem LeapsInBounds.Proofs.QuadThirty.exact_73_37_4 :
+  And (LeapsInBounds.CoveringDesign.LowerBound (OfNat.ofNat 73) (OfNat.ofNat 37) (OfNat.ofNat 4) (OfNat.ofNat 30))
+    (LeapsInBounds.CoveringDesign.UpperBound (OfNat.ofNat 73) (OfNat.ofNat 37) (OfNat.ofNat 4) (OfNat.ofNat 30)) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 12794 declarations with no errors

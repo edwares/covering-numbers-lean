@@ -1,0 +1,15 @@
+constant: covering-design-12-6-3
+bound: lower
+value: 15
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CoveringDesignSeven
+  theorem: LeapsInBounds.Proofs.CoveringDesignSeven.lower_12_6_3
+submitted_by: edwares
+date: 2026-12-22
+notes: >-
+  Fourteen blocks would give every point degree seven. Branch on
+  intersecting triples in a point link and compare repeated columns with
+  proper containments. Summing the resulting strict inequality over points
+  contradicts the reverse count on each pair. OpenAI ChatGPT and Codex
+  developed and formalized the argument.

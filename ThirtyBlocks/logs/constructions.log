@@ -1,0 +1,67 @@
+lists
+17 40920 quadruples, multiplicities {1: 24126, 2: 5625, 3: 9429, 4: 1361, 5: 186, 6: 2, 7: 179, 8: 10, 9: 2}
+21 101270 quadruples, multiplicities {1: 60778, 2: 10276, 3: 25679, 4: 3190, 5: 467, 6: 144, 7: 678, 8: 49, 9: 4, 10: 5}
+25 211876 quadruples, multiplicities {1: 124798, 2: 22997, 3: 54062, 4: 7395, 5: 783, 6: 48, 7: 1629, 8: 146, 9: 17, 15: 1}
+29 395010 quadruples, multiplicities {1: 238638, 2: 30213, 3: 107616, 4: 11950, 5: 1772, 6: 505, 7: 3790, 8: 408, 9: 73, 10: 38, 11: 2, 15: 5}
+33 677040 quadruples, multiplicities {1: 402440, 2: 58123, 3: 183827, 4: 22367, 5: 2408, 6: 212, 7: 6866, 8: 659, 9: 121, 10: 5, 15: 12}
+37 1088430 quadruples, multiplicities {1: 659118, 2: 68986, 3: 308830, 4: 32286, 5: 3882, 6: 768, 7: 12575, 8: 1564, 9: 318, 10: 68, 15: 32, 16: 2, 17: 1}
+total 2514546
+periodic length 17 row sizes Counter({8: 15, 9: 15})
+periodic length 25 row sizes Counter({13: 26, 9: 4})
+periodic length 29 row sizes Counter({15: 22, 13: 7, 14: 1})
+periodic length 31 row sizes Counter({15: 15, 16: 15})
+periodic length 16 row sizes Counter({8: 30})
+four masks with repetition 17550 Counter({1: 7360, 3: 6253, 2: 1488, 4: 1396, 7: 861, 8: 168, 15: 23, 14: 1})
+PG 13 union 13 raw distinct 30 possible padding collisions 0
+13 12650 quadruples, multiplicities {1: 7705, 2: 1670, 3: 2820, 4: 390, 5: 35, 7: 30}
+PG 15 union 14 raw distinct 30 possible padding collisions 0
+15 23751 quadruples, multiplicities {1: 14184, 2: 3300, 3: 5292, 4: 750, 5: 125, 6: 36, 7: 63, 8: 1}
+PG 16 union 15 raw distinct 30 possible padding collisions 0
+16 31465 quadruples, multiplicities {1: 18741, 2: 4082, 3: 7558, 4: 615, 5: 353, 6: 16, 7: 100}
+PG 17 union 17 raw distinct 30 possible padding collisions 0
+17 40920 quadruples, multiplicities {1: 24409, 2: 4965, 3: 9928, 4: 1209, 5: 208, 6: 10, 7: 187, 8: 4}
+PG 21 union 21 raw distinct 30 possible padding collisions 0
+21 101270 quadruples, multiplicities {1: 60785, 2: 9740, 3: 26720, 4: 2630, 5: 515, 6: 150, 7: 710, 8: 20}
+PG 23 union 22 raw distinct 30 possible padding collisions 0
+23 148995 quadruples, multiplicities {1: 88719, 2: 14959, 3: 39063, 4: 3937, 5: 1019, 6: 165, 7: 1094, 8: 18, 9: 21}
+PG 24 union 23 raw distinct 30 possible padding collisions 0
+24 178365 quadruples, multiplicities {1: 106333, 2: 16846, 3: 48442, 4: 3359, 5: 1829, 6: 116, 7: 1400, 8: 24, 9: 8, 11: 8}
+PG 25 union 25 raw distinct 30 possible padding collisions 0
+25 211876 quadruples, multiplicities {1: 125740, 2: 20420, 3: 56893, 4: 5686, 5: 1216, 6: 116, 7: 1744, 8: 42, 9: 18, 15: 1}
+PG 29 union 29 raw distinct 30 possible padding collisions 0
+PG 31 union 30 raw distinct 30 possible padding collisions 0
+PG 32 union 31 raw distinct 30 possible padding collisions 0
+PG 33 union 33 raw distinct 30 possible padding collisions 0
+PG 37 union 37 raw distinct 30 possible padding collisions 0
+PG 39 union 38 raw distinct 30 possible padding collisions 0
+PG 40 union 39 raw distinct 30 possible padding collisions 0
+PG 41 union 41 raw distinct 30 possible padding collisions 0
+PG 45 union 45 raw distinct 30 possible padding collisions 0
+PG 47 union 46 raw distinct 30 possible padding collisions 0
+PG 48 union 47 raw distinct 30 possible padding collisions 0
+PG 49 union 49 raw distinct 30 possible padding collisions 0
+R14 projected masses Counter({8: 7, 6: 7, 0: 1, 7: 1, 14: 1})
+R14 0 possible residues from necessary tests [0, 1, 7]
+R14 1 possible residues from necessary tests [0, 1]
+R16 possible residues [1, 5]
+quoted bound k,ceil,excess numerators 10 26 -334 -464
+quoted bound k,ceil,excess numerators 13 27 -316 -563
+quoted bound k,ceil,excess numerators 15 28 -264 -609
+quoted bound k,ceil,excess numerators 16 28 -226 -626
+quoted bound k,ceil,excess numerators 17 28 -180 -639
+quoted bound k,ceil,excess numerators 19 28 -64 -653
+quoted bound k,ceil,excess numerators 20 29 6 -654
+quoted bound k,ceil,excess numerators 21 29 84 -651
+quoted bound k,ceil,excess numerators 25 29 476 -599
+quoted bound k,ceil,excess numerators 29 29 996 -483
+quoted bound k,ceil,excess numerators 33 29 1644 -303
+quoted bound k,ceil,excess numerators 37 29 2420 -59
+quoted bound k,ceil,excess numerators 38 30 2634 12
+frame k,largest gap 35 -980
+frame k,largest gap 36 -13584
+frame k,largest gap 37 -67972
+frame k,largest gap 38 -126512
+frame k,largest gap 39 -189204
+frame k,largest gap 40 -256048
+frame k,largest gap 41 -327044
+frame k,largest gap 42 -402192

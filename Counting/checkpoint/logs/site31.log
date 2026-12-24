@@ -1,0 +1,38 @@
+Leaving out 693 literature bounds for constants outside their family's range
+Leaving out 340 certificates for constants outside their family's range
+Leaving out 31 certificates awaiting verification
+Warning: certificates/blocked.yml lists 2 bounds that are verified or not current, and can be removed: covering-code-4-6-3 upper, covering-code-5-7-4 upper
+Leaving out 340 certificates for constants outside their family's range
+pending   covering-design-10-4-2-lower-9
+pending   covering-design-10-5-3-lower-17
+pending   covering-design-10-6-4-lower-20
+pending   covering-design-10-7-3-lower-6
+pending   covering-design-10-7-4-lower-10
+pending   covering-design-11-5-3-lower-20
+pending   covering-design-11-6-4-lower-32
+pending   covering-design-11-7-3-lower-8
+pending   covering-design-11-8-4-lower-9
+pending   covering-design-12-5-2-lower-9
+pending   covering-design-12-7-5-lower-55
+pending   covering-design-12-8-4-lower-12
+pending   covering-design-13-5-2-lower-10
+pending   covering-design-13-6-3-lower-20
+pending   covering-design-13-8-6-lower-90
+pending   covering-design-14-6-3-lower-24
+pending   covering-design-14-7-4-lower-40
+pending   covering-design-15-5-2-lower-13
+pending   covering-design-15-7-4-lower-52
+pending   covering-design-15-8-3-lower-13
+pending   covering-design-15-8-5-lower-75
+pending   covering-design-16-6-2-lower-10
+pending   covering-design-16-6-3-lower-35
+pending   covering-design-16-7-2-lower-8
+pending   covering-design-16-8-5-lower-104
+pending   covering-design-7-4-3-lower-12
+pending   covering-design-8-5-4-lower-20
+pending   covering-design-9-4-2-lower-8
+pending   covering-design-9-5-3-lower-12
+pending   covering-design-9-6-3-lower-7
+pending   covering-design-9-6-5-lower-30
+5646 certificates: 5494 verified, 121 attested, 31 awaiting verification
+Checked 42 notes files

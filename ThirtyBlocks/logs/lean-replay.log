@@ -1,0 +1,261 @@
+lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+lean -j3 -s 131072 -o <build>/LeapsInBounds/Statements/CoveringDesign.olean LeapsInBounds/Statements/CoveringDesign.lean
+lean -j3 -s 131072 -o <build>/LeapsInBounds/Proofs/QuadTable.olean LeapsInBounds/Proofs/QuadTable.lean
+lean -j3 -s 131072 -o <build>/LeapsInBounds/Proofs/QuadLower.olean LeapsInBounds/Proofs/QuadLower.lean
+lean -j3 -s 131072 -o <build>/LeapsInBounds/Proofs/QuadPlanes.olean LeapsInBounds/Proofs/QuadPlanes.lean
+lean -j3 -s 131072 -o <build>/LeapsInBounds/Proofs/QuadRows.olean LeapsInBounds/Proofs/QuadRows.lean
+lean -j3 -s 131072 -o <build>/LeapsInBounds/Proofs/QuadOrbit.olean LeapsInBounds/Proofs/QuadOrbit.lean
+lean -j3 -s 131072 -o <build>/LeapsInBounds/Proofs/QuadLinks.olean LeapsInBounds/Proofs/QuadLinks.lean
+lean -j3 -s 131072 -o <build>/LeapsInBounds/Proofs/QuadBridge.olean LeapsInBounds/Proofs/QuadBridge.lean
+lean -j3 -s 131072 -o <build>/LeapsInBounds/Proofs/QuadTree.olean LeapsInBounds/Proofs/QuadTree.lean
+lean -j3 -s 131072 -o <build>/LeapsInBounds/Proofs/QuadTrace.olean LeapsInBounds/Proofs/QuadTrace.lean
+lean -j3 -s 131072 -o <build>/LeapsInBounds/Proofs/QuadMarked.olean LeapsInBounds/Proofs/QuadMarked.lean
+lean -j3 -s 131072 -o <build>/LeapsInBounds/Proofs/QuadFrame.olean LeapsInBounds/Proofs/QuadFrame.lean
+lean -j3 -s 131072 -o <build>/LeapsInBounds/Proofs/QuadPure.olean LeapsInBounds/Proofs/QuadPure.lean
+lean -j3 -s 131072 -o <build>/LeapsInBounds/Proofs/QuadCut.olean LeapsInBounds/Proofs/QuadCut.lean
+lean -j3 -s 131072 -o <build>/LeapsInBounds/Proofs/QuadMax.olean LeapsInBounds/Proofs/QuadMax.lean
+lean -j3 -s 131072 -o <build>/LeapsInBounds/Proofs/QuadMask.olean LeapsInBounds/Proofs/QuadMask.lean
+lean -j3 -s 131072 -o <build>/LeapsInBounds/Proofs/QuadFamily.olean LeapsInBounds/Proofs/QuadFamily.lean
+lean -j3 -s 131072 -o <build>/LeapsInBounds/Proofs/QuadPeak.olean LeapsInBounds/Proofs/QuadPeak.lean
+lean -j3 -s 131072 -o <build>/LeapsInBounds/Proofs/QuadCost.olean LeapsInBounds/Proofs/QuadCost.lean
+lean -j3 -s 131072 -o <build>/LeapsInBounds/Proofs/QuadAlign.olean LeapsInBounds/Proofs/QuadAlign.lean
+lean -j3 -s 131072 -o <build>/LeapsInBounds/Proofs/QuadTangent.olean LeapsInBounds/Proofs/QuadTangent.lean
+lean -j3 -s 131072 -o <build>/LeapsInBounds/Proofs/QuadLight.olean LeapsInBounds/Proofs/QuadLight.lean
+lean -j3 -s 131072 -o <build>/LeapsInBounds/Proofs/QuadShort.olean LeapsInBounds/Proofs/QuadShort.lean
+lean -j3 -s 131072 -o <build>/LeapsInBounds/Proofs/QuadPencil.olean LeapsInBounds/Proofs/QuadPencil.lean
+lean -j3 -s 131072 -o <build>/LeapsInBounds/Proofs/QuadLocal.olean LeapsInBounds/Proofs/QuadLocal.lean
+lean -j3 -s 131072 -o <build>/LeapsInBounds/Proofs/QuadHeavy.olean LeapsInBounds/Proofs/QuadHeavy.lean
+lean -j3 -s 131072 -o <build>/LeapsInBounds/Proofs/QuadBounds.olean LeapsInBounds/Proofs/QuadBounds.lean
+lean -j3 -s 131072 -o <build>/LeapsInBounds/Proofs/QuadThirty.olean LeapsInBounds/Proofs/QuadThirty.lean
+lean -j2 BranchChecks.lean
+LeapsInBounds.Proofs.QuadFrame.lower35 (k : ℕ) (hk : 35 ≤ k) : LowerBound (2 * k - 1) k 4 30
+LeapsInBounds.Proofs.QuadFrame.exact35 (k : ℕ) (hk : 35 ≤ k) (hr : k % 8 = 0 ∨ k % 8 = 1 ∨ k % 8 = 5 ∨ k % 8 = 7) :
+  LowerBound (2 * k - 1) k 4 30 ∧ UpperBound (2 * k - 1) k 4 30
+LeapsInBounds.Proofs.QuadFrame.exact_73_37_4 : LowerBound 73 37 4 30 ∧ UpperBound 73 37 4 30
+'LeapsInBounds.Proofs.QuadFrame.census' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadFrame.lower35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadFrame.exact35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadFrame.lower_73_37_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadFrame.exact_73_37_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeapsInBounds.Proofs.QuadLinks.repeated {v k : ℕ} {B : Finset (Finset (Fin v))} {x y z w : Fin v} (hv : v + 1 = 2 * k)
+  (hk : 10 ≤ k) (hB : IsCovering v k 4 B) (hb : B.card ≤ 29) (hx : x ∈ QuadLower.low B) (hy : y ∈ QuadLower.low B)
+  (hw : w ∈ QuadLower.low B) (yx : y ≠ x) (zx : z ≠ x) (zy : z ≠ y) (wx : w ≠ x) (wy : w ≠ y) (wz : w ≠ z)
+  (same : QuadLinks.link B x z = QuadLinks.link B x y) :
+  B.card = 29 ∧ z ∈ QuadLower.low B ∧ (QuadLinks.link B x y ∩ QuadLinks.col B w).card = 4
+LeapsInBounds.Proofs.QuadCut.smallCover {A : Finset (Finset (Fin 33))} {u w : Fin 33} (hA : IsCovering 33 17 4 A)
+  (hb : A.card = 29) (hu : u ∈ QuadLower.low A) (hw : w ∈ QuadLower.low A) (h : w ≠ u) (hs : (QuadLower.low A).card ≤ 5)
+  {p : Fin 31 → Fin 33} (hp : Function.Injective p) (m : QuadMarked.Small (QuadCut.first A u w p)) : False
+LeapsInBounds.Proofs.QuadCut.fullCover {A : Finset (Finset (Fin 33))} {u w : Fin 33} (hA : IsCovering 33 17 4 A)
+  (hb : A.card = 29) (hu : u ∈ QuadLower.low A) (hw : w ∈ QuadLower.low A) (h : w ≠ u) (m : QuadCut.FullMark A u w) :
+  False
+'LeapsInBounds.Proofs.QuadLinks.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadLinks.linkTriple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadLinks.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadMarked.smallImpossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadMarked.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadMarked.pencilImpossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadCut.splitCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadCut.fewBad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadCut.smallCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadCut.fullCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeapsInBounds.Proofs.QuadFamily.lowerIf (k : ℕ) (hk : 16 ≤ k)
+  (cls :
+    ∀ (j : ℕ),
+      16 ≤ j →
+        j ≤ 34 →
+          ∀ (B : Finset (Finset (Fin (2 * j - 1)))),
+            IsCovering (2 * j - 1) j 4 B → B.card ≤ 29 → QuadFamily.Classified B j)
+  (mark :
+    ∀ (A : Finset (Finset (Fin 33))),
+      IsCovering 33 17 4 A → A.card = 29 → QuadFamily.Classified A 17 → QuadFamily.Marked A) :
+  LowerBound (2 * k - 1) k 4 30
+'LeapsInBounds.Proofs.QuadFamily.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadFamily.lowLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadFamily.noShort' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadFamily.only17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadFamily.finish17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadFamily.lowerIf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadFamily.regularOrLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeapsInBounds.Proofs.QuadAlign.reduce17
+  (localForm : ∀ (A : QuadAlign.Rows), IsCovering 33 17 4 A → Finset.card A = 29 → QuadAlign.Profiles A)
+  (classes : ∀ (A : QuadAlign.Rows), IsCovering 33 17 4 A → Finset.card A ≤ 29 → QuadFamily.Classified A 17) :
+  LowerBound 33 17 4 30
+'LeapsInBounds.Proofs.QuadAlign.samePartners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadAlign.matchSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadAlign.matchFull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadAlign.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadAlign.reduce17' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeapsInBounds.Proofs.QuadTrace.atLow {v k : ℕ} {B : Finset (Finset (Fin v))} {x : Fin v} (hv : v + 1 = 2 * k)
+  (hk : 10 ≤ k) (hB : IsCovering v k 4 B) (hx : x ∈ QuadLower.low B) :
+  QuadTrace.Balanced (Finset.univ.erase x) (QuadLinks.col B x) (QuadLinks.link B x)
+LeapsInBounds.Proofs.QuadTrace.fourTrace {ι α : Type} [DecidableEq α] {S : Finset ι} {R : Finset α} {A : ι → Finset α}
+  {x : ι} (b : QuadTrace.Balanced S R A) (hx : x ∈ S) (T : Finset α) (nt : T.card = 4) :
+  32 * (QuadTrace.group S A x T).card + 14 * QuadTrace.multiplicity S A x ≤ 7 * S.card
+LeapsInBounds.Proofs.QuadPure.nonResidue (k : ℕ) (hk : 16 ≤ k) (hr : k % 4 ≠ 1)
+  (test :
+    ∀ (B : Finset (Finset (Fin (2 * k - 1)))),
+      IsCovering (2 * k - 1) k 4 B →
+        B.card ≤ 29 →
+          ∀ w ∈ QuadLower.low B,
+            ∀ i ∈ Finset.univ.erase w, QuadPure.Test (Finset.univ.erase w) (QuadLinks.link B w) i) :
+  LowerBound (2 * k - 1) k 4 30
+'LeapsInBounds.Proofs.QuadTrace.atLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadTrace.edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadTrace.fourTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadPure.heavier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadPure.divisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadPure.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadPure.lowDivides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadPure.nonResidue' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeapsInBounds.Proofs.QuadMax.manyPeaks {ι α : Type} [DecidableEq α] {S : Finset ι} {R : Finset α} {A : ι → Finset α}
+  {q : ℕ} (m : QuadMax.Model S R A q) : 4 * q ≤ (QuadMax.peaks S A q).card
+LeapsInBounds.Proofs.QuadMax.singles {ι α : Type} [DecidableEq α] {S : Finset ι} {R : Finset α} {A : ι → Finset α}
+  {q : ℕ} (m : QuadMax.Model S R A q) (hq : 3 ≤ q) {L : Finset ι} (sub : L ⊆ S)
+  (one : ∀ y ∈ L, ∀ z ∈ S, A z = A y → z = y) : L.card ≤ 4
+LeapsInBounds.Proofs.QuadShort.lower29 (tests : QuadShort.LocalTests) (k : ℕ) (hk : 10 ≤ k) :
+  LowerBound (2 * k - 1) k 4 29
+LeapsInBounds.Proofs.QuadShort.reduce (tests : QuadShort.LocalTests) (k : ℕ) (hk : 16 ≤ k)
+  (special :
+    ∀ (A : QuadAlign.Rows), IsCovering 33 17 4 A → Finset.card A = 29 → QuadShort.Models A 4 → QuadAlign.Profiles A) :
+  LowerBound (2 * k - 1) k 4 30
+'LeapsInBounds.Proofs.QuadMax.manyPeaks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadMax.atMostTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadMax.noCommon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadMax.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadShort.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadShort.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadShort.lower29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadShort.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeapsInBounds.Proofs.QuadTable.localTests : QuadShort.LocalTests
+LeapsInBounds.Proofs.QuadBounds.lower29 (k : ℕ) (hk : 10 ≤ k) : LowerBound (2 * k - 1) k 4 29
+LeapsInBounds.Proofs.QuadBounds.lowerExcept17 (k : ℕ) (hk : 16 ≤ k) (ne : k ≠ 17) : LowerBound (2 * k - 1) k 4 30
+LeapsInBounds.Proofs.QuadBounds.exactExcept17 (k : ℕ) (hk : 16 ≤ k) (ne : k ≠ 17)
+  (hr : k % 8 = 0 ∨ k % 8 = 1 ∨ k % 8 = 5 ∨ k % 8 = 7) : LowerBound (2 * k - 1) k 4 30 ∧ UpperBound (2 * k - 1) k 4 30
+LeapsInBounds.Proofs.QuadBounds.regular15 (B : Finset (Finset (Fin 29))) (hB : IsCovering 29 15 4 B)
+  (hb : B.card ≤ 29) : B.card = 29 ∧ ∀ (x : Fin 29), QuadLower.mult B {x} = 15
+LeapsInBounds.Proofs.QuadBounds.exact_41_21_4 : LowerBound 41 21 4 30 ∧ UpperBound 41 21 4 30
+LeapsInBounds.Proofs.QuadBounds.exact_49_25_4 : LowerBound 49 25 4 30 ∧ UpperBound 49 25 4 30
+LeapsInBounds.Proofs.QuadBounds.exact_57_29_4 : LowerBound 57 29 4 30 ∧ UpperBound 57 29 4 30
+LeapsInBounds.Proofs.QuadBounds.exact_65_33_4 : LowerBound 65 33 4 30 ∧ UpperBound 65 33 4 30
+LeapsInBounds.Proofs.QuadBounds.exact_73_37_4 : LowerBound 73 37 4 30 ∧ UpperBound 73 37 4 30
+'LeapsInBounds.Proofs.QuadTable.valid603' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadTable.orbit0' depends on axioms: [propext]
+'LeapsInBounds.Proofs.QuadTable.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadTable.viaRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadTable.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadTable.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadTable.Context.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadTable.localTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadBounds.lower29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadBounds.lower16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadBounds.lower18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadBounds.lowerExcept17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadBounds.exactExcept17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadBounds.regular15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadBounds.exact_41_21_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadBounds.exact_49_25_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadBounds.exact_57_29_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadBounds.exact_65_33_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadBounds.exact_73_37_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeapsInBounds.Proofs.QuadThirty.lower29 (k : ℕ) (hk : 10 ≤ k) : LowerBound (2 * k - 1) k 4 29
+LeapsInBounds.Proofs.QuadThirty.lower (k : ℕ) (hk : 16 ≤ k) : LowerBound (2 * k - 1) k 4 30
+LeapsInBounds.Proofs.QuadThirty.exactFamily (k : ℕ) (hk : 16 ≤ k) (hr : k % 8 = 0 ∨ k % 8 = 1 ∨ k % 8 = 5 ∨ k % 8 = 7) :
+  LowerBound (2 * k - 1) k 4 30 ∧ UpperBound (2 * k - 1) k 4 30
+LeapsInBounds.Proofs.QuadThirty.exact_33_17_4 : LowerBound 33 17 4 30 ∧ UpperBound 33 17 4 30
+LeapsInBounds.Proofs.QuadThirty.exact_41_21_4 : LowerBound 41 21 4 30 ∧ UpperBound 41 21 4 30
+LeapsInBounds.Proofs.QuadThirty.exact_49_25_4 : LowerBound 49 25 4 30 ∧ UpperBound 49 25 4 30
+LeapsInBounds.Proofs.QuadThirty.exact_57_29_4 : LowerBound 57 29 4 30 ∧ UpperBound 57 29 4 30
+LeapsInBounds.Proofs.QuadThirty.exact_65_33_4 : LowerBound 65 33 4 30 ∧ UpperBound 65 33 4 30
+LeapsInBounds.Proofs.QuadThirty.exact_73_37_4 : LowerBound 73 37 4 30 ∧ UpperBound 73 37 4 30
+'LeapsInBounds.Proofs.QuadPeak.different' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadPeak.rigidPeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadPeak.light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadPencil.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadHeavy.View.board' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadHeavy.heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadThirty.profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadThirty.lower29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadThirty.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadThirty.exactFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadThirty.exact_33_17_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadThirty.exact_41_21_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadThirty.exact_49_25_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadThirty.exact_57_29_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadThirty.exact_65_33_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadThirty.exact_73_37_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadThirty.lower_33_17_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadThirty.lower_41_21_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadThirty.lower_49_25_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadThirty.lower_57_29_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadThirty.lower_65_33_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeapsInBounds.Proofs.QuadThirty.lower_73_37_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j2 -o <build>/Expected.olean Expected.lean
+lean -j2 -s 131072 --run Compare.lean
+same type and body Referee.covers LeapsInBounds.CoveringDesign.IsCovering
+same type and body Referee.lo LeapsInBounds.CoveringDesign.LowerBound
+same type and body Referee.hi LeapsInBounds.CoveringDesign.UpperBound
+LeapsInBounds.Proofs.QuadThirty.lower closure=12316 valid=604 orbit=604 axioms=[Quot.sound, Classical.choice, propext]
+LeapsInBounds.Proofs.QuadThirty.lower29 closure=11820 valid=604 orbit=604 axioms=[Quot.sound, Classical.choice, propext]
+LeapsInBounds.Proofs.QuadThirty.exactFamily closure=12512 valid=604 orbit=604 axioms=[Quot.sound, Classical.choice, propext]
+LeapsInBounds.Proofs.QuadThirty.lower_33_17_4 closure=12317 valid=604 orbit=604 axioms=[Quot.sound, Classical.choice, propext]
+LeapsInBounds.Proofs.QuadPlanes.upper_33_17_4 closure=5521 valid=0 orbit=0 axioms=[Quot.sound, Classical.choice, propext]
+LeapsInBounds.Proofs.QuadThirty.exact_33_17_4 closure=12488 valid=604 orbit=604 axioms=[Quot.sound, Classical.choice, propext]
+LeapsInBounds.Proofs.QuadThirty.lower_41_21_4 closure=12317 valid=604 orbit=604 axioms=[Quot.sound, Classical.choice, propext]
+LeapsInBounds.Proofs.QuadPlanes.upper_41_21_4 closure=5521 valid=0 orbit=0 axioms=[Quot.sound, Classical.choice, propext]
+LeapsInBounds.Proofs.QuadThirty.exact_41_21_4 closure=12488 valid=604 orbit=604 axioms=[Quot.sound, Classical.choice, propext]
+LeapsInBounds.Proofs.QuadThirty.lower_49_25_4 closure=12317 valid=604 orbit=604 axioms=[Quot.sound, Classical.choice, propext]
+LeapsInBounds.Proofs.QuadPlanes.upper_49_25_4 closure=5521 valid=0 orbit=0 axioms=[Quot.sound, Classical.choice, propext]
+LeapsInBounds.Proofs.QuadThirty.exact_49_25_4 closure=12488 valid=604 orbit=604 axioms=[Quot.sound, Classical.choice, propext]
+LeapsInBounds.Proofs.QuadThirty.lower_57_29_4 closure=12317 valid=604 orbit=604 axioms=[Quot.sound, Classical.choice, propext]
+LeapsInBounds.Proofs.QuadPlanes.upper_57_29_4 closure=5521 valid=0 orbit=0 axioms=[Quot.sound, Classical.choice, propext]
+LeapsInBounds.Proofs.QuadThirty.exact_57_29_4 closure=12488 valid=604 orbit=604 axioms=[Quot.sound, Classical.choice, propext]
+LeapsInBounds.Proofs.QuadThirty.lower_65_33_4 closure=12317 valid=604 orbit=604 axioms=[Quot.sound, Classical.choice, propext]
+LeapsInBounds.Proofs.QuadPlanes.upper_65_33_4 closure=5521 valid=0 orbit=0 axioms=[Quot.sound, Classical.choice, propext]
+LeapsInBounds.Proofs.QuadThirty.exact_65_33_4 closure=12488 valid=604 orbit=604 axioms=[Quot.sound, Classical.choice, propext]
+LeapsInBounds.Proofs.QuadThirty.lower_73_37_4 closure=12317 valid=604 orbit=604 axioms=[Quot.sound, Classical.choice, propext]
+LeapsInBounds.Proofs.QuadPlanes.upper_73_37_4 closure=5521 valid=0 orbit=0 axioms=[Quot.sound, Classical.choice, propext]
+LeapsInBounds.Proofs.QuadThirty.exact_73_37_4 closure=12488 valid=604 orbit=604 axioms=[Quot.sound, Classical.choice, propext]
+inspect non-safe declaration LeapsInBounds.Proofs.QuadTable.Ready._unsafe_rec
+inspect non-safe declaration _private.LeapsInBounds.Proofs.QuadPlanes.0.LeapsInBounds.Proofs.QuadPlanes.two._unsafe_rec
+inspect non-safe declaration _private.LeapsInBounds.Proofs.QuadPlanes.0.LeapsInBounds.Proofs.QuadPlanes.three._unsafe_rec
+inspect non-safe declaration _private.LeapsInBounds.Proofs.QuadPlanes.0.LeapsInBounds.Proofs.QuadPlanes.count._unsafe_rec
+inspect non-safe declaration _private.LeapsInBounds.Proofs.QuadPlanes.0.LeapsInBounds.Proofs.QuadPlanes.four._unsafe_rec
+PASS 28 modules 5513 declarations, unsafe/partial=5, 21 claims, 6 polarity controls
+lean -j1 -s 131072 --run Recheck.lean
+LeapsInBounds.Proofs.QuadTable 36
+LeapsInBounds.Proofs.QuadRows 1812
+LeapsInBounds.Proofs.QuadOrbit 57
+compiler helper LeapsInBounds.Proofs.QuadTable.Ready._unsafe_rec unsafe=false partial=true
+LeapsInBounds.Proofs.QuadTree 2417
+LeapsInBounds.Statements.CoveringDesign 4
+LeapsInBounds.Proofs.QuadLower 92
+LeapsInBounds.Proofs.QuadLinks 47
+LeapsInBounds.Proofs.QuadTrace 61
+LeapsInBounds.Proofs.QuadPure 37
+LeapsInBounds.Proofs.QuadMask 57
+LeapsInBounds.Proofs.QuadCost 51
+LeapsInBounds.Proofs.QuadTangent 33
+LeapsInBounds.Proofs.QuadMax 43
+LeapsInBounds.Proofs.QuadPlanes 75
+compiler helper _private.LeapsInBounds.Proofs.QuadPlanes.0.LeapsInBounds.Proofs.QuadPlanes.two._unsafe_rec unsafe=false partial=true
+compiler helper _private.LeapsInBounds.Proofs.QuadPlanes.0.LeapsInBounds.Proofs.QuadPlanes.three._unsafe_rec unsafe=false partial=true
+compiler helper _private.LeapsInBounds.Proofs.QuadPlanes.0.LeapsInBounds.Proofs.QuadPlanes.count._unsafe_rec unsafe=false partial=true
+compiler helper _private.LeapsInBounds.Proofs.QuadPlanes.0.LeapsInBounds.Proofs.QuadPlanes.four._unsafe_rec unsafe=false partial=true
+LeapsInBounds.Proofs.QuadBridge 16
+LeapsInBounds.Proofs.QuadMarked 99
+LeapsInBounds.Proofs.QuadFrame 76
+LeapsInBounds.Proofs.QuadCut 61
+LeapsInBounds.Proofs.QuadFamily 74
+LeapsInBounds.Proofs.QuadAlign 135
+LeapsInBounds.Proofs.QuadShort 37
+LeapsInBounds.Proofs.QuadLocal 21
+LeapsInBounds.Proofs.QuadBounds 23
+LeapsInBounds.Proofs.QuadPeak 29
+LeapsInBounds.Proofs.QuadLight 5
+LeapsInBounds.Proofs.QuadPencil 45
+LeapsInBounds.Proofs.QuadHeavy 47
+LeapsInBounds.Proofs.QuadThirty 23
+modules 28, unique 5506, repeated 2, library modules 2551
+No retained declaration refers to these helpers
+PASS replay and lookup of 5506 constants

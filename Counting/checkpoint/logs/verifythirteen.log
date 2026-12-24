@@ -1,0 +1,6 @@
+Checking 2 witnesses and 2 Lean proofs with the checkers at 85d3393
+ok      covering-design-13-7-3-upper-13 (0.1s)
+ok      covering-design-14-8-4-upper-24 (0.0s)
+Lean: 2 of 2 ok (155.2s)
+
+4 of 4 certificates passed

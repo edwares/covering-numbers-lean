@@ -1,0 +1,4 @@
+All 3432 masks tested, 64 compatible masks, 135 eight-cliques, 14 alternatives, 91 pair obstructions.
+43 weighted links, 512 marks by size {1: 112, 2: 112, 3: 112, 4: 176}, 1232 second-link pencil checks.
+Case I minimum maximum row sum 13 on 625 ordered masks, giving 73 > 68.
+Case II 1890 balanced I multisets checked. Every suitable R is forced on the opposite chosen pair.

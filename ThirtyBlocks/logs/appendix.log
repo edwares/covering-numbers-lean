@@ -1,0 +1,7 @@
+A2 Counter({'systems': 191170, 'LP bases tried': 16, 'qualifying bases': 4, 'orbits with minimum degree two or more': 3})
+A3 missing mask 0 (D,C) counts Counter({(3, 3): 280, (4, 3): 84})
+A3 missing mask 7 (D,C) counts Counter({(4, 1): 24, (3, 0): 4})
+A5 coefficients Counter({(-1, -1, -1, 0, 0, 0, 1): 28, (-2, -1, -1, -1, -1, 0, 0): 21, (-2, -2, -2, -1, -1, -1, -1): 7})
+A7 doubled coefficients A,B Counter({3: 480, 2: 336, 4: 216, 1: 96, 0: 24}) Counter({0: 672, -1: 192, 1: 192, -2: 48, 2: 48})
+A9 matching supports 247
+A10 residual masks 64 all contain d

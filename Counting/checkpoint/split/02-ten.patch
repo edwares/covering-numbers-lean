@@ -1,0 +1,1857 @@
+diff --git a/certificates/covering-design/covering-design-10-5-3-lower-17.yml b/certificates/covering-design/covering-design-10-5-3-lower-17.yml
+new file mode 100644
+index 0000000..b39b0d6
+--- /dev/null
++++ b/certificates/covering-design/covering-design-10-5-3-lower-17.yml
+@@ -0,0 +1,15 @@
++constant: covering-design-10-5-3
++bound: lower
++value: 17
++kind: lean
++lean:
++  module: LeapsInBounds.Proofs.CoveringDesignTen
++  theorem: LeapsInBounds.Proofs.CoveringDesignTen.lower_10_5_3
++submitted_by: edwares
++date: 2026-12-22
++notes: >-
++  Count incidences to force eight blocks through each point and fix a pair
++  in three blocks. Enumerate the two five-block parts of their links, then
++  test all triples of remaining blocks by bit masks. Lean checks the
++  enumeration, the relabelings and the final exclusion. OpenAI ChatGPT and
++  Codex developed and formalized the argument.
+diff --git a/certificates/covering-design/covering-design-11-6-4-lower-32.yml b/certificates/covering-design/covering-design-11-6-4-lower-32.yml
+new file mode 100644
+index 0000000..faf2196
+--- /dev/null
++++ b/certificates/covering-design/covering-design-11-6-4-lower-32.yml
+@@ -0,0 +1,13 @@
++constant: covering-design-11-6-4
++bound: lower
++value: 32
++kind: lean
++lean:
++  module: LeapsInBounds.Proofs.CoveringDesignTen
++  theorem: LeapsInBounds.Proofs.CoveringDesignTen.lower_11_6_4
++submitted_by: edwares
++date: 2026-12-22
++notes: >-
++  Applying the point-deletion inequality from PR #621 to C(10,5,3) ≥ 17
++  gives the ceiling of 11 × 17 / 6. OpenAI ChatGPT and Codex developed and
++  formalized the argument.
+diff --git a/certificates/covering-design/covering-design-12-7-5-lower-55.yml b/certificates/covering-design/covering-design-12-7-5-lower-55.yml
+new file mode 100644
+index 0000000..330e7f4
+--- /dev/null
++++ b/certificates/covering-design/covering-design-12-7-5-lower-55.yml
+@@ -0,0 +1,13 @@
++constant: covering-design-12-7-5
++bound: lower
++value: 55
++kind: lean
++lean:
++  module: LeapsInBounds.Proofs.CoveringDesignTen
++  theorem: LeapsInBounds.Proofs.CoveringDesignTen.lower_12_7_5
++submitted_by: edwares
++date: 2026-12-22
++notes: >-
++  Applying the point-deletion inequality from PR #621 to C(11,6,4) ≥ 32
++  gives the ceiling of 12 × 32 / 7. OpenAI ChatGPT and Codex developed and
++  formalized the argument.
+diff --git a/certificates/covering-design/covering-design-13-8-6-lower-90.yml b/certificates/covering-design/covering-design-13-8-6-lower-90.yml
+new file mode 100644
+index 0000000..1ff3179
+--- /dev/null
++++ b/certificates/covering-design/covering-design-13-8-6-lower-90.yml
+@@ -0,0 +1,13 @@
++constant: covering-design-13-8-6
++bound: lower
++value: 90
++kind: lean
++lean:
++  module: LeapsInBounds.Proofs.CoveringDesignTen
++  theorem: LeapsInBounds.Proofs.CoveringDesignTen.lower_13_8_6
++submitted_by: edwares
++date: 2026-12-22
++notes: >-
++  Applying the point-deletion inequality from PR #621 to C(12,7,5) ≥ 55
++  gives the ceiling of 13 × 55 / 8. OpenAI ChatGPT and Codex developed and
++  formalized the argument.
+diff --git a/formal/LeapsInBounds/Proofs/CoveringDesignTen.lean b/formal/LeapsInBounds/Proofs/CoveringDesignTen.lean
+new file mode 100644
+index 0000000..a2440c9
+--- /dev/null
++++ b/formal/LeapsInBounds/Proofs/CoveringDesignTen.lean
+@@ -0,0 +1,96 @@
++module
++public import LeapsInBounds.Proofs.CoveringDesignTen.Bridge
++public import LeapsInBounds.Proofs.CoveringDesignTen.Kernel
++
++/-!
++# Ruling out sixteen blocks for C(10,5,3)
++
++Fix a point x and a partner in three of its eight blocks. The marked
++pair splits the blocks into 3 common, 5 through x alone, 5 through the
++partner alone and 3 through neither. The decision tree enumerates each
++five-block part by covering the pairs missed by the common blocks.
++
++First relabel the entire link through x to one of 17 representatives,
++allowing the partner to change. The second five-block part can then be
++any of the 1,302 labeled completions. The bit-column check rules out
++covering the residual triples by three further blocks.
++-/
++@[expose] public section
++namespace LeapsInBounds.Proofs.CoveringDesignTen
++open Finset LeapsInBounds.CoveringDesign CoveringDesignCounts CoveringDesignLift
++
++private theorem sort3 {S : Finset Nat} (sz : S.card = 3) :
++    ∃ a b c, a < b ∧ b < c ∧ S = {a,b,c} := by
++  have pos : S.Nonempty := card_pos.mp (by omega)
++  let a := S.min' pos
++  have ha := S.min'_mem pos
++  obtain ⟨b,c,ne,eq⟩ := card_eq_two.mp (show (S.erase a).card = 2 by rw [card_erase_of_mem ha,sz])
++  have lt (i) (hi : i ∈ S.erase a) : a < i :=
++    lt_of_le_of_ne (min'_le _ _ (mem_erase.mp hi).2) (mem_erase.mp hi).1.symm
++  rcases lt_or_gt_of_ne ne with h|h
++  · exact ⟨a,b,c,lt _ (by simp [eq]),h,(insert_erase ha).symm.trans (congrArg (insert a) eq)⟩
++  · exact ⟨a,c,b,lt _ (by simp [eq]),h,
++      (insert_erase ha).symm.trans (congrArg (insert a) (eq.trans (pair_comm _ _)))⟩
++
++theorem lower_10_5_3 : LowerBound 10 5 3 17 := by
++  intro B hc
++  by_contra! small
++  have h := regular hc small
++  let x : V := 0
++  obtain ⟨f,r,w,firstLink⟩ := normal h x
++  obtain ⟨p,hp,secondLink⟩ := sideRows h w (f 8) x (.inr ⟨rfl,rfl⟩)
++  obtain ⟨S,sz,lim,lastLink⟩ := lastRows h w
++  obtain ⟨a,b,c,hab,hbc,eq⟩ := sort3 sz
++  have hc' := lim c (by simp [eq])
++  have nr : number r < 17 := Nat.mod_lt _ (by decide)
++  let u := get seeds (number r)
++  have hu : u ∈ seeds := get_mem (by rw [show seeds.length = 17 by decide]; exact nr)
++  have hv : demand p ∈ candidates := by rw [← table_ok]; exact List.mem_map_of_mem hp
++  have z := no_match hu hv
++  have startBit : On (2^27720-1) (a + pairs b + triples c) := by
++    rw [On,Nat.testBit_two_pow_sub_one,decide_eq_true_eq]
++    exact rank3 hab hbc hc'
++  have keepBit : On (screen compact (u &&& demand p) (2^27720-1)) (a + pairs b + triples c) := by
++    refine screen_on startBit ?_
++    intro j hj hm
++    rw [On,Nat.testBit_and,Bool.and_eq_true] at hm
++    have len : j < columns.length := by simpa only [compact,List.length_map] using hj
++    have lj : j < 56 := by rwa [show columns.length = 56 by decide] at len
++    obtain ⟨init,miss⟩ := seed_ok ⟨_,nr⟩ ⟨_,lj⟩ hm.1
++    obtain ⟨sub,card,fix⟩ := tri_ok ⟨_,lj⟩ init
++    change tri j ⊆ outside at sub
++    obtain ⟨d,hd,hs⟩ := hc.2 ((tri j).image f) (by rw [card_image_of_injective _ w.inj]; exact card)
++    have contained : tri j ⊆ proj f d := fun i hi =>
++      proj_mem.mpr (hs (mem_image_of_mem f hi))
++    have rest : tri j ⊆ traceRow f d :=
++      fun i hi => mem_erase.mpr ⟨(mem_erase.mp (sub hi)).1,contained hi⟩
++    have nx : x ∉ d := by
++      intro dx
++      obtain ⟨v,hv,ev⟩ := firstLink d (mem_rows.mpr ⟨hd,dx⟩)
++      rw [ev] at contained
++      rcases List.mem_append.mp hv with hv|hv
++      · exact fix _ hv contained
++      · exact miss _ hv contained
++    have ny : f 8 ∉ d := by
++      intro dy
++      obtain ⟨i,hi,ei⟩ := secondLink d (mem_rows.mpr ⟨hd,dy⟩) nx
++      rw [ei] at rest
++      exact quad_ok ⟨_,lj⟩ ⟨_,below i hi⟩ (from_demand hm.2 hi) rest
++    obtain ⟨i,hi,ei⟩ := lastLink d hd nx ny
++    rw [ei] at rest
++    have bit : On (get columns j) i := large_ok ⟨_,lj⟩ ⟨_,lim _ hi⟩ rest
++    rw [show get compact j = group (get columns j) 56 by simp [get,compact,len]]
++    apply group_on hab hbc hc'
++    rw [eq,mem_insert,mem_insert,mem_singleton] at hi
++    rcases hi with rfl|rfl|rfl
++    · exact .inl bit
++    · exact .inr (.inl bit)
++    · exact .inr (.inr bit)
++  rw [z] at keepBit
++  simp [On] at keepBit
++
++theorem lower_11_6_4 : LowerBound 11 6 4 32 := pointDeletion lower_10_5_3
++theorem lower_12_7_5 : LowerBound 12 7 5 55 := pointDeletion lower_11_6_4
++theorem lower_13_8_6 : LowerBound 13 8 6 90 := pointDeletion lower_12_7_5
++
++end LeapsInBounds.Proofs.CoveringDesignTen
+diff --git a/formal/LeapsInBounds/Proofs/CoveringDesignTen/Bridge.lean b/formal/LeapsInBounds/Proofs/CoveringDesignTen/Bridge.lean
+new file mode 100644
+index 0000000..480df4b
+--- /dev/null
++++ b/formal/LeapsInBounds/Proofs/CoveringDesignTen/Bridge.lean
+@@ -0,0 +1,197 @@
++module
++public import LeapsInBounds.Proofs.CoveringDesignTen.Frame
++public import LeapsInBounds.Proofs.CoveringDesignTen.Lookup
++
++/-! Projecting the two point links and the three remaining blocks. -/
++@[expose] public section
++namespace LeapsInBounds.Proofs.CoveringDesignTen
++open Finset LeapsInBounds.CoveringDesign CoveringDesignCounts
++
++variable {B : Family} {x : V} {f : P → V}
++def traceRow (f : P → V) (a : Finset V) := (proj f a).erase 8
++
++theorem Frame.recover (w : Frame B x f) (a : Finset V) :
++    (proj f a).image f = a.erase x := by
++  have all : univ.image f = univ.erase x := by
++    refine eq_of_subset_of_card_le ?_ (by rw [card_image_of_injective _ w.inj]; simp)
++    intro i hi
++    obtain ⟨j,_,rfl⟩ := mem_image.mp hi
++    exact mem_erase.mpr ⟨w.avoid j,mem_univ _⟩
++  ext j
++  constructor
++  · intro h
++    obtain ⟨i,hi,rfl⟩ := mem_image.mp h
++    exact mem_erase.mpr ⟨w.avoid i,proj_mem.mp hi⟩
++  · intro h
++    obtain ⟨ne,hj⟩ := mem_erase.mp h
++    have hj' : j ∈ univ.image f := by rw [all]; simp [ne]
++    obtain ⟨i,_,rfl⟩ := mem_image.mp hj'
++    exact mem_image_of_mem _ (proj_mem.mpr hj)
++
++theorem Frame.project (w : Frame B x f) (a : Finset V) :
++    (traceRow f a).image f = (a.erase x).erase (f 8) := by
++  rw [← w.recover]
++  ext j
++  simp only [traceRow,mem_image,mem_erase]
++  constructor
++  · rintro ⟨i,⟨ne,hi⟩,rfl⟩
++    exact ⟨fun h => ne (w.inj h),i,hi,rfl⟩
++  · rintro ⟨ne,i,hi,rfl⟩
++    exact ⟨i,⟨fun h => ne (congrArg f h),hi⟩,rfl⟩
++
++theorem Frame.three (w : Frame B x f) (h : Regular B) : mult B x (f 8) = 3 := by
++  refine le_antisymm ?_ (pairs_three (p := 3) h.cov (by decide) x _ (w.avoid 8))
++  let T := (fixed.map pts).toFinset
++  have small : T.card ≤ 3 := by decide +kernel
++  refine le_trans (card_le_card_of_injOn (proj f) ?_ ?_) small
++  · intro a ha
++    obtain ⟨z,hz,e⟩ := w.shared a ha
++    exact List.mem_toFinset.mpr (List.mem_map.mpr ⟨z,hz,e.symm⟩)
++  · intro a ha b hb eq
++    have same := congrArg (image f) eq
++    rw [w.recover,w.recover] at same
++    exact (insert_erase (mem_rows.mp (mem_rows.mp ha).1).2).symm.trans
++      ((congrArg (insert x) same).trans (insert_erase (mem_rows.mp (mem_rows.mp hb).1).2))
++
++def Side (x : V) (f : P → V) (p q : V) :=
++  (p = x ∧ q = f 8) ∨ (p = f 8 ∧ q = x)
++
++private theorem classifyRows (D : Family) (n k : Nat) (lookup : Nat → Finset P)
++    (table : ∀ a ∈ outside.powersetCard k, ∃ i : Fin n, lookup i.val = a)
++    (size : ∀ a ∈ D, (traceRow f a).card = k)
++    (inj : Set.InjOn (traceRow f) ↑D) :
++    ∃ S : Finset Nat, S.card = D.card ∧ (∀ i ∈ S, i < n) ∧
++        ∀ a ∈ D, ∃ i ∈ S, traceRow f a = lookup i := by
++  classical
++  have exists_idx (a) (ha : a ∈ D) : ∃ i : Nat, i < n ∧ traceRow f a = lookup i := by
++    have sub : traceRow f a ⊆ outside := erase_subset_erase _ (subset_univ _)
++    obtain ⟨i,hi⟩ := table _ (mem_powersetCard.mpr ⟨sub,size a ha⟩)
++    exact ⟨_,i.isLt,hi.symm⟩
++  let idx := fun a => if h : a ∈ D then (exists_idx a h).choose else 0
++  have good (a) (ha : a ∈ D) : idx a < n ∧ traceRow f a = lookup (idx a) := by
++    simpa only [idx,dite_eq_left ha] using (exists_idx a ha).choose_spec
++  refine ⟨D.image idx,card_image_of_injOn ?_,?_,fun a ha => ⟨_,mem_image_of_mem idx ha,(good a ha).2⟩⟩
++  · intro a ha b hb eq
++    exact inj ha hb ((good a ha).2.trans ((congrArg lookup eq).trans (good b hb).2.symm))
++  · intro i hi
++    obtain ⟨a,ha,rfl⟩ := mem_image.mp hi
++    exact (good _ ha).1
++
++theorem sideRows (h : Regular B) (w : Frame B x f) (p q : V) (hp : Side x f p q) :
++    ∃ r ∈ records, ∀ a ∈ rows B p, q ∉ a → ∃ i ∈ unpack r, traceRow f a = quad i := by
++  let D := rows B p \ rows B q
++  have inter : rows B p ∩ rows B q = rows (rows B x) (f 8) := by
++    rcases hp with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> ext <;> simp <;> tauto
++  have sd : D.card = 5 := by
++    have t := card_sdiff_add_card_inter (rows B p) (rows B q)
++    rw [inter] at t
++    change D.card + mult B x (f 8) = deg B p at t
++    rw [w.three h,h.eight] at t
++    omega
++  have off (a) (ha : a ∈ D) : p ∈ a ∧ q ∉ a := by
++    obtain ⟨u,v⟩ := mem_sdiff.mp ha
++    exact ⟨(mem_rows.mp u).2,fun hh => v (mem_rows.mpr ⟨(mem_rows.mp u).1,hh⟩)⟩
++  have eq (a) (ha : a ∈ D) : (traceRow f a).image f = a.erase p := by
++    rw [w.project]
++    have := (off _ ha).2
++    rcases hp with ⟨rfl,rfl⟩|⟨rfl,rfl⟩
++    · exact erase_eq_of_notMem (fun hm => this (mem_erase.mp hm).2)
++    · rw [erase_eq_of_notMem this]
++  obtain ⟨S,sz,lim,idx⟩ := classifyRows (f := f) D 70 4 quad all_quad (by
++    intro a ha
++    rw [← card_image_of_injective _ w.inj,eq _ ha,card_erase_of_mem (off _ ha).1,
++        h.cov.1 _ (mem_rows.mp (mem_sdiff.mp ha).1).1]) (by
++    intro a ha b hb e
++    have g := congrArg (image f) e
++    rw [eq _ ha,eq _ hb] at g
++    exact (insert_erase (off a ha).1).symm.trans
++      ((congrArg (insert p) g).trans (insert_erase (off b hb).1)))
++  have cov (j) (hj : j < 19) : ∃ i ∈ S, On (get single j) i := by
++    obtain ⟨sub,card,miss⟩ := edge_ok ⟨j,hj⟩
++    change edge j ⊆ outside at sub
++    have np : p ∉ (edge j).image f := by
++      intro he
++      obtain ⟨i,hi,he⟩ := mem_image.mp he
++      rcases hp with ⟨rfl,rfl⟩|⟨rfl,rfl⟩
++      · exact w.avoid i he
++      · exact (mem_erase.mp (sub hi)).1 (w.inj he)
++    obtain ⟨a,ha,ss⟩ := h.cov.2 (insert p ((edge j).image f)) (by
++      rw [card_insert_of_notMem np,card_image_of_injective _ w.inj,show (edge j).card = 2 from card])
++    have ap := ss (mem_insert_self _ _)
++    have s : edge j ⊆ proj f a := fun i hi =>
++      proj_mem.mpr (ss (mem_insert_of_mem (mem_image_of_mem _ hi)))
++    have aq : q ∉ a := by
++      intro aq
++      have ad : a ∈ rows (rows B x) (f 8) := by
++        rw [← inter]; exact mem_inter.mpr ⟨mem_rows.mpr ⟨ha,ap⟩,mem_rows.mpr ⟨ha,aq⟩⟩
++      obtain ⟨z,hz,eq'⟩ := w.shared a ad
++      rw [eq'] at s
++      exact miss z hz s
++    obtain ⟨i,hi,he⟩ := idx a (mem_sdiff.mpr ⟨mem_rows.mpr ⟨ha,ap⟩,fun hv => aq (mem_rows.mp hv).2⟩)
++    refine ⟨i,hi,pair_ok ⟨_,hj⟩ ⟨_,lim _ hi⟩ ?_⟩
++    change edge j ⊆ quad i
++    rw [← he]
++    exact fun z hz => mem_erase.mpr ⟨(mem_erase.mp (sub hz)).1,s hz⟩
++  obtain ⟨r,hr,er⟩ := classified S (sz.trans sd) lim cov
++  refine ⟨r,hr,?_⟩
++  intro a ha aq
++  obtain ⟨i,hi,he⟩ := idx a (mem_sdiff.mpr ⟨ha,fun hv => aq (mem_rows.mp hv).2⟩)
++  exact ⟨i,List.mem_toFinset.mp (er.symm ▸ hi),he⟩
++
++theorem normal (h : Regular B) (x : V) :
++    ∃ (g : P → V) (r : Nat), Frame B x g ∧
++      ∀ a ∈ rows B x, ∃ z ∈ shape r, proj g a = pts z := by
++  obtain ⟨f,w⟩ := initial_frame h x
++  obtain ⟨r,hr,side⟩ := sideRows h w x (f 8) (.inl ⟨rfl,rfl⟩)
++  obtain ⟨e,he⟩ := relabel hr
++  let g := f ∘ e.symm
++  have all (a) (ha : a ∈ rows B x) : ∃ z ∈ shape r, proj g a = pts z := by
++    obtain ⟨z,hz,eq⟩ : ∃ z ∈ layout r, proj f a = pts z := by
++      by_cases p : f 8 ∈ a
++      · obtain ⟨z,hz,eq⟩ := w.shared a (mem_rows.mpr ⟨ha,p⟩)
++        exact ⟨z,List.mem_append_left _ hz,eq⟩
++      obtain ⟨i,hi,eq⟩ := side a ha p
++      rw [traceRow,erase_eq_of_notMem (mt proj_mem.mp p)] at eq
++      exact ⟨_,List.mem_append_right _ (List.mem_map.mpr ⟨i,hi,rfl⟩),eq⟩
++    obtain ⟨b,hb,hj⟩ := he _ hz
++    refine ⟨_,hb,?_⟩
++    ext i
++    have hi := hj (e.symm i)
++    rw [← eq,e.apply_symm_apply] at hi
++    rw [proj_mem] at hi ⊢; exact hi
++  refine ⟨g,r,⟨w.inj.comp e.symm.injective,fun i => w.avoid _,?_⟩,all⟩
++  intro a ha
++  obtain ⟨z,hz,eq⟩ := all a (mem_rows.mp ha).1
++  refine ⟨z,?_,eq⟩
++  rcases List.mem_append.mp hz with hz|hz
++  · exact hz
++  have lt : number r < 17 := Nat.mod_lt _ (by decide)
++  exact False.elim (standard_ok ⟨_,lt⟩ _ hz (eq ▸ (proj_mem.mpr (mem_rows.mp ha).2 : (8 : P) ∈ proj g a)))
++
++theorem lastRows (h : Regular B) (w : Frame B x f) :
++    ∃ S : Finset Nat, S.card = 3 ∧ (∀ i ∈ S, i < 56) ∧
++      ∀ a ∈ B, x ∉ a → f 8 ∉ a → ∃ i ∈ S, traceRow f a = large i := by
++  let D := B \ (rows B x ∪ rows B (f 8))
++  have sd : D.card = 3 := by
++    have hu := card_union_add_card_inter (rows B x) (rows B (f 8))
++    rw [show rows B x ∩ rows B (f 8) = rows (rows B x) (f 8) by ext; simp; tauto] at hu
++    change _ + mult B x (f 8) = deg B x + deg B (f 8) at hu
++    rw [w.three h,h.eight,h.eight] at hu
++    unfold D
++    rw [card_sdiff_of_subset (show rows B x ∪ rows B (f 8) ⊆ B from union_subset (filter_subset _ _) (filter_subset _ _)),h.size]
++    omega
++  have back (a) (ha : a ∈ D) : (traceRow f a).image f = a := by
++    obtain ⟨ha,no⟩ := mem_sdiff.mp ha
++    rw [w.project,erase_eq_of_notMem (show x ∉ a from fun hm =>
++      no (mem_union_left _ (mem_rows.mpr ⟨ha,hm⟩))),
++      erase_eq_of_notMem (show f 8 ∉ a from fun hm => no (mem_union_right _ (mem_rows.mpr ⟨ha,hm⟩)))]
++  obtain ⟨S,sz,lim,idx⟩ := classifyRows (f := f) D 56 5 large all_large (by
++    intro a ha
++    rw [← card_image_of_injective _ w.inj,back _ ha,h.cov.1 _ (mem_sdiff.mp ha).1]) (by
++    intro a ha b hb e
++    exact (back _ ha).symm.trans ((congrArg (image f) e).trans (back _ hb)))
++  refine ⟨S,sz.trans sd,lim,?_⟩
++  intro a ha hx hy
++  exact idx a (by simp [D,ha,hx,hy])
++
++end LeapsInBounds.Proofs.CoveringDesignTen
+diff --git a/formal/LeapsInBounds/Proofs/CoveringDesignTen/Census.lean b/formal/LeapsInBounds/Proofs/CoveringDesignTen/Census.lean
+new file mode 100644
+index 0000000..f3b5936
+--- /dev/null
++++ b/formal/LeapsInBounds/Proofs/CoveringDesignTen/Census.lean
+@@ -0,0 +1,322 @@
++module
++
++public import LeapsInBounds.Proofs.CoveringDesignTen.Data
++
++@[expose] public section
++namespace LeapsInBounds.Proofs.CoveringDesignTen
++set_option maxRecDepth 10000
++set_option maxHeartbeats 50000000
++
++/-!
++The 19 pair constraints outside the three fixed blocks. Quads, triples
++and five-sets are eight-bit masks in lexicographic order of the subsets.
++Each leaf stores the five quad indices, a representative number and a
++permutation of the nine points. All fields are checked in the proof.
++-/
++def edges : List Nat := [
++  33, 65, 129, 10, 18, 34, 66, 130, 12, 20, 36, 68,
++  132, 40, 72, 136, 48, 80, 144]
++def quads : List Nat := [
++  15, 23, 39, 71, 135, 27, 43, 75, 139, 51, 83, 147,
++  99, 163, 195, 29, 45, 77, 141, 53, 85, 149, 101, 165,
++  197, 57, 89, 153, 105, 169, 201, 113, 177, 209, 225, 30,
++  46, 78, 142, 54, 86, 150, 102, 166, 198, 58, 90, 154,
++  106, 170, 202, 114, 178, 210, 226, 60, 92, 156, 108, 172,
++  204, 116, 180, 212, 228, 120, 184, 216, 232, 240]
++def triangles : List Nat := [
++  7, 11, 19, 35, 67, 131, 13, 21, 37, 69, 133, 25,
++  41, 73, 137, 49, 81, 145, 97, 161, 193, 14, 22, 38,
++  70, 134, 26, 42, 74, 138, 50, 82, 146, 98, 162, 194,
++  28, 44, 76, 140, 52, 84, 148, 100, 164, 196, 56, 88,
++  152, 104, 168, 200, 112, 176, 208, 224]
++def big : List Nat := [
++  31, 47, 79, 143, 55, 87, 151, 103, 167, 199, 59, 91,
++  155, 107, 171, 203, 115, 179, 211, 227, 61, 93, 157, 109,
++  173, 205, 117, 181, 213, 229, 121, 185, 217, 233, 241, 62,
++  94, 158, 110, 174, 206, 118, 182, 214, 230, 122, 186, 218,
++  234, 242, 124, 188, 220, 236, 244, 248]
++def missing : List Nat := [
++  524023, 523759, 523230, 522173, 520059, 524263, 516054, 507829, 491379, 458702, 393133, 261995,
++  524188, 524122, 524089, 523519, 514814, 505597, 487163, 457214, 390653, 257531, 521212, 519162,
++  518137, 450558, 376829, 229371, 499708, 483322, 475129, 327676, 196602, 131065, 524280, 523495,
++  514775, 505527, 487031, 457167, 390575, 257391, 521119, 519007, 517951, 450503, 376743, 229223,
++  499607, 483159, 474935, 327567, 196431, 130863, 524063, 448767, 374015, 224511, 496383, 477951,
++  468735, 324095, 190975, 124415, 517119, 303103, 155647, 81919, 466943, 65535]
++def single : List Nat := [
++  24474366532, 29348746376, 31837153552, 2217130837672417, 16012771950857762, 25663219867595332, 30774368388797576, 33383646920468752, 2269814727591297025, 16393106526282743810, 26265006839452729348, 31489191821779795976,
++  34155328436185595920, 406729969225944858688, 481130033273720930432, 518384161372825190656, 707936623765668495872, 786375854214037373952, 825649566234993231872]
++def trio : List Nat := [
++  36028797016864700, 36028797014767482, 36028797010573046, 36028797002184174, 36028796985406430,
++  36028796951853048, 36028796884740084, 36028796750518252, 36028796482074588, 36028795945187314,
++  36028794871412714, 36028792723863514, 36028788428765158, 36028779838568406, 36028762658174926,
++  36028728299484990, 36028659580004030, 36028522141046206, 36028247263130558, 36027697507300990,
++  36026597995640190, 36024398972318590, 36020000925676798, 36011204832391934, 35993612645822974,
++  35958428274747390, 35888059530532862, 35747322042103806, 35465847065266174, 34902897111574526,
++  33776997204203518, 31525197391230974, 27021597763532798, 18014398508234750, 36028797017126910,
++  36028728226084862, 36028659435304958, 36028521853745150, 36028246690625534, 36027696421009406,
++  36026595827251198, 36024394639734782, 36019992310839294, 36011187611105278, 35993578236803070,
++  35958426999715838, 35888057047578622, 35747317143304190, 35465838072952830, 34902879261161470,
++  33776962040231934, 31525185580431358, 27021575215642622, 18014357707290622, 36028736889419774,
++  35957122604726270, 35885516909967358, 35742305520449534, 35456638655657982, 34884617731307518,
++  33740988199467006, 31513102763685886, 26998508020037630, 17972617067624446, 35967224367806462,
++  30751141205637118, 25543854136489982, 15340386230728702, 32088147345012734, 4503599627368446]
++def initial : Nat := 36028797018961918
++def options : List (List Nat) := [
++  [2, 6, 9, 12, 13, 16, 19, 22, 23, 25, 28, 29, 31, 32, 34],
++  [3, 7, 10, 12, 14, 17, 20, 22, 24, 26, 28, 30, 31, 33, 34],
++  [4, 8, 11, 13, 14, 18, 21, 23, 24, 27, 29, 30, 32, 33, 34],
++  [0, 5, 6, 7, 8, 35, 36, 37, 38, 45, 46, 47, 48, 49, 50],
++  [1, 5, 9, 10, 11, 35, 39, 40, 41, 45, 46, 47, 51, 52, 53],
++  [2, 6, 9, 12, 13, 36, 39, 42, 43, 45, 48, 49, 51, 52, 54],
++  [3, 7, 10, 12, 14, 37, 40, 42, 44, 46, 48, 50, 51, 53, 54],
++  [4, 8, 11, 13, 14, 38, 41, 43, 44, 47, 49, 50, 52, 53, 54],
++  [0, 15, 16, 17, 18, 35, 36, 37, 38, 55, 56, 57, 58, 59, 60],
++  [1, 15, 19, 20, 21, 35, 39, 40, 41, 55, 56, 57, 61, 62, 63],
++  [2, 16, 19, 22, 23, 36, 39, 42, 43, 55, 58, 59, 61, 62, 64],
++  [3, 17, 20, 22, 24, 37, 40, 42, 44, 56, 58, 60, 61, 63, 64],
++  [4, 18, 21, 23, 24, 38, 41, 43, 44, 57, 59, 60, 62, 63, 64],
++  [6, 16, 25, 28, 29, 36, 45, 48, 49, 55, 58, 59, 65, 66, 68],
++  [7, 17, 26, 28, 30, 37, 46, 48, 50, 56, 58, 60, 65, 67, 68],
++  [8, 18, 27, 29, 30, 38, 47, 49, 50, 57, 59, 60, 66, 67, 68],
++  [9, 19, 25, 31, 32, 39, 45, 51, 52, 55, 61, 62, 65, 66, 69],
++  [10, 20, 26, 31, 33, 40, 46, 51, 53, 56, 61, 63, 65, 67, 69],
++  [11, 21, 27, 32, 33, 41, 47, 52, 53, 57, 62, 63, 66, 67, 69]]
++def standard : List (List Nat) := [
++  [39, 58, 92, 156, 195],
++  [39, 58, 195, 204, 212],
++  [39, 75, 116, 147, 172],
++  [39, 78, 113, 150, 169],
++  [39, 78, 120, 150, 201],
++  [43, 53, 77, 141, 210],
++  [43, 53, 195, 204, 210],
++  [43, 54, 77, 141, 210],
++  [43, 54, 83, 147, 204],
++  [43, 54, 92, 156, 195],
++  [43, 54, 197, 204, 210],
++  [43, 54, 198, 204, 209],
++  [43, 54, 204, 209, 210],
++  [43, 75, 116, 141, 178],
++  [43, 78, 116, 150, 201],
++  [43, 78, 116, 154, 197],
++  [46, 54, 198, 216, 225]]
++abbrev Layer (α : Type) := List (Nat × α)
++abbrev Leaf := List Nat
++abbrev Tree := Layer (Layer (Layer Leaf))
++def limb0 : Layer (Layer Leaf) :=
++  [(10, [(9, []), (19, [1031250464960486633811, 1031252666143744333811, 1031248702651673123811, 1030353878752940653811, 1023163524685508663811]), (25, []), (31, []), (32, []), (39, [1031254428459496831811]), (45, []), (51, []), (52, []), (55, [1031250464963848210211]), (61, [1030349915257964439611]), (62, [1023159561190508444511]), (65, []), (66, []), (69, [])]),
++      (20, [(9, [1030351670702078252511, 1030353871885335952511, 1030349908393264742511, 1031252673011372262511, 1023612921814748282511]), (19, [1023161309777626638511, 1023163524675156238511, 1023159561183112125511, 1038443020221572311511, 1037993623092356654511]), (25, [1038439056709116640911]), (31, [537991034881572670311]), (32, [509229584325468675211]), (39, []), (45, []), (51, []), (52, []), (55, []), (61, []), (62, []), (65, []), (66, []), (69, [])]),
++      (26, [(9, []), (19, [1037989659579900954931]), (25, []), (31, []), (32, []), (39, []), (45, []), (51, []), (52, []), (55, []), (61, []), (62, []), (65, []), (66, []), (69, [])]),
++      (31, [(8, []), (18, [1023159561179752093381]), (27, []), (29, []), (30, []), (38, [678024663842025191381]), (47, []), (49, [517708223954905078281]), (50, [514113046921153416181]), (57, [545098882445889465481, 1023159561184498032481, 545100636619850865481, 890231431612726855481, 890226165667017684481, 614122304458728913481]), (59, [1023612921816110238281, 530351282420818555281, 890259518951789879281, 890169991024184994281, 614150391797792280281]), (60, [539339226268520750181, 1023163524686870576181, 532148870937658550181, 891158313210221541181, 889720593894968999181, 615049186056223942181]), (66, []), (67, []), (68, [])]),
++      (33, [(9, []), (19, [508780187196252955421]), (25, []), (32, []), (39, []), (45, []), (51, []), (52, []), (55, []), (61, []), (62, []), (65, []), (66, []), (69, [])]),
++      (40, [(9, [1030355634201088353911]), (19, []), (25, []), (32, []), (39, [678024663834814307911]), (45, [1023163524688221923311, 1023608958323613640311]), (51, []), (52, []), (55, []), (61, []), (62, []), (65, []), (66, []), (69, [])]),
++      (46, [(9, []), (19, []), (25, []), (32, []), (39, [1023612921817437551331, 1023159561194397954331]), (45, [678020810056804794731]), (51, []), (52, []), (55, [1023159561192333172731]), (61, [530349520105358059131]), (62, []), (65, []), (66, []), (69, [])]),
++      (51, [(8, []), (18, []), (27, []), (29, []), (30, []), (38, [678024663839864292781]), (47, []), (49, []), (50, []), (57, [678020810061843866881]), (59, []), (60, []), (66, []), (67, []), (68, [])]),
++      (53, [(9, []), (19, []), (25, []), (32, []), (39, []), (45, []), (52, []), (55, []), (61, []), (62, []), (65, []), (66, []), (69, [])]),
++      (56, [(9, [1030351670705439655031]), (19, []), (25, []), (32, []), (39, []), (45, [1023608958321548781431]), (52, []), (55, [1023163524677890127431]), (61, []), (62, [517717364676548434731]), (65, []), (66, []), (69, [])]),
++      (61, [(8, []), (18, [1023159561177044453481, 1023163524672851276481, 1023165273273371376481, 1023161309779547436481, 501623646264515496481]), (27, []), (29, []), (30, []), (38, [1023163524676054651481, 545095357816058414481, 890237946431956774481, 890236053402406404481, 545089733582096305481, 614130231445801834481, 1023163524679814274481, 1023163524681636976481, 1023163524683319734481, 386586895626281092481, 386586895624742394481]), (47, []), (49, [615058985074182844381]), (50, [614160190815750506281]), (57, [1023159561180406044581, 678020810063284467581, 1023159561189207767581, 1023159561185990427581, 386573901124622487581]), (59, [1031252672991762514381, 1038440819041370254381, 1031248709516402950381, 537994888658444279381, 509242249676300622381, 890266012772351004381, 890178027727348177381, 875797305896651977381, 875792793822348037381, 745414098609516097381]), (60, [1030353878733354186281, 1037991421912154259281, 539343080046068274281, 508792852547060960281, 891164807030782666281, 532147108622217253281, 889728630598132182281, 874449114509003982281, 874444602434700042281, 744065907221868102281]), (66, []), (67, []), (68, [])]),
++      (63, [(9, [1023608958319747855521]), (19, []), (25, []), (32, []), (39, []), (45, []), (52, []), (55, [514122187642820743921]), (62, []), (65, []), (66, []), (69, [])]),
++      (65, [(8, []), (18, []), (27, []), (29, []), (30, []), (38, []), (47, []), (49, []), (50, []), (57, [1023159561187527067861]), (59, []), (60, []), (66, []), (67, []), (68, [])]),
++      (67, [(9, []), (19, []), (25, []), (32, []), (39, []), (45, []), (52, []), (55, []), (62, []), (66, []), (69, [])]),
++      (69, [(8, []), (18, []), (27, []), (29, []), (30, []), (38, []), (47, []), (49, []), (50, []), (57, [386573901126015068141]), (59, []), (60, []), (66, []), (68, [])])]
++def limb1 : Layer (Layer Leaf) :=
++  [(10, [(9, [1023161316634645918821, 1023163517817903618821, 1023159554325832408821, 1038443027078851928821, 1037993629949659938821]), (19, [1030351663845058970821, 1030353878742588570821, 1030349915250591791821, 1031252666154139977821, 1023612914957468663821]), (25, [1031248702641684307221]), (31, [537991000595316336621]), (32, [509229618611772341521]), (39, []), (45, []), (51, []), (52, []), (55, []), (61, []), (62, []), (65, []), (66, []), (69, [])]),
++      (20, [(9, [1031250458103467255521, 1031252673000996855521, 1031248709509047410521, 1030353871895731939521, 1023163517828276282521]), (19, []), (25, []), (31, []), (32, []), (39, [1031254421602477502521]), (45, [1031250458106828831921]), (51, [1030349908400945061321]), (52, [1023159554333489066221]), (55, []), (61, []), (62, []), (65, []), (66, []), (69, [])]),
++      (26, [(9, [1030349908383276239941]), (19, []), (25, []), (31, []), (32, []), (39, []), (45, []), (51, []), (52, []), (55, []), (61, []), (62, []), (65, []), (66, []), (69, [])]),
++      (31, [(8, [1023159554322567045391]), (18, []), (27, []), (29, []), (30, []), (38, [678024643270328192391]), (47, [545098848159372746491, 1023159554327241983491, 545100581761806246491, 890231411040958806491, 890226151952576636491, 614122297601614866491]), (49, [1023612914958854189291, 530351227562773936291, 890259498379974496291, 890169977309743946291, 614150384940654566291]), (50, [539339191982004031191, 1023163517829614527191, 532148816079613931191, 891158292638382491191, 889720580180527951191, 615049179199062561191]), (57, []), (59, [517708230812157697291]), (60, [514113053778406035191]), (66, []), (67, []), (68, [])]),
++      (33, [(9, [508780221482580240431]), (19, []), (25, []), (32, []), (39, []), (45, []), (51, []), (52, []), (55, []), (61, []), (62, []), (65, []), (66, []), (69, [])]),
++      (40, [(9, []), (19, [1030355627344069072921]), (25, []), (32, []), (39, [678024643263046307921]), (45, []), (51, []), (52, []), (55, [1023163517830722442321, 1023608951466354259321]), (61, []), (62, []), (65, []), (66, []), (69, [])]),
++      (46, [(9, []), (19, [1030351663848420373341]), (25, []), (32, []), (39, []), (45, [1023163517820874177741]), (51, []), (52, [517717323533255915041]), (55, [1023608951464529499741]), (61, []), (62, []), (65, []), (66, []), (69, [])]),
++      (51, [(8, [1023165280130390656791, 1023159554320031933791, 1023163517815838756791, 1023161316636806816791, 501632423552198876791]), (18, []), (27, []), (29, []), (30, []), (38, [1023163517822321603791, 1023163517819042180791, 545095350959042513791, 890236073974411073791, 890237925860432303791, 545089740439592404791, 614130224588785933791, 1023163517824380975791, 1023163517826067163791, 678024643268096292791, 386586868197260521791, 386586868195721823791]), (47, [1023159554331715047891, 1023159554323393524891, 678020796349015947891, 1023159554328737807891, 386573928553649867891]), (49, [1031252666134509894691, 875797326468183257691, 1038440812184357734691, 1031248702659390430691, 537994847515151759691, 509242208533008102691, 890266026487103054691, 530349478962061071691, 890178020870335657691, 614160177101478943691, 875792780107839417691, 745414112324031477691]), (50, [1030353871876101566591, 874449135080535262591, 1037991415055141739591, 539343038902775754591, 508792811403768440591, 891164820745534716591, 532147067478924733591, 889728623741119662591, 615058971359910605591, 874444588720191422591, 744065920936383482591]), (57, []), (59, []), (60, []), (66, []), (67, []), (68, [])]),
++      (53, [(9, []), (19, [1023608951462728573831]), (25, []), (32, []), (39, []), (45, [514122146499528224231]), (52, []), (55, []), (61, []), (62, []), (65, []), (66, []), (69, [])]),
++      (56, [(9, []), (19, []), (25, []), (32, []), (39, [1023612914959938022041, 1023159554337138525041]), (45, [1023159554335313794441]), (52, []), (55, [678020796342049314441]), (61, []), (62, []), (65, []), (66, []), (69, [])]),
++      (61, [(8, []), (18, []), (27, []), (29, []), (30, []), (38, []), (47, [678020796347095148591]), (49, []), (50, []), (57, []), (59, []), (60, []), (66, []), (67, []), (68, [])]),
++      (63, [(9, []), (19, []), (25, []), (32, []), (39, []), (45, []), (52, []), (55, []), (62, []), (65, []), (66, []), (69, [])]),
++      (65, [(8, []), (18, []), (27, []), (29, []), (30, []), (38, []), (47, [1023159554330034348871]), (49, []), (50, []), (57, []), (59, []), (60, []), (66, []), (67, []), (68, [])]),
++      (67, [(9, []), (19, []), (25, []), (32, []), (39, []), (45, []), (52, []), (55, []), (62, []), (66, []), (69, [])]),
++      (69, [(8, []), (18, []), (27, []), (29, []), (30, []), (38, []), (47, [386573928554802349151]), (49, []), (50, []), (57, []), (59, []), (60, []), (66, []), (68, [])])]
++def limb2 : Layer (Layer Leaf) :=
++  [(10, [(9, []), (19, [1023608951445012963827]), (25, []), (31, []), (32, []), (39, []), (45, []), (51, []), (52, []), (55, []), (61, []), (62, []), (65, []), (66, []), (69, [])]),
++      (20, [(9, [1023159554315820582527]), (19, []), (25, []), (31, []), (32, []), (39, []), (45, []), (51, []), (52, []), (55, []), (61, []), (62, []), (65, []), (66, []), (69, [])]),
++      (26, [(9, []), (19, []), (25, []), (31, []), (32, []), (39, []), (45, []), (51, []), (52, []), (55, []), (61, []), (62, []), (65, []), (66, []), (69, [])]),
++      (31, [(7, []), (17, []), (28, []), (30, []), (37, [1023159554312117006497]), (46, []), (48, [1023159554313923641397]), (50, []), (56, []), (58, []), (60, []), (65, []), (67, []), (68, [])]),
++      (33, [(9, []), (19, []), (25, []), (32, []), (39, []), (45, []), (51, []), (52, []), (55, []), (61, []), (62, []), (65, []), (66, []), (69, [])]),
++      (40, [(9, []), (19, []), (25, []), (32, []), (39, [1023161309769459907927]), (45, []), (51, []), (52, []), (55, []), (61, []), (62, []), (65, []), (66, []), (69, [])]),
++      (46, [(9, []), (19, []), (25, []), (32, []), (39, []), (45, []), (51, []), (52, []), (55, [1023159561175520684747, 1023608951445817134747, 1023608951447720441747]), (61, []), (62, []), (65, []), (66, []), (69, [])]),
++      (51, [(7, []), (17, []), (28, [1023161309771388543797]), (30, []), (37, []), (48, []), (50, []), (56, []), (58, []), (60, []), (65, []), (67, []), (68, [])]),
++      (53, [(9, []), (19, []), (25, []), (32, []), (39, []), (45, []), (52, []), (55, []), (61, []), (62, [1023161309772285998537]), (65, []), (66, []), (69, [])]),
++      (56, [(9, []), (19, []), (25, []), (32, []), (39, []), (45, [1023608958304736293447, 1023159554316624753447, 1023159554318504736447]), (52, []), (55, []), (61, []), (62, []), (65, []), (66, []), (69, [])]),
++      (61, [(7, []), (17, []), (28, []), (30, []), (37, []), (48, []), (50, []), (58, []), (60, []), (65, []), (67, []), (68, [])]),
++      (63, [(9, []), (19, []), (25, []), (32, []), (39, []), (45, []), (52, [1023610706901525617237]), (55, []), (62, []), (65, []), (66, []), (69, [])]),
++      (65, [(4, []), (18, []), (23, []), (24, []), (38, []), (41, []), (43, []), (44, []), (57, []), (59, []), (60, []), (62, []), (64, [])]),
++      (67, [(9, []), (19, []), (25, []), (32, []), (39, []), (45, []), (52, []), (55, []), (62, []), (66, []), (69, [])]),
++      (69, [(7, []), (17, []), (28, []), (30, []), (37, []), (48, []), (50, []), (58, []), (60, []), (68, [])])]
++def limb3 : Layer (Layer Leaf) :=
++  [(10, [(8, []), (18, []), (29, []), (30, []), (38, [1030349915251960454932, 1037993629951076670932, 553659994292448789932]), (47, []), (49, [1030349915246464276832, 532148872201068810832, 501956758041180178832, 663643955706849476832, 539339225005118610832, 508780220218477944832, 501958512215141578832, 883967959142935270832, 868660369410551237832, 868655103464842066832, 621312658526376952832, 868688456749638604832, 868598928822057386832, 621340745865488329832, 636620248258879663832, 860959177625433406832]), (50, [492541984718785414732]), (57, []), (59, []), (60, [1030353878754326917732]), (66, []), (67, []), (68, [])]),
++      (20, [(8, []), (18, []), (29, []), (30, []), (38, [1030349908394701025632, 1037993623093817241632, 553660001149775791632]), (47, [868688436177654848732]), (49, [868660348838543138532]), (50, [532148837914548373432, 1030353871897070869432, 539339170147070273432, 883967938570926833432, 636620241401406893432, 860959163910728303432]), (57, []), (59, [1030349908388964796532, 501956723754656698532, 663643935135078096532, 508780165360426564532, 501958457357090198532, 868655089750086586532, 621312651668877472532, 868598915107301906532, 621340739007988849532]), (60, [492541991576038034432]), (66, []), (67, []), (68, [])]),
++      (26, [(8, []), (18, []), (29, []), (30, []), (38, [1030349908379572668052]), (47, []), (49, [1030349908381355978952]), (50, []), (57, []), (59, []), (60, []), (66, []), (67, []), (68, [])]),
++      (31, [(8, []), (18, []), (29, []), (30, []), (38, []), (47, []), (49, []), (50, []), (57, []), (59, []), (60, []), (66, []), (67, []), (68, [])]),
++      (33, [(8, []), (18, []), (29, []), (30, []), (38, []), (47, []), (49, []), (50, []), (57, []), (59, []), (60, []), (66, []), (67, []), (68, [])]),
++      (40, [(8, []), (18, []), (29, []), (30, [1023163517810357037832, 494795882900760443832, 492543630882073472832, 501003297751669358832, 499646329076341701832, 494795882896037676832]), (38, [1038443020203650313032, 663647466614469407032, 890236053419213403032, 663647446042941507032, 890236073991218073032, 517715136490583717032, 553661640455256746032, 530205333862836975032, 508643048948149318032]), (47, []), (49, [663647466619519449932, 501962003841864801932, 1030355627349109261932, 663647446047991549932, 1030355627350796478932, 415341262636676464932, 614160177099798242932, 637079430689861576932, 517715136485549559932]), (50, [614160190814069804832, 874956571597918035832]), (57, []), (59, [501962010698877320932, 1030355634206125210932, 1030355634207808997932, 415341290065456983932, 637079444404130095932]), (60, [874956551025909984832]), (66, []), (67, []), (68, [])]),
++      (46, [(8, []), (18, []), (29, []), (30, []), (38, []), (47, []), (49, [1030351663853467079352, 868660348854773214352, 876300100051492548352]), (50, []), (57, []), (59, []), (60, []), (66, []), (67, []), (68, [])]),
++      (51, [(8, []), (18, []), (29, []), (30, []), (38, [1037991415058540124802, 553661640450222192802]), (47, []), (49, [882977867802424679702]), (50, [636620241399076553602]), (57, []), (59, []), (60, []), (66, []), (67, []), (68, [])]),
++      (53, [(8, []), (18, []), (29, []), (30, [492543630877038919742]), (38, []), (47, []), (49, [860058614212408679842]), (50, []), (57, [1030351663861861701042, 621340739005682167042]), (59, []), (60, []), (66, []), (67, []), (68, [])]),
++      (56, [(8, []), (18, []), (29, []), (30, []), (38, []), (47, [868660369426301791252]), (49, []), (50, []), (57, []), (59, [1030351670710479599052, 876300120623017068052]), (60, []), (66, []), (67, []), (68, [])]),
++      (61, [(8, []), (18, []), (29, []), (30, []), (38, [1037991421915552595502]), (47, []), (49, []), (50, []), (57, []), (59, [882977881516693199402]), (60, [636620248256089073302]), (66, []), (67, []), (68, [])]),
++      (63, [(8, []), (18, []), (29, []), (30, []), (38, []), (47, [1030351670718877552742, 621340745862701448742]), (49, []), (50, []), (57, []), (59, [860058627926677199542]), (60, []), (66, []), (67, []), (68, [])]),
++      (65, [(8, []), (18, []), (29, []), (30, []), (38, [1037993623076142797782]), (47, []), (49, []), (50, []), (57, []), (59, []), (60, []), (66, []), (67, []), (68, [])]),
++      (67, [(6, []), (16, []), (25, []), (28, []), (29, []), (36, [1030353871879471474122]), (45, []), (48, []), (49, []), (55, []), (58, []), (59, []), (66, []), (68, [])]),
++      (69, [(8, []), (18, []), (29, []), (30, []), (38, []), (47, []), (49, []), (50, []), (57, []), (59, []), (60, []), (66, []), (68, [])])]
++def limb4 : Layer (Layer Leaf) :=
++  [(9, [(8, []), (18, []), (29, []), (30, []), (38, [1031248709510416121863, 1038443027080316680863, 552311802904800789863]), (47, []), (49, [494788970364889076763]), (50, [1031248709504872614663, 530351283684228482663, 499709772395123850663, 663194558577609814663, 537991033617494282663, 509229617347693949663, 499711526569085250663, 867761575152095575663, 867756309206386404663, 622211452784784947663, 882619767755310942663, 868239059620422609663, 622688937253135991663, 866801340305193734663, 637069645388071658663, 859610986237761744663]), (57, []), (59, [1031252673012782922763]), (60, []), (66, []), (67, []), (68, [])]),
++      (19, [(8, []), (18, []), (29, []), (30, []), (38, [1031248702653156692563, 1038443020223057251563, 552311809762127791563]), (47, [868239039048439191663]), (49, [530351249397708721463, 1031252666155526874463, 537990978759446621463, 882619747183303181463, 637069638530623231463, 859610972523104651463]), (50, [867761554580087476363]), (57, []), (59, [494788977222141696463]), (60, [1031248702647373134363, 499709738108600370363, 663194538005838434363, 509229562489642569363, 499711471711033870363, 867756295491630924363, 622211445927285467363, 622688930395636511363, 866801326590438254363]), (66, []), (67, []), (68, [])]),
++      (25, [(8, []), (18, []), (29, []), (30, []), (38, [1031248702638028334983]), (47, []), (49, []), (50, [1031248702639764316783]), (57, []), (59, []), (60, []), (66, []), (67, []), (68, [])]),
++      (31, [(8, []), (18, []), (29, []), (30, []), (38, []), (47, []), (49, []), (50, []), (57, []), (59, []), (60, []), (66, []), (67, []), (68, [])]),
++      (39, [(8, []), (18, []), (29, [1023612914939573375863, 492548897254704448863, 494790616528177477863, 500994520464013363863, 499655106364045706863, 492548897249982024863]), (30, []), (38, [1037993623074458322963, 663198069485229739963, 890685450548429402963, 663198048913701839963, 890685471120434072963, 514119959456856059963, 552313449067609088963, 529755936733620974963, 506845460431285660963]), (47, []), (49, [615058985072502142863, 876304762985542363863]), (50, [663198069490279787763, 499715018195761139763, 1031254421607517599763, 663198048918751887763, 1031254421609204816763, 417588248282732459763, 615058971358229904763, 636630033560621571763, 514119959451821907763]), (57, []), (59, [876304742413534312863]), (60, [499715025052773658763, 1031254428464533548763, 1031254428466217335763, 417588275711512978763, 636630047274890090763]), (66, []), (67, []), (68, [])]),
++      (45, [(8, []), (18, []), (29, []), (30, []), (38, []), (47, []), (49, []), (50, [1031250458111875417183, 867761554596341219183, 874951908663820886183]), (57, []), (59, []), (60, []), (66, []), (67, []), (68, [])]),
++      (51, [(8, []), (18, []), (29, []), (30, []), (38, [1038440812187732457803, 552313449062574192803]), (47, []), (49, [637069638528268881703]), (50, [882079073543969017603]), (57, []), (59, []), (60, []), (66, []), (67, []), (68, [])]),
++      (52, [(8, []), (18, []), (29, [494790616523142581773]), (30, []), (38, []), (47, []), (49, []), (50, [860508011341601017673]), (57, [1031250458120270033973, 622688930393330166973]), (59, []), (60, []), (66, []), (67, []), (68, [])]),
++      (55, [(8, []), (18, []), (29, []), (30, []), (38, []), (47, [867761575167870134183]), (49, []), (50, []), (57, []), (59, []), (60, [1031250464968887936883, 874951929235345405883]), (66, []), (67, []), (68, [])]),
++      (61, [(8, []), (18, []), (29, []), (30, []), (38, [1038440819044744928503]), (47, []), (49, []), (50, []), (57, []), (59, [637069645385281401403]), (60, [882079087258237537303]), (66, []), (67, []), (68, [])]),
++      (62, [(8, []), (18, []), (29, []), (30, []), (38, []), (47, [1031250464977285885673, 622688937250349448673]), (49, []), (50, []), (57, []), (59, []), (60, [860508025055869537373]), (66, []), (67, []), (68, [])]),
++      (65, [(8, []), (18, []), (29, []), (30, []), (38, [1038443020205335130783]), (47, []), (49, []), (50, []), (57, []), (59, []), (60, []), (66, []), (67, []), (68, [])]),
++      (66, [(7, []), (17, []), (26, []), (28, []), (30, []), (37, [1031252666137879468953]), (46, []), (48, []), (50, []), (56, []), (58, []), (60, []), (67, []), (68, [])]),
++      (69, [(8, []), (18, []), (29, []), (30, []), (38, []), (47, []), (49, []), (50, []), (57, []), (59, []), (60, []), (67, []), (68, [])])]
++def limb5 : Layer (Layer Leaf) :=
++  [(10, [(9, [1023165280133656018841]), (19, []), (25, []), (31, []), (39, [663643955699925972841]), (45, [1030353878755701931241, 1037989666458549305241]), (51, []), (52, []), (55, []), (61, []), (62, []), (65, []), (66, []), (69, [])]),
++      (20, [(9, []), (19, [1023165273276636738541]), (25, []), (31, []), (39, [663643935128157973541]), (45, []), (51, []), (52, []), (55, [1030353871898202450941, 1037989659601289924941]), (61, []), (62, []), (65, []), (66, []), (69, [])]),
++      (26, [(9, []), (19, []), (25, []), (31, []), (39, [1030351663836939573961]), (45, []), (51, []), (52, []), (55, []), (61, []), (62, []), (65, []), (66, []), (69, [])]),
++      (31, [(8, [545104135103748555411, 678028174750077892411, 1023165280139514455411, 678028174755415315411, 1023165280141411245411, 386579873796762575411]), (18, [545104128246729274411, 678028154178309941411, 1023165273282255074411, 678028154183647364411, 1023165273284084293411, 386579846367596622411]), (29, [1031252666136197355311, 553666906828056095311, 517709870118192791311, 530214111150733020311, 508634271660685363311, 553666906823309318311]), (30, [1030353871877789027211, 552318715440408100211, 514114693084441129211, 529764714021493015211, 506836683143797701211, 552318715435661323211]), (38, []), (47, []), (49, [622698736269221476311, 868665011788870363311]), (50, [621350544881549471211, 867766217530462035211]), (57, []), (59, [868664991216862312311, 622698722554946195311]), (60, [867766196958453984211, 621350531167274190211]), (66, []), (67, []), (68, [])]),
++      (40, [(9, [663194558570733494941]), (19, [663194537998965543941]), (25, [1031250458095395173341]), (39, []), (45, [1031250458110183373341]), (51, []), (52, []), (55, [1031250464967199322341]), (61, []), (62, []), (65, []), (66, []), (69, [])]),
++      (46, [(9, [1031252673014157424361, 1038439063587789141361]), (19, []), (25, []), (39, [1030351663851775011361]), (45, [1023165273278308649761]), (51, []), (52, []), (55, []), (61, []), (62, []), (65, []), (66, []), (69, [])]),
++      (51, [(8, [890241457347032056811, 1023165280132153333811, 1023165280137353556811, 678028174756615816811, 386579873794601676811]), (18, [890241340347018975811]), (29, [553670527036679309711, 1037995378550820863711, 890241340363822256711]), (30, [552322335649007304611, 1038444775680013201611, 890690737493037918611]), (38, [875915263964227823811]), (47, [509287759997620067911]), (49, [868700230657218202711, 875795453999160777711]), (50, [868250833527978540611, 874447262611512782611]), (57, []), (59, [883105618046803023711]), (60, [884004412305234685611]), (66, []), (67, []), (68, [])]),
++      (53, [(9, []), (19, []), (25, []), (39, []), (45, []), (52, []), (55, []), (61, []), (62, []), (65, []), (66, []), (69, [])]),
++      (56, [(9, []), (19, [1031252666156657944061, 1038439056730529761061]), (25, []), (39, [1030351670708790912061]), (45, []), (52, []), (55, [1023165280135321169461]), (61, []), (62, []), (65, []), (66, []), (69, [])]),
++      (61, [(8, [890241319775014257511]), (18, [1023165273274653853511, 1023165273279854076511, 890241436775500776511, 678028154184844436511, 386579846365574296511]), (29, [1037995385407836764411, 890241319791814157411, 553670533894171980411]), (30, [1038444782537029102311, 890690716921029819311, 552322342506499975311]), (38, [875920530336832394511]), (47, []), (49, [875920530351954975411]), (50, [876369927481170637311]), (57, [509287732568592687611]), (59, [868700216942462722411, 875795433427389397411]), (60, [868250819813223060311, 874447242039741402311]), (66, []), (67, []), (68, [])]),
++      (63, [(9, []), (19, []), (25, []), (39, []), (45, []), (52, []), (55, []), (62, []), (65, []), (66, []), (69, [])]),
++      (65, [(8, [545103777242381757791]), (18, [545103784099874476791]), (29, [1037995378533677724691]), (30, [1038444775662870062591]), (38, [1023163517832928536791]), (47, []), (49, []), (50, []), (57, []), (59, []), (60, []), (66, []), (67, []), (68, [])]),
++      (67, [(9, []), (19, []), (25, []), (39, []), (45, []), (52, []), (55, []), (62, []), (66, []), (69, [])]),
++      (69, [(8, [614131986903334258071]), (18, [614131980046314977071]), (29, []), (30, []), (38, []), (47, []), (49, []), (50, []), (57, []), (59, []), (60, []), (66, []), (68, [])])]
++def limb6 : Layer (Layer Leaf) :=
++  [(10, [(9, []), (19, []), (25, []), (31, []), (39, [1037993629952373215847, 1030349915261877961847]), (45, [663640101921916459247]), (51, []), (52, []), (55, [1030349915259813180247]), (61, []), (62, [508778457903013728547]), (65, []), (66, []), (69, [])]),
++      (20, [(9, []), (19, [1023161309780988038547]), (25, []), (31, []), (39, []), (45, [1030353871888353842947]), (51, [553669093870559575347]), (52, []), (55, [1037989659599465164947]), (61, []), (62, []), (65, []), (66, []), (69, [])]),
++      (26, [(9, []), (19, []), (25, []), (31, []), (39, []), (45, []), (51, []), (52, []), (55, [1037989659580705123367, 1030349915243000693367, 1037989659582656107367]), (61, []), (62, []), (65, []), (66, []), (69, [])]),
++      (31, [(7, []), (17, []), (28, []), (30, []), (37, []), (46, []), (48, [1023161309786034740417, 890231411057164875417, 890680808186404542417]), (50, []), (56, []), (58, []), (60, []), (65, []), (67, []), (68, [])]),
++      (40, [(9, [1038443027081613080947, 1031248709520333483947]), (19, []), (25, []), (39, [1023161309784342677947]), (45, [1030355627345740982347]), (51, []), (52, []), (55, []), (61, []), (62, []), (65, []), (66, []), (69, [])]),
++      (46, [(9, [663190704792723952367]), (19, [1031252666146809384367]), (25, []), (39, [1031254421604149286367]), (45, []), (51, []), (52, []), (55, [1031252666131150924767, 663195971164889364767, 514122407496859524767, 492551345294515534767]), (61, []), (62, []), (65, []), (66, []), (69, [])]),
++      (51, [(7, []), (17, [1037991415057003381917, 868684925262127542917]), (28, [890226144667631443817, 890226144684556778817, 890675541813796445817]), (30, [868235528132599819617]), (37, []), (48, []), (50, []), (56, [1038440812186040870017, 875905122097730555017]), (58, [552320902482803909817, 875905122082603578817, 875787527011226193817, 874439335623578536817]), (60, [876354519226945202617]), (65, []), (67, []), (68, [])]),
++      (53, [(9, []), (19, []), (25, []), (39, []), (45, []), (52, []), (55, []), (61, []), (62, []), (65, []), (66, []), (69, [])]),
++      (56, [(9, [1031248709518268625067]), (19, [1038439056728705001067]), (25, [1038439056709920635467, 1031248709501456215467, 1038439056711895972467]), (39, []), (45, [1030353871872742543467, 663645368294128983467, 517717584530587133467, 494798330940619153467]), (52, []), (55, [1023163524662562829467, 678026062714647367467, 553669334296099182467, 552321142908451525467]), (61, []), (62, [1031250464975597369767, 868655103053683574767, 875906877555262811767]), (65, [530210812809990431467]), (66, [508639784893902436367]), (69, [])]),
++      (61, [(7, [1023161309782370272617, 508792501563301805617, 1037995385409901516617]), (17, [553667338413019981617]), (28, [545100603616894935517, 545098826303688427517, 890231418324388785517, 614124053058285043517]), (30, [622692448165421708317]), (37, [1038444782538705377617]), (48, [1023161309789237333517, 552319147025195831517, 678026062721515565517, 386580950383401481517, 509301803657901213517, 875906877540139530517, 875792793383833116517, 874444601996185459517]), (50, []), (58, [1023163524664243544517, 678026062719689482517, 553669334291057097517, 552321142903409440517]), (60, [509241898692334560317, 621344256777763565317]), (65, [1023161309787556716817]), (67, []), (68, [386580950384932731517])]),
++      (63, [(9, [509227855032253482557]), (19, []), (25, []), (39, []), (45, []), (52, []), (55, [1030351670717189002957, 867756308795251883957, 876356274684478777957]), (62, []), (65, []), (66, []), (69, [])]),
++      (65, [(4, []), (18, []), (23, []), (24, [529761415680785207197]), (38, []), (43, []), (44, []), (57, [1023159554338960629897]), (59, []), (60, []), (62, []), (64, [])]),
++      (67, [(9, []), (19, []), (25, []), (39, []), (45, []), (52, []), (55, [506842196377038726237]), (62, []), (66, []), (69, [])]),
++      (69, [(7, []), (17, []), (28, []), (30, []), (37, []), (48, []), (50, []), (58, []), (60, []), (68, [])])]
++def limb7 : Layer (Layer Leaf) :=
++  [(10, [(8, []), (18, []), (29, [663643955705168678852]), (30, []), (38, []), (49, [663640101926958578852]), (50, []), (57, []), (59, []), (60, []), (66, []), (67, []), (68, [])]),
++      (20, [(8, []), (18, [1038443020201976373652, 1030349908387271547652, 1030353871886504940652, 1030349908390859327652, 1031250458116912213652, 1023610706920240899652, 1038439056726904243652, 538003624802960573652, 509233431245480583652]), (29, [1030351670703759050552, 501953226554333564552, 1030353871892053362552, 1030353871893739550552, 663643935133400679552, 415348284467300565552, 1030349908396626240552, 882983134175775860552, 860063880585807880552]), (30, []), (38, [868694964284762781652]), (49, [868665011772063362552]), (50, [1023163517808669574452, 860068426945647613452, 532152684835320095452, 530363873606136438452, 883974466678102724452, 539337421546404741452, 636630033562302270452, 860967207471320013452, 736875566868927823452]), (57, [508778416759714374752]), (59, [1030355634197711419552, 1030353871882922849552, 537584193888822622552, 1030353871889794511552, 1030349908399190998552, 882987680535659884552, 868666863658081211552, 663640088214123898552, 868606958667988284552, 415348284465538721552, 415335344823469808552, 759794820458940094552]), (60, [621350531168954889452]), (66, [501947616034870945852]), (67, []), (68, [621320578656255455652])]),
++      (26, [(8, []), (18, []), (29, [1030351663838820879972]), (30, []), (38, []), (49, []), (50, []), (57, []), (59, []), (60, []), (66, []), (67, []), (68, [])]),
++      (31, [(8, []), (18, [1023610706924108225422, 875787513735712493422]), (29, [517709870113158580322]), (30, []), (38, []), (49, []), (50, [615049179196708552222]), (57, []), (59, []), (60, []), (66, []), (67, []), (68, [])]),
++      (40, [(8, [517718756699903759052]), (18, [1030355634199392949052, 890271292859714675052, 1023614670416172919052]), (29, [663647466621200051952]), (30, [494799503109359646852, 1031254421612557543852, 876310029358149927852]), (38, [868670278161475223052, 875915263979354123052]), (49, [868670278144522501952]), (50, [882631541662890539852, 860066554476601124852]), (57, []), (59, [868670395144528820952, 1030355634204437650952, 415341290063769423952, 883105618031676722952, 538049176267440009952, 882985808066613395952]), (60, [891194766372690684852]), (66, []), (67, []), (68, [])]),
++      (46, [(8, []), (18, [1023610706922067376472, 890255987464471194472]), (29, [868655082465239781372, 868655082482165116372, 876294833678884450372]), (30, [882616236267511819272]), (38, []), (49, []), (50, []), (57, [1031250458118584874572, 883095476165186216572]), (59, [494798069943155914372, 883095476150059240372, 882977881078681855372, 860058627488666541372]), (60, [890735227361857202272]), (66, []), (67, []), (68, [])]),
++      (51, [(8, []), (18, []), (29, []), (30, []), (38, []), (49, []), (50, []), (57, []), (59, []), (60, []), (66, []), (67, []), (68, [])]),
++      (53, [(8, []), (18, []), (29, []), (30, []), (38, []), (49, []), (50, []), (57, []), (59, []), (60, []), (66, []), (67, []), (68, [])]),
++      (56, [(8, [517715609219015600172]), (18, [1030351670707105650172, 1023614670417469460172, 530363522622346176172]), (29, [501958513498320605072, 501956756756736665072, 868660369836272453072, 868655103036767682072, 621314413982736368072]), (30, [637073149443338044972]), (38, [1031254421614182718172]), (49, [1030353871874423263072, 663645368299171103072, 517717584525545053072, 494798330935577073072]), (50, [538003273818866040972, 614153895853315282972, 860063873289505125972]), (57, []), (59, [494796355628840355072, 663645368300848422072, 1030351670713831052072, 415342339223937425072, 538063192498700924072, 882983126879517397072]), (60, []), (66, [1030351670712150386372]), (67, []), (68, [415342339225614396172])]),
++      (61, [(8, []), (18, [1038444782535338053522, 1031254421610653150522, 1031250458098200537522, 538001533339513566522, 509240151355969909522, 875800837383251676522, 890181531785404076522, 530361760307694463522, 890171732766724136522, 614153895855123422522, 745415867781563896522]), (29, [508790752962870650422, 868684945833365667422, 868600684278367753422, 621344256779334696422, 637081186147390277422]), (30, []), (38, [622700491726747134522, 875800720371765294522]), (49, []), (50, [637081186148874541322, 860965335022201826322]), (57, [875787506439453387622]), (59, [868610476439920122422, 882991170878811252422, 759796562201311025422, 882991053867449624422, 875795433424027997422]), (60, [622700491728231060322, 890181414793846102322]), (66, []), (67, []), (68, [])]),
++      (63, [(8, [1023165280142021101662, 615060740531717957662]), (18, [1023614670413981150662, 614161932559010676662]), (29, [532159404945981504562, 539349757749557964562, 883964448226708981562, 636623759172678010562, 860960933081695753562, 614161932557326257562]), (30, [530361782142837509462, 615060740530029819462, 538001511504078402462, 637073149444850675462, 859612727979748761462]), (38, []), (49, []), (50, [860521334989944877462, 859622526998563941462, 737776116584455071462, 860521217978417237462, 860508004046111754462, 859622410007161483462, 860515931030687726462]), (57, []), (59, [860970725243248122562, 860071917288795252562, 736877308611295025562, 860071800277433624562, 868605086218870097562]), (60, []), (66, []), (67, []), (68, [])]),
++      (65, [(8, []), (18, []), (29, []), (30, []), (38, []), (49, []), (50, []), (57, []), (59, []), (60, []), (66, []), (67, []), (68, [])]),
++      (67, [(6, []), (16, []), (25, []), (28, []), (29, []), (36, []), (45, []), (48, []), (49, []), (55, []), (58, []), (59, []), (66, []), (68, [])]),
++      (69, [(8, []), (18, []), (29, []), (30, []), (38, []), (49, []), (50, []), (57, []), (59, []), (60, []), (66, []), (68, [])])]
++def limb8 : Layer (Layer Leaf) :=
++  [(9, [(8, []), (18, []), (29, []), (30, [663194558575929016683]), (38, []), (49, []), (50, [663190704797766250683]), (57, []), (59, []), (60, []), (66, []), (67, []), (68, [])]),
++      (19, [(8, []), (18, [1037993623072784383583, 1031248702645679880583, 1031252666144960607583, 1031248702649314994583, 1030351663858504223583, 1023161309791048566583, 1037989659597712253583, 539351816190608573583, 508784034116288593583]), (29, []), (30, [1031250464962167388383, 499706240908277236383, 1031252666150461700383, 1031252666152147888383, 663194538004161017383, 417595270113356560383, 1031248702655034578383, 882084339917344208383, 860513277715000218383]), (38, [868245567155570791583]), (49, [1023612914937885912483, 860517824074887961483, 532161462123024100483, 530355096318480443483, 882626275290479072483, 537989230158781089483, 637079430691542275483, 859619016083696361483, 737774361127360161483]), (50, [867766217513655034383]), (57, [509227813888954384683]), (59, [622698722556626894483]), (60, [1031254428456119757383, 1031252666141331187383, 540280576664094617383, 1031252666148250183383, 1031248702657646670383, 882088886277251899383, 867768069399672883383, 663190691084931570383, 866809370151148299383, 417595270111618383383, 417582330469549470383, 759345423329724099383]), (66, []), (67, [499700630388814617683]), (68, [622219372914711122583])]),
++      (25, [(8, []), (18, []), (29, []), (30, [1031250458097229217803]), (38, []), (49, []), (50, []), (57, []), (59, []), (60, []), (66, []), (67, []), (68, [])]),
++      (31, [(8, []), (18, [1023161309794868558423, 874439322348064493423]), (29, []), (30, [514114693079406918223]), (38, []), (49, [614150384938252880323]), (50, []), (57, []), (59, []), (60, []), (66, []), (67, []), (68, [])]),
++      (39, [(8, [514123579666176101983]), (18, [1031254428457801281983, 891170087118146674983, 1023165273286957261983]), (29, [492552517463303994883, 1030355627354149548883, 874961837970526275883]), (30, [663198069491960389783]), (38, [867771483903067232983, 876364661108570122983]), (49, [883979733050562201883, 860515951605817462883]), (50, [867771483886066839783]), (57, []), (59, [890745369243475022883]), (60, [867771600886073158783, 1031254428462845988783, 417588275709825418783, 884004412290108384783, 540296161913519671783, 882087013808181400783]), (66, []), (67, []), (68, [])]),
++      (45, [(8, []), (18, [1023161309792851719403, 891154781722903194403]), (29, [883964427655183481303]), (30, [867756288206784119203, 867756288223733121203, 874946642291212788203]), (38, []), (49, []), (50, []), (57, [1030351663860176541503, 883994270423618216503]), (59, [891184624491073540303]), (60, [492551084297099586203, 883994270408490902203, 882079086820249860203, 860508024617882203203]), (66, []), (67, []), (68, [])]),
++      (51, [(8, []), (18, []), (29, []), (30, []), (38, []), (49, []), (50, []), (57, []), (59, []), (60, []), (66, []), (67, []), (68, [])]),
++      (55, [(8, [514120432185287943103]), (18, [1031250464965513983103, 1023165273288253803103, 532161111139210176103]), (29, [636623752314146050003]), (30, [499711527852216942903, 499709771110633002903, 867761575577816790903, 867756308778312019903, 622213208241144362903]), (38, [1030355627355727051103]), (49, [539351465206537703003, 615052690111771288003, 860513270418721464003]), (50, [1031252666132831600903, 663195971169931440903, 514122407491817400903, 492551345289473410903]), (57, []), (59, []), (60, [663195971171608759903, 1031250464972239389903, 417589324869993419903, 492549369982784026903, 540310178144780585903, 882084332621085401903]), (66, []), (67, [1031250464970558724203]), (68, [417589324871670729103])]),
++      (61, [(8, []), (18, [1037995385406122053523, 1030355627352197483523, 1030351663839744870523, 539349724727137556523, 508790754226730242523, 874452645995603676523, 889732134656188076523, 532159348824558120523, 889722335637508136523, 615052690113555079523, 744067676393915896523]), (29, []), (30, [509240150092062645323, 868235548704125662323, 622692448166958348323, 866803095761480091323, 636631789018149929323]), (38, [621352300339075124523, 874452528984117294523]), (49, [636631789019682203423, 859617143634554164423]), (50, []), (57, [874439315051805387623]), (59, [621352300340606722423, 889732017664630097423]), (60, [866812887923032460323, 882092376620355590323, 759347165072071020323, 882092259609017286323, 874447242036380002323]), (66, []), (67, []), (68, [])]),
++      (62, [(8, [1023614677271213434593, 614161946273285957593]), (18, [1023165273284741483593, 615060726817442676593]), (29, [532159370659677837493, 614161946271598157493, 539349702891750064493, 636623752315658680493, 860960919367420423493]), (30, [530361816429093842393, 538001566361886302393, 882616256839037319393, 637073156301870005393, 859612741694024091393, 615060726815757919393]), (38, []), (49, [860071937860705205493, 860970718386235603493, 736877322326047076493, 860071820849201575493, 860058606916896092493, 860970601394809478493, 860066533901472064493]), (50, []), (57, []), (59, []), (60, [859622533855576460393, 860521314417987590393, 737776102869703020393, 860521197406649286393, 866807497702006102393]), (66, []), (67, []), (68, [])]),
++      (65, [(8, []), (18, []), (29, []), (30, []), (38, []), (49, []), (50, []), (57, []), (59, []), (60, []), (66, []), (67, []), (68, [])]),
++      (66, [(7, []), (17, []), (26, []), (28, []), (30, []), (37, []), (46, []), (48, []), (50, []), (56, []), (58, []), (60, []), (67, []), (68, [])]),
++      (69, [(8, []), (18, []), (29, []), (30, []), (38, []), (49, []), (50, []), (57, []), (59, []), (60, []), (67, []), (68, [])])]
++def limb9 : Layer (Layer Leaf) :=
++  [(10, [(9, [1023161316638007318857]), (19, []), (25, []), (31, []), (39, []), (45, [1037989666456484445257]), (51, []), (55, [1030353878745369791257]), (61, [553669135013852093657]), (62, []), (65, []), (66, []), (69, [])]),
++      (20, [(9, []), (19, []), (25, []), (31, []), (39, [1037993623094873686557, 1030349908404618532557]), (45, [1030349908402793801957]), (51, []), (55, [663640088207160978957]), (61, []), (62, []), (65, []), (66, []), (69, [])]),
++      (26, [(9, []), (19, []), (25, []), (31, []), (39, []), (45, [1037989666439671958377, 1030349908384080408377, 1030349908385984744377]), (51, []), (55, []), (61, []), (62, []), (65, []), (66, []), (69, [])]),
++      (31, [(7, []), (17, []), (28, []), (30, []), (37, []), (46, [890231431628693451627]), (48, []), (50, []), (56, []), (58, [1023161316643047259427, 890680828757929061427]), (60, []), (65, []), (67, []), (68, [])]),
++      (40, [(9, []), (19, [1038443020224113599957, 1031248702663074102957]), (25, []), (39, [1023161316641358577957]), (45, []), (51, []), (55, [1030355634202753501357]), (61, []), (62, []), (65, []), (66, []), (69, [])]),
++      (46, [(9, [1038439063585724281377]), (19, [1031248702661249343377]), (25, [1031248702642488301777, 1038439063568911871777, 1031248702644440314777]), (39, []), (45, [1023163517805310209777, 678026076429064649777, 553669354867890799777, 552321163480266809777]), (51, []), (55, [1030353878729995161777, 663645354579759033777, 517717563958842848777, 494798310368827534777]), (61, [1038440819043053364177, 890226165256075236177, 883097231622719149177]), (62, []), (65, [530210847096294097777]), (66, [508639750607646102677]), (69, [])]),
++      (51, [(7, [553667379556319261927]), (17, [1023161316639673654927, 1037995378552405464927, 508792460420002523927]), (28, [545100637903080266827, 545098881161496326827, 890231432038664114827, 890226165239159343827, 614124059915304372827]), (30, [622692441308402377627]), (37, [1038444775681638712927]), (48, [1023163517806990924827, 678026076434106764827, 553669354862848714827, 552321163475224724827]), (50, [509241857549042040627, 621344249920747615627, 874444581424416782627]), (56, []), (58, [552319188168488349827, 678026076435784083827, 1023161316646398713827, 386580922954137429827, 509301776228877261827, 875792772812061734827]), (60, []), (65, [1023161316644718048127]), (67, []), (68, [386580922955814062827])]),
++      (56, [(9, [1031252673003825236077]), (19, [663190691077968472077]), (25, []), (39, [1031254428461161757077]), (45, [1031252672988403446477, 663195957450566652477, 514122386925138810477, 492551324722771153477]), (55, []), (61, []), (62, []), (65, []), (66, []), (69, [])]),
++      (61, [(7, [1037991421914015803627]), (17, []), (28, [890675562385320916527]), (30, []), (37, []), (48, [552320943626096331527]), (50, [883996025881149724327]), (58, []), (60, []), (65, []), (67, []), (68, [])]),
++      (63, [(9, []), (19, []), (25, []), (39, []), (45, []), (55, []), (62, []), (65, []), (66, []), (69, [])]),
++      (65, [(3, []), (17, []), (22, [529761449967109787407]), (24, []), (37, []), (42, []), (44, []), (58, []), (60, []), (64, [])]),
++      (67, [(9, []), (19, []), (25, []), (39, []), (45, [506842162090806011247]), (55, []), (62, []), (66, []), (69, [])]),
++      (69, [(7, []), (17, []), (28, []), (30, []), (37, []), (48, []), (50, []), (58, []), (60, []), (68, [])])]
++def limb10 : Layer (Layer Leaf) :=
++  [(10, [(8, [1038443027059235753962, 1030349915244503830962, 1030353878743520790962, 1030349915247878607962, 1031250464973931493962, 1023610713777260179962, 1038439063583923523962, 538003665946259853962, 509233472388779863962]), (18, []), (29, [501953233411349463862, 1030351663846739719862, 1030353878749309361862, 1030353878750992119862, 415348311896321134862, 1030349915253953240862, 882983147890311526862, 860063894300296212862]), (30, []), (38, [868694950570014110962]), (49, [1030353878740320801862, 868666884229609061862, 663640101928399178862, 868606965525007564862, 860967214328336250862, 1030355627340698899862, 537575416601382672862, 1030353878747290561862, 1030349915256690478862, 882987659964135364862, 860068406374120050862, 415348311894562671862, 415335317394449188862, 759794806744431474862, 736875553154416160862]), (50, [621350544883230169762]), (59, [868664991200055310862]), (60, [1023163524665922192762, 532152725978612613762, 530363914749428956762, 883974452963350672762, 539337462689697259762, 636630047276570788762]), (66, [501947609177374845162]), (67, []), (68, [621320585513271354962])]),
++      (20, [(8, []), (18, []), (29, []), (30, []), (38, []), (49, []), (50, []), (59, [663640088212203098562]), (60, []), (66, []), (67, []), (68, [])]),
++      (26, [(8, []), (18, []), (29, []), (30, []), (38, []), (49, []), (50, []), (59, []), (60, []), (66, []), (67, []), (68, [])]),
++      (31, [(8, [1023610713781360746432, 875787527450295445432]), (18, []), (29, []), (30, []), (38, []), (49, []), (50, []), (59, []), (60, [615049186053721071232]), (66, []), (67, []), (68, [])]),
++      (40, [(8, [1030355627342113233062, 890271279144965956062, 1023614677273428870062]), (18, [517718763557156378062]), (29, [663647446049668721962]), (30, [1031254428469573443862, 876310008786141827862, 494799509966852316862]), (38, [868670257589467123062, 883110884419414693062]), (49, [1030355627347323603962, 868670374573004301962, 415341262634985474962, 883110884404284673962, 538049148838419390962, 882985787494848776962, 860066533904833462962]), (50, [890750635616082635862]), (59, [868670257572511020962]), (60, [882631527948135058862]), (66, []), (67, []), (68, [])]),
++      (46, [(8, [1030351663849825933482, 530363563765645456482, 1023614677274965510482]), (18, [517715568075716318482]), (29, [501958479212182606382, 501956701898928764382, 868660356121997122382, 621314407125717037382]), (30, [637073156300357374282]), (38, [1031254428471249381482]), (49, [1030351663856717004382, 494796314485547835382, 663645354586579902382, 415342366653201475382, 538063219927724874382, 883097231607595191382, 882983147451288777382, 860063893861273463382]), (50, []), (59, [1030353878731675881382, 663645354584801153382, 517717563953800768382, 494798310363785454382]), (60, [538003314962158559282, 614153902710331231282]), (66, [1030351663855036387682]), (67, []), (68, [415342366654780397482])]),
++      (51, [(8, [1031254428467885433832, 890181538642423356832, 1038444775678325533832, 1038440812165896587832, 538001567626033616832, 509240117069929959832, 875800816811727156832, 530361815165742413832, 890256008036237430832, 890171746481239516832, 614153902712382802832, 745415854067055276832]), (18, []), (29, [637081199861662176732, 508790698105062749732, 868600670564092422732, 621344249922315365732]), (30, []), (38, [622700478012475233832, 875800699800000723832]), (49, [882991191450721204732, 868610469582907602732, 759796575916063075732, 882991074439217574732, 882977860506912091732, 882985787491487377732, 868610352591482163732]), (50, [622700478013962540632, 889726751292025482632]), (59, []), (60, [637081199863143059632]), (66, []), (67, []), (68, [])]),
++      (56, [(8, [1023610713779079798182]), (18, []), (29, [876294854250408921082]), (30, []), (38, []), (49, [494798111086448336082]), (50, [891186379948605723982]), (59, []), (60, []), (66, []), (67, []), (68, [])]),
++      (61, [(8, []), (18, []), (29, []), (30, []), (38, []), (49, []), (50, []), (59, []), (60, []), (66, []), (67, []), (68, [])]),
++      (63, [(8, []), (18, []), (29, []), (30, []), (38, []), (49, []), (50, []), (59, []), (60, []), (66, []), (67, []), (68, [])]),
++      (65, [(8, []), (18, []), (29, []), (30, []), (38, []), (49, []), (50, []), (59, []), (60, []), (66, []), (67, []), (68, [])]),
++      (67, [(6, []), (16, []), (25, []), (28, []), (29, []), (36, []), (45, []), (48, []), (49, []), (55, []), (58, []), (59, []), (66, []), (68, [])]),
++      (69, [(8, []), (18, []), (29, []), (30, []), (38, []), (49, []), (50, []), (59, []), (60, []), (66, []), (68, [])])]
++def limb11 : Layer (Layer Leaf) :=
++  [(9, [(8, [1037993629930043763893, 1031248709502959497893, 1031252673001976457893, 1031248709506334274893, 1030351670715523503893, 1023161316648067846893, 1037989666454731533893, 539351857333907853893, 508784075259587873893]), (18, []), (29, []), (30, [499706247765293135693, 1031250458105148057693, 1031252673007717699693, 1031252673009400457693, 417595297542377129693, 1031248709512408912693, 882084353631903541693, 860513291429535884693]), (38, [868245553440822120893]), (49, [622698736270902174793]), (50, [1031252672998776473693, 867768089971200733693, 663190704799206850693, 866809377008167579693, 859619022940711922693, 1031254421599107237693, 540271799376654667693, 1031252673005746233693, 1031248709515146150693, 882088865705727379693, 860517803503359722693, 417595297540642333693, 417582303040528850693, 759345409615215479693, 737774347412847822693]), (59, [1023612921795138530793, 532161503266316618793, 530355137461772961793, 882626261575727020793, 537989271302073607793, 637079444405810793793]), (60, [867766196941646982693]), (66, []), (67, [499700623531318516993]), (68, [622219379771727021893])]),
++      (19, [(8, []), (18, []), (29, []), (30, []), (38, []), (49, []), (50, []), (59, []), (60, [663190691083010770393]), (66, []), (67, []), (68, [])]),
++      (25, [(8, []), (18, []), (29, []), (30, []), (38, []), (49, []), (50, []), (59, []), (60, []), (66, []), (67, []), (68, [])]),
++      (31, [(8, [1023161316652121079433, 874439336062647445433]), (18, []), (29, []), (30, []), (38, []), (49, []), (50, []), (59, [614150391795265399333]), (60, []), (66, []), (67, []), (68, [])]),
++      (39, [(8, [1031254421600568899993, 891170073403397955993, 1023165280144213212993]), (18, [514123586523428720993]), (29, [1030355634211165448893, 874961817398518175893, 492552524320796664893]), (30, [663198048920429059793]), (38, [867771463331059132993, 884009678677846692993]), (49, [891200032745298973893]), (50, [1031254421605779275793, 867771580314548639793, 417588248281041469793, 884009678662716335793, 540296134484499052793, 882086993236416781793, 860515931034049124793]), (59, [883979719335806720893]), (60, [867771463314055358793]), (66, []), (67, []), (68, [])]),
++      (45, [(8, [1031250458108281600413, 532161152282509456413, 1023165280145749853413]), (18, [514120391041988661413]), (29, [636623759171165379313]), (30, [499711493566126278213, 499709716252825102213, 867761561863541460213, 622213201384125032213]), (38, [1030355634212841048413]), (49, []), (50, [1031250458115172676213, 663195957457340240213, 417589352299257470213, 492549328839491507213, 540310205573804536213, 883996025866026853213, 882084353192856782213, 860513290990489125213]), (59, [539351506349830221313, 615052696968787236313]), (60, [1031252672990084219213, 663195957455608825213, 514122386920096783213, 492551324717729126213]), (66, []), (67, [1031250458113492059513]), (68, [417589352300884064413])]),
++      (51, [(8, [1030355634209477100833, 889732141513207356833, 1037995378549109533833, 1037991415036656920833, 539349759013657606833, 508790719940690292833, 874452625424079156833, 532159403682606070833, 891154802294669087833, 889722349352023516833, 615052696970814459833, 744067662679407276833]), (18, []), (29, []), (30, [636631802732421828633, 509240095234254744633, 622692441309939017633, 866803082047204760633]), (38, [621352286624803223833, 874452508412352723833]), (49, [621352286626338202733, 890176148421241477733]), (50, [882092397192312876633, 866812881066019940633, 759347178786823070633, 882092280180785236633, 882079066248479753633, 882086993233055382633, 866812764074617825633]), (59, [636631802733950721733]), (60, []), (66, []), (67, []), (68, [])]),
++      (55, [(8, [1023161316649864141113]), (18, []), (29, []), (30, [874946662862737258913]), (38, []), (49, [890736982819390062013]), (50, [492551125440392007913]), (59, []), (60, []), (66, []), (67, []), (68, [])]),
++      (61, [(8, []), (18, []), (29, []), (30, []), (38, []), (49, []), (50, []), (59, []), (60, []), (66, []), (67, []), (68, [])]),
++      (65, [(8, []), (18, []), (29, []), (30, []), (38, []), (49, []), (50, []), (59, []), (60, []), (66, []), (67, []), (68, [])]),
++      (66, [(7, []), (17, []), (26, []), (28, []), (30, []), (37, []), (46, []), (48, []), (50, []), (56, []), (58, []), (60, []), (67, []), (68, [])]),
++      (69, [(8, []), (18, []), (29, []), (30, []), (38, []), (49, []), (50, []), (59, []), (60, []), (67, []), (68, [])])]
++def limb12 : Layer (Layer Leaf) :=
++  [(10, [(7, []), (17, []), (26, []), (28, []), (30, []), (37, []), (46, []), (48, []), (50, []), (56, [1030349915255007412166]), (58, []), (60, []), (65, []), (67, []), (68, [])]),
++      (20, [(7, []), (17, []), (26, []), (28, []), (30, []), (37, []), (46, [1030349908397514693866]), (48, []), (50, []), (56, []), (58, []), (60, []), (65, []), (67, []), (68, [])]),
++      (26, [(4, []), (18, []), (23, []), (24, []), (38, []), (43, []), (44, []), (59, []), (60, []), (64, [])]),
++      (31, [(7, []), (17, []), (28, []), (30, []), (37, [1023612914941254800536]), (46, []), (48, []), (50, []), (56, []), (58, []), (60, []), (65, []), (67, []), (68, [])]),
++      (40, [(7, [501961652837670104166]), (17, [501961659695162823166]), (28, [1023614670398789728066]), (30, [1031254421595414403866]), (37, [1030353871900384873166]), (46, []), (48, []), (50, []), (56, []), (58, []), (60, []), (65, []), (67, []), (68, [])]),
++      (46, [(4, []), (18, []), (23, []), (24, [500999999410985215886]), (38, []), (43, [1030349908406421361986]), (44, []), (59, []), (60, []), (64, [])]),
++      (51, [(7, []), (17, []), (28, []), (30, []), (37, []), (48, []), (50, []), (56, []), (58, []), (60, []), (65, []), (67, []), (68, [])]),
++      (56, [(4, []), (18, []), (23, [501000033697285791686]), (24, []), (38, []), (43, []), (44, []), (59, []), (60, []), (64, [])]),
++      (61, [(7, []), (17, []), (28, []), (30, []), (37, []), (48, []), (50, []), (58, []), (60, []), (65, []), (67, []), (68, [])]),
++      (65, [(4, []), (18, []), (23, []), (24, []), (38, []), (43, []), (44, []), (59, []), (60, []), (64, [])]),
++      (67, [(4, []), (18, []), (23, []), (24, []), (38, []), (43, []), (44, []), (59, []), (60, []), (64, [])]),
++      (69, [(7, []), (17, []), (28, []), (30, []), (37, []), (48, []), (50, []), (58, []), (60, []), (68, [])])]
++def limb13 : Layer (Layer Leaf) :=
++  [(9, [(6, []), (16, []), (25, []), (28, []), (29, []), (36, []), (45, []), (48, []), (49, []), (55, [1031248709513463760197]), (58, []), (59, []), (65, []), (68, [])]),
++      (19, [(6, []), (16, []), (25, []), (28, []), (29, []), (36, []), (45, [1031248702655971041897]), (48, []), (49, []), (55, []), (58, []), (59, []), (65, []), (68, [])]),
++      (25, [(4, []), (18, []), (23, []), (24, []), (38, []), (43, []), (44, []), (59, []), (60, []), (64, [])]),
++      (31, [(6, []), (16, []), (28, []), (29, []), (36, [1023163517812039138637]), (45, []), (48, []), (49, []), (55, []), (58, []), (59, []), (65, []), (68, [])]),
++      (39, [(6, [499714667191614452197]), (16, [499714674049107171197]), (28, [1023165273269574070997]), (29, [1030355627337006408897]), (36, [1031252666158817211197]), (45, []), (48, []), (49, []), (55, []), (58, []), (59, []), (65, []), (68, [])]),
++      (45, [(4, []), (18, []), (23, [499651808023361563917]), (24, []), (38, []), (43, []), (44, [1031248702664853023817]), (59, []), (60, []), (64, [])]),
++      (51, [(6, []), (16, []), (28, []), (29, []), (36, []), (48, []), (49, []), (55, []), (58, []), (59, []), (65, []), (68, [])]),
++      (55, [(4, []), (18, []), (23, []), (24, [499651842309614129517]), (38, []), (43, []), (44, []), (59, []), (60, []), (64, [])]),
++      (61, [(6, []), (16, []), (28, []), (29, []), (36, []), (48, []), (49, []), (58, []), (59, []), (65, []), (68, [])]),
++      (65, [(4, []), (18, []), (23, []), (24, []), (38, []), (43, []), (44, []), (59, []), (60, []), (64, [])]),
++      (69, [(6, []), (16, []), (28, []), (29, []), (36, []), (48, []), (49, []), (58, []), (59, []), (68, [])])]
++def limb14 : Layer (Layer Leaf) :=
++  [(8, [(7, []), (17, []), (26, []), (28, []), (30, []), (37, []), (46, []), (48, []), (50, []), (56, []), (58, []), (60, []), (65, []), (68, [])]),
++      (18, [(7, []), (17, []), (26, []), (28, []), (30, []), (37, []), (46, []), (48, []), (50, []), (56, []), (58, []), (60, []), (65, []), (68, [])]),
++      (29, [(7, []), (17, []), (26, []), (28, []), (30, []), (37, []), (46, []), (48, []), (50, []), (56, []), (58, []), (60, []), (65, []), (68, [])]),
++      (30, [(6, []), (16, []), (25, []), (28, []), (36, []), (45, []), (48, []), (49, []), (55, []), (58, []), (59, []), (65, []), (68, [])]),
++      (38, [(7, []), (17, []), (26, []), (28, []), (37, []), (46, []), (48, []), (50, []), (56, []), (58, []), (60, []), (65, []), (68, [])]),
++      (49, [(7, []), (17, [621322334113792236799]), (26, []), (28, []), (37, []), (46, []), (48, []), (50, []), (56, [415335317395542366899]), (58, []), (60, []), (65, []), (68, [])]),
++      (50, [(6, []), (16, [622221128372247898969]), (25, []), (28, []), (36, []), (45, []), (48, []), (55, [417582303041598695069]), (58, []), (59, []), (65, []), (68, [])]),
++      (59, [(7, [621322340970808088499]), (17, []), (26, []), (28, []), (37, []), (46, [415335344824637319599]), (48, []), (56, []), (58, []), (60, []), (65, []), (68, [])]),
++      (60, [(6, [622221135229263750669]), (16, []), (25, []), (28, []), (36, []), (45, [417582330470740981769]), (48, []), (55, []), (58, []), (65, []), (68, [])]),
++      (68, [(4, []), (23, []), (24, []), (43, []), (44, []), (64, [])])]
++def tree : Tree := [(11, limb0), (21, limb1), (27, limb2), (32, limb3), (33, limb4), (41, limb5), (47, limb6), (52, limb7), (53, limb8), (57, limb9), (62, limb10), (63, limb11), (66, limb12), (67, limb13), (69, limb14)]
++
++end LeapsInBounds.Proofs.CoveringDesignTen
+diff --git a/formal/LeapsInBounds/Proofs/CoveringDesignTen/Compact.lean b/formal/LeapsInBounds/Proofs/CoveringDesignTen/Compact.lean
+new file mode 100644
+index 0000000..e40308d
+--- /dev/null
++++ b/formal/LeapsInBounds/Proofs/CoveringDesignTen/Compact.lean
+@@ -0,0 +1,84 @@
++module
++public import LeapsInBounds.Proofs.CoveringDesignTen.Data
++
++/-!
++Order the three different final blocks by their numbers a < b < c.
++Rank their choice by a + choose(b,2) + choose(c,3). A column of 56
++bits now expands to only 27,720 bits. The two recursive steps append
++the choices with one prescribed largest index.
++-/
++@[expose] public section
++namespace LeapsInBounds.Proofs.CoveringDesignTen
++
++def pairs : Nat → Nat
++  | 0 => 0
++  | n+1 => pairs n + n
++
++def triples : Nat → Nat
++  | 0 => 0
++  | n+1 => triples n + pairs n
++
++def duo (w : Nat) : Nat → Nat
++  | 0 => 0
++  | n+1 => duo w n ||| ((if w.testBit n then 2^n-1 else w &&& (2^n-1)) <<< pairs n)
++
++def group (w : Nat) : Nat → Nat
++  | 0 => 0
++  | n+1 => group w n ||| ((if w.testBit n then 2^(pairs n)-1 else duo w n) <<< triples n)
++
++theorem rank2 {a b n : Nat} (hab : a < b) (hb : b < n) : a + pairs b < pairs n := by
++  induction n with
++  | zero => omega
++  | succ n ih =>
++    rw [pairs]
++    by_cases h : b = n
++    · subst b; omega
++    exact (ih (by omega)).trans_le (by omega)
++
++theorem rank3 {a b c n : Nat} (hab : a < b) (hbc : b < c) (hc : c < n) :
++    a + pairs b + triples c < triples n := by
++  induction n with
++  | zero => omega
++  | succ n ih =>
++    rw [triples]
++    by_cases h : c = n
++    · subst c; have := rank2 hab hbc; omega
++    exact (ih (by omega)).trans_le (by omega)
++
++theorem duo_on {a b n w : Nat} (hab : a < b) (hb : b < n) (h : On w a ∨ On w b) :
++    On (duo w n) (a + pairs b) := by
++  induction n with
++  | zero => omega
++  | succ n ih =>
++    simp only [duo,On,Nat.testBit_or,Bool.or_eq_true]
++    by_cases e : b = n
++    · subst n
++      right
++      rw [Nat.testBit_shiftLeft,Nat.add_sub_cancel]
++      split
++      · simp [Nat.testBit_two_pow_sub_one,hab]
++      · rename_i no
++        simp [hab,show w.testBit a = true from h.resolve_right no]
++    · left; exact ih (by omega)
++
++theorem group_on {a b c n w : Nat} (hab : a < b) (hbc : b < c) (hc : c < n)
++    (h : On w a ∨ On w b ∨ On w c) : On (group w n) (a + pairs b + triples c) := by
++  induction n with
++  | zero => omega
++  | succ n ih =>
++    simp only [group,On,Nat.testBit_or,Bool.or_eq_true]
++    by_cases e : c = n
++    · subst n
++      right
++      rw [Nat.testBit_shiftLeft,Nat.add_sub_cancel]
++      split
++      · simp [Nat.testBit_two_pow_sub_one,rank2 hab hbc]
++      · rename_i no
++        exact Bool.and_eq_true_iff.mpr ⟨by simp,duo_on hab hbc (or_assoc.mpr h |>.resolve_right no)⟩
++    · left; exact ih (by omega)
++
++def compact := columns.map fun w => group w 56
++def rejected (x y : Nat) : Bool := screen compact (x &&& y) (2^27720-1) == 0
++def passed (x : Nat) := candidates.all (rejected x)
++
++end LeapsInBounds.Proofs.CoveringDesignTen
+diff --git a/formal/LeapsInBounds/Proofs/CoveringDesignTen/Data.lean b/formal/LeapsInBounds/Proofs/CoveringDesignTen/Data.lean
+new file mode 100644
+index 0000000..e673b73
+--- /dev/null
++++ b/formal/LeapsInBounds/Proofs/CoveringDesignTen/Data.lean
+@@ -0,0 +1,310 @@
++module
++
++public import LeapsInBounds.Proofs.CoveringDesignTen.Masks
++
++@[expose] public section
++namespace LeapsInBounds.Proofs.CoveringDesignTen
++set_option maxRecDepth 10000
++set_option maxHeartbeats 50000000
++/-!
++Each bit of a demand stands for one of the 56 triples. Each bit of
++a column records a five-set containing that triple. The expansion of a
++column records the three-element choices of three five-sets covering it.
++-/
++def columns : List Nat := [
++  1023, 64527, 466033, 746898, 895652,
++  971592, 66060303, 477102193, 764412306, 916456100,
++  994050888, 7523539969, 11837400066, 14002726916, 15086964744,
++  20603667472, 22886549536, 24029564992, 27456512128, 28605825280,
++  30904451584, 2164663517199, 15633680957553, 25048249270674, 30030411334308,
++  32573031973704, 246531122797569, 387887086461954, 458839946209284, 494367915692040,
++  675134499390480, 749935649949728, 787387764838464, 899675390025856, 937333663351040,
++  1012650210001408, 7881539873406977, 12385757994942466, 14638141942005764, 15764385456717832,
++  21398729861890064, 23654962217091104, 24783129935872064, 28167564370641024, 29295938254143744,
++  31552686021149184, 39512087437771776, 41834292503906304, 42995446578155520, 46478840079327232,
++  47640200318304256, 49962920796258304, 55769447104839680, 56932731547942912, 59259300434149376,
++  63912438206562304]
++def seeds : List Nat := [
++  35528689742509766, 15649588231796422, 30368918904100544, 30394619931010806,
++  28494663838045942, 18012433427660852, 15725449240864324, 18012432341369268,
++  33739881024645056, 35597959037970372, 15725448154571252, 15725454546495476,
++  15725448154376180, 22505330801869732, 29256625270261748, 31196163215450612,
++  15303929273513982]
++def part0 : List Nat := [
++  33739882110936640, 33739744661501514, 33669512225912394, 33176923299149386, 32613964487358026,
++  33739881024645056, 33669307208361920, 29225287367321536, 24710692623673280, 34882413070669120,
++  34882138173896018, 34741673367729490, 34319454393103698, 32630578360382802, 35461985487040538,
++  35461984914535514, 35176043744359514, 34318355955217498, 33174726423376986, 34249086722663770,
++  29815855839212890, 25312256211580250, 33036187958269530, 30949589766386586, 30949589193881562,
++  21368711174191066, 11217040582408154, 30666946558588122, 31238288850843610, 30666946533423066,
++  30666534241728474, 30663648023705562, 30614170000455642, 30379638045308890, 29815853670758362,
++  29674774753474522, 29805960234563546, 11761874911131610, 28673325819000410, 29235045501269978,
++  28673324732676058, 28602750916392922, 28662330702723034, 19644136331704282, 15162526936102490,
++  34882410902280128, 35461990656362458, 33659616600126682, 34249092271556570, 34733976773588186,
++  33036193381337050, 35522395208545498, 33528560928552898, 30228170619353026, 30949586375395290,
++  30666943337460954, 34741331984996288, 34670954717771714, 35813348001576898, 25729297267947458,
++  31512548310090624, 30949589766484866, 30949589766484122, 30949589766472602, 30949589764912026,
++  31512547737585600, 30949589596620738, 30949589193979842, 30949177279772610, 30738483364100034,
++  27571889876105154, 30949589193979098, 30949589571454938, 30949589193967578, 30949538057013210,
++  30949589192407002, 28099363301095362, 28117075612006338, 31226606567409600, 30663648023803842,
++  30663648023803098, 30663648023791578, 30663648022231002, 30368918904100544, 30368918778267584,
++  30368917838714816, 30368910322292672, 30368901732095936, 30368635425519554, 29805960234661826,
++  29805960234661082, 29805960234649562, 29805960233088986, 29225289498092992, 29225289246427072,
++  29225280924673984, 29225255154083776, 29225143475238850, 29154911039649730, 28662330702821314]
++def part1 : List Nat := [
++  28662330702820570, 28662330702809050, 28662330701248474, 16828432142653376, 15649094789363650,
++  30455840326153434, 3645348794463450, 35452236850803520, 35451687059354466, 35170757512033122,
++  34326319629890402, 33200402408960866, 34897104677392426, 34897104390091370, 34754099446313578,
++  34325221192004202, 32609570735813226, 34255951959450474, 29822721075999594, 25319121448366954,
++  33770226457534514, 33770226312835442, 33698689482256754, 33198205533188466, 32626184608838002,
++  33769126933356606, 33699857512063038, 29266616092778558, 24763005727989822, 33059667068081010,
++  30948628633236316, 30948078841787262, 30667152515691366, 31238906722153342, 30667152490525566,
++  30667152113038206, 30667149294465918, 30667100976083838, 30393505823617918, 29820522031772542,
++  29681983252099966, 29822711412323198, 11808283911811966, 28696804928811890, 29266625590489982,
++  28695705404601214, 28626435983307646, 28696794191393662, 19689584199234430, 21369123088397182,
++  11218413629764478, 15186006045913970, 34894905633230910, 35457596904817534, 33698679797445478,
++  34261655654876030, 34756366853558334, 35803942627176574, 25723461816676478, 34677270735614078,
++  30948628633334596, 31520374680027164, 30948628633333852, 30948628633322332, 30948628631761756,
++  30948078841885542, 31519824888578110, 30948491158732926, 30948490756092030, 30948078841884798,
++  30737384926212222, 27570791438217342, 30948491133567870, 30948078841873278, 30945192623850366,
++  30895714600600446, 30948078840312702, 30667149294564198, 31238895341256766, 30667149294563454,
++  30667149294551934, 30667149292991358, 30394594889682998, 29822711412421478, 30394457459114046,
++  30393495386411070, 30385798804787262, 30377002711502910, 30385798517485694, 30242793573707902,
++  29822711412420734, 28098264863207550, 29822711412409214, 29822711410848638, 29268815099322414,
++  28696794191491942, 29268540238184510, 29260019022815294, 29233630742962238, 29260018878115966]
++def part2 : List Nat := [
++  29188482047537278, 28696794191491198, 28115977174118526, 28696794191479678, 28696794189919102,
++  16882667513270334, 15642984728621182, 34754091917374310, 33065233332945790, 33550117772062846,
++  35528024702710630, 30663853980906342, 30456046283256678, 3645554751566694, 32332493805598314,
++  32349107678623090, 31238907288369150, 30667152679254014, 35180519974602750, 35499680284129254,
++  35499706102952406, 35508502155343102, 30668115693635582, 8702318719370676, 35516053915809766,
++  35516045366506190, 35489657038419198, 8683782580045484, 26877627597092842, 26447786326390762,
++  21942392086362090, 25872313236084138, 23606769527060074, 25734805563142890, 25872312948783082,
++  23606768440735722, 25319117115652074, 25734805521201130, 23536194624452586, 25734118368376810,
++  25729308005005290, 25690825098033130, 25037027996366826, 25300429750695914, 7267339543541738,
++  19092174783412202, 23584779294504938, 6713443102259178, 24729246833604586, 26877970858931582,
++  26454788867913086, 21943078610040190, 25030780630889854, 25734461630215550, 23623383400084850,
++  24763023798596990, 23622283875874174, 23553014454580606, 19119773035296126, 23623361925248382,
++  25875196635534700, 25734462301304150, 25874921738761598, 25307858127320446, 25734462259361150,
++  25734456932595070, 25734419351631230, 25312237957969278, 7297821194876286, 6717013025387902,
++  26877971173496830, 25734461944780798, 24767459139851230, 24766908847167486, 24763056798373886,
++  24749849773938686, 24732240408025086, 23623399618451454, 26455896281401078, 27018708393482220,
++  26446679289984998, 27018433784010174, 26447091204191486, 26455758708230142, 26454795696031742,
++  26447091598444542, 26438286915487742, 25875199164766188, 25875611750060222, 25875611708118462,
++  25874924555294142, 25870114191922622, 25831631284950462, 23596873901241598, 25286136077578750,
++  25312249479514110, 23623373715240934, 24732239636296190, 25875199835854788, 25875199793911788]
++def part3 : List Nat := [
++  25875194467145708, 25875156886181868, 25312223977371598, 24731415807883214, 25731575412250046,
++  25459652442551550, 25648081246974462, 22445486704514494, 21942391415064574, 21368703945102782,
++  20159292558897662, 6713439611590654, 7857876071962046, 8720254491776446, 8148911914054910,
++  25452649901029350, 25734115549861868, 25663733986850766, 22434982892230636, 21361701403580396,
++  20147690308728782, 8683800084436972, 8111770983036902, 7821215707518956, 21742291007141358,
++  6328646995637742, 17941897528768498, 17439487551109106, 12935193904838642, 7857915512518642,
++  15720643574916786, 14616184144819570, 15655703669404146, 15720643430217714, 14616181976365042,
++  15186001713199090, 15655703619074034, 15654879035684850, 15649106599639026, 15629315390339058,
++  14475103059081202, 14903912593913842, 6160115093501938, 15148622650570738, 10102688912799730,
++  14576601726220274, 16865540602361842, 17942103485871742, 17447588530517630, 12936978866402942,
++  14881051355412094, 14599570271794794, 16882703694329470, 14597371227567742, 14458832447895166,
++  10095960980747902, 14599531617089150, 15655084992788094, 7861622740383358, 15725449240667764,
++  15655085798094414, 15725311791232638, 15158128851842686, 15655085747762814, 15655079355643518,
++  15655060028290686, 6155309427750526, 15162490428880510, 17942103674611710, 15655085181528062,
++  16887122804122590, 16886572511438846, 16882720462645246, 16869513438210046, 16851904072296446,
++  14599554018355198, 17449797611472366, 18012472284604404, 17440580628445158, 18012334979868350,
++  17440992542651646, 17449522465130494, 17447596440733694, 17440992928516094, 17414578879645694,
++  14599562742790118, 16869512800695038, 15725453791520756, 15726141120503998, 15726141070173886,
++  15725316486784702, 15719544050738878, 15699752841438910, 14608487550612734, 15171712381678334,
++  15162503972046846, 16868826277017558, 15725454596827076, 15725454546495476, 15725448154376180]
++def part4 : List Nat := [
++  15725428827023348, 15162512964384726, 15650274629445310, 15396905918461182, 15531321214694142,
++  13366819193415358, 12935192159766526, 12223997016339198, 11217033210160830, 7857911888127998,
++  6713422845372094, 8720272602228414, 8148930167108862, 15373426808649702, 15654874338093044,
++  15514158122727382, 13357413819017204, 12213767813527510, 11210854497052660, 8702354334214132,
++  8130462680152038, 6696259753404404, 12733991166473974, 7524778072930038, 35452232518219712,
++  34897116825823210, 33648621466874602, 34255964202248170, 35457587402911806, 34894919950050686,
++  33698669043053910, 34261662348780926, 34756381484943358, 30948627521877956, 31520381728339932,
++  30948627496712156, 30948627119224796, 30948624300652508, 30948575982270428, 30948490217140414,
++  31519832509395902, 30948490191975358, 30948077900280766, 30945191682257854, 30895713659007934,
++  30394619931010806, 30394482357839870, 30393519345641470, 30385815248054270, 30377010565097470,
++  29822727748724734, 29268857596810734, 29268582450468862, 29266656426072062, 29260052913854462,
++  29233638864984062, 28696827841353726, 29822684530112462, 30377009902416638, 28696784489576406,
++  29233638076477950, 30376323378739158, 29778472405201406, 29232814248064974, 28652435059929854,
++  33770254980028402, 33769156542142078, 33699887309588478, 33699886179255998, 33698719089002484,
++  34704289933783538, 33059695416514546, 34756379289290174, 35803938867097790, 30948624300750788,
++  31520370347443356, 30948624300750044, 30948624300738524, 30948624299177948, 30948486996013246,
++  29822724662069228, 30394470832244158, 30385812035314942, 28696824888920052, 29268570782271166,
++  29260049709503742, 30948074541283326, 30667149255374846, 30376998378918078, 29822707078264830,
++  29233626410377406, 28696789857335294, 30376328746498046, 29232836796217342, 34754062900491854,
++  33065256258311806, 34754113761150956, 35809499708897220, 30945328987092932, 31508150225961892]
++def part5 : List Nat := [
++  30945191682356134, 30945191682355390, 30945191682343870, 30945191680783294, 30382662624970732,
++  30382516721657830, 29819566653146558, 29256625270261748, 29256754395846630, 28693804184733374,
++  30945191141832702, 30382507459606526, 29256727820236798, 30663647984613374, 30364503647967172,
++  29801562148960254, 29220857069955012, 28657932617119742, 30737521289443268, 30737383984705726,
++  29620701318587886, 28494663838045942, 30737383821670398, 3927029757753284, 3926892453015742,
++  35156463847928554, 32332505670920170, 35516072748053226, 33387814581630914, 26144850453133250,
++  35180509906481214, 35656880816058494, 30651756131577982, 35092892573167742, 35499712277303782,
++  35499669278087126, 35508508345946878, 30668114185827262, 30519886273999614, 30573899782189566,
++  35137772141375986, 32349135775406066, 35180515648308158, 35656878934970558, 35499717377880562,
++  35570155770572926, 35570154828980414, 35499718443266294, 35499718317433332, 35499709861458406,
++  35499701271261654, 31154164226052286, 21087241920546238, 30668111367340990, 30519883455513342,
++  30573896963703294, 10935588499719870, 31065103783682238, 29956246306289662, 30635263456669822,
++  30666530817832958, 21641258340710398, 12615367388297214, 28884222469208062, 34459822312093634,
++  35004794203500670, 35516067513328358, 35516024521451470, 35489679208833534, 35516074878824686,
++  35516074627158764, 35516066305405670, 35516040534815438, 35532422715798470, 35531872993522598,
++  35514830562783974, 35497238376215014, 26573713540376516, 25447839537801190, 26010789087541246,
++  30449517932573414, 25382968351781606, 31231072729531300, 30087426151536580, 31213892849357548,
++  30650796877533374, 30668114588566438, 30668114563400638, 30668114185913278, 30668063048958910,
++  27835635195418598, 31196163215450612, 30668114185925542, 30633342129922238, 30668114185924798,
++  30668114184352702, 30668114148718590, 30663647418382334, 29524484652529662, 28380855120689150]
++def part6 : List Nat := [
++  30668251993994182, 30667702271718310, 30650659840979686, 30633067654410726, 28943779573524420,
++  27817905570949094, 30457008356045734, 27290414868050854, 17118943394101186, 17619445328893892,
++  15367654372775910, 17056503829886974, 30433162696585702, 30455840098220030, 15233513954210278,
++  25872308251305962, 25734800194597610, 26455867482091574, 27018688729088044, 27018413832314942,
++  26877949026148414, 26455730051522622, 24766854018801726, 26454767978819646, 26447071397195838,
++  26438275303911486, 25875196635678060, 25875608933671038, 25875608891729278, 25874921738904958,
++  25870111375533438, 25831628468561278, 25734456932738430, 25312237958112638, 23623361925391742,
++  26438274731405438, 25875608262602878, 24767403741077534, 23623361925412182, 24749811588063294,
++  24732219401494590, 24749811443363966, 24678274612785278, 24177790663716990, 23623361925410942,
++  23623361924101502, 26152333561229438, 25875196635698500, 25875196635697260, 25875196634387820,
++  25874921738925398, 25734456932758870, 25312237958133078, 25874921738924158, 25734456932757630,
++  25312237958131838, 25874921737614718, 25734456931448190, 25312237956822398, 24151016240246910,
++  25523765212803198, 23060859166584958, 25731572910426110, 22445476252627902, 21942372258165694,
++  21368710771124222, 20159281821807102, 25312244245694428, 27018686560699052, 26447069228806334,
++  26455736730747838, 25875194467289068, 23623394787297268, 24766886441879230, 24749844438946558,
++  26438281555329790, 26446665330456574, 25875606381514942, 24732217233105086, 23623359755712510,
++  25875194467309508, 25875194467308268, 25875194465998828, 25874919586002942, 25734456910542846,
++  25312235788433406, 24731427618945022, 26799814980907198, 21801641279456190, 25731570714772926,
++  25459647745074430, 25648076549497342, 6572718039205566, 26559021933650110, 26022185380607998,
++  25700372071805054, 25734113334130686, 21220961699493886, 7680476003432446, 24521352008693758]
++def part7 : List Nat := [
++  25734106691909572, 26877607643415212, 26877599176962982, 26305990311522494, 25734802744771308,
++  25734802702829548, 25734115550005228, 25729305186633708, 25690822279661548, 24045944159310590,
++  26877572978566798, 25734802325369070, 25734802073703148, 25734793751950054, 25734767981359822,
++  24591138315821246, 24045917987652350, 23482280838428670, 25734081323984836, 25734115550025668,
++  25734115550024428, 25734115548714988, 25734115529848830, 25171156871149566, 25382959023903468,
++  22920052977685228, 22505330801869732, 22505193497133740, 22434962191877036, 21942380982404012,
++  21379431028720556, 21942372258263974, 21942372258263230, 21942106085622718, 21942372258251710,
++  19690546272109502, 21942372256691134, 21379430456199148, 21093489286023148, 21361701403723756,
++  19092171965040620, 21344521514623486, 21942346317547470, 21942371684186110, 20218724169539774,
++  19109866692147198, 21656430514010110, 21361701403744196, 21361701403742956, 21361701402433516,
++  21361426505660414, 20798742724868094, 20218037645862852, 19655113193027582, 8965257020016268,
++  8393227773917124, 8964707801072300, 8393090469179582, 7839357649520300, 7839357504817132,
++  7767820674238444, 7267336725170156, 7821215707662316, 7830424098415870, 6713457742153388,
++  6713449275693030, 6713182845372094, 6150499064579774, 6713422845544126, 6713422845568654,
++  6713422845567166, 6713422844782270, 6713422700083198, 6641885869504510, 6141401920436222,
++  5569380996085758, 7821215707682756, 7821215707681516, 7821215706372076, 7820940809598974,
++  7258257028806654, 15720637793245170, 15655697227149810, 17449749477011502, 18012433427660852,
++  18012295978225726, 17942063542636606, 17449474615873598, 16886515804082238, 17447550470467646,
++  17440953400504382, 17414565120651326, 15725449240839796, 15726136425123966, 15726136374793854,
++  15725311791404670, 15719539355358846, 15699748146058878, 15655079355815550, 15162490429052542]
++def part8 : List Nat := [
++  14599531617261182, 17414564548145278, 16887065526358046, 14599531617285710, 16869473373343806,
++  16851881186775102, 16851880899473534, 16708875955695742, 16279997701386366, 14599531617284222,
++  14599531616499326, 15726135619842174, 17128623377969278, 16270935588827262, 15725449240864324,
++  15725449240862836, 15725449240077940, 15725311791429198, 15655079355840078, 15162490429077070,
++  15725311791427710, 15655079355838590, 15162490429075582, 15725311790642814, 15655079355053694,
++  15162490428290686, 15303923960082558, 14037286564884606, 15650270122805246, 13366790631076798,
++  12935154749813694, 11217039239288830, 12223968026194686, 15162497799260124, 18012432341369268,
++  17440952314212542, 17449482234594238, 14599548114012140, 16886531995698622, 16851897663595006,
++  15725448154548212, 17414572454167038, 17440548415862782, 16869472287051966, 14599530530207742,
++  15726134678249662, 16868802654631934, 15725448154572740, 15725448154571252, 15725448153786356,
++  15725310712739838, 15655079342503934, 15162489341999102, 17791361729933502, 12864793723241406,
++  7787523903817150, 15650268992472766, 15396900281488638, 15531315577721598, 17639629125046462,
++  17085337824393214, 16656528289560574, 15636387658657918, 15654873196656638, 11140484611438590,
++  6625889867790334, 15654865346475972, 17941858525086132, 17941849781810086, 17370378497929406,
++  16218640066519550, 15655698971984372, 15655698921654260, 15654874338265076, 15649101902219252,
++  15629310692919284, 17941840906409366, 16798898470768830, 16218631208419838, 14528956713924606,
++  15655698292535542, 15655698166702580, 15655689710727654, 15655681120530902, 15654874338289604,
++  15654874338288116, 15654874337503220, 15654857024722884, 15654874327021566, 15091915525715966,
++  15233486506942964, 13966849111745012, 13498113293517732, 13497838684045748, 13357376073532340,
++  12935163608269748, 11246313747219380, 12935154749911974, 12935154749911230, 12935026158830526]
++def part9 : List Nat := [
++  12935154749899710, 11809245984687038, 12935154748339134, 11246313174697972, 10960372004521972,
++  10102684215379956, 11210854497224692, 11229133867029246, 12935145989588950, 12935154175834110,
++  12354878629728446, 10084936872884222, 12649213005658110, 12354466715523012, 11791525216516094,
++  11210854497249220, 11210854497247732, 11210854496462836, 11210717047027710, 10647895684675582,
++  8983793159341460, 8411901217978308, 8983243940397492, 8411763913240766, 7857893788845492,
++  7857885045565414, 7857756339406270, 7294934977054142, 7857876072105406, 6731993881478580,
++  6731993594169332, 6588988650391540, 6160110396082164, 6696259753576436, 6723335216665854,
++  7857876072125846, 7857876072124606, 7857876070815166, 7857875783514110, 7714870839736318,
++  7285992585426942, 5570342129235966, 6696259753600964, 6696259753599476, 6696259752814580,
++  6696122303379454, 6133300941027326, 35170143398934464, 35099757809956802, 35670405332531138,
++  30663632991221698, 35176029772772694, 32361271013057918, 33400309312581758, 35527743650592086,
++  35522376124258262, 35522367558702286, 35478387044045566, 30525790377637846, 30666535181367260,
++  30596143149381582, 35176011510281806, 32361287244519038, 35176053244397532, 35668481185142724,
++  35029371751200706, 34439363906465918, 35522383531173078, 35522357735942094, 35478403023856126,
++  35522399470088414, 35522398966756572, 35522382323250390, 35522365142856910, 35529942657136070,
++  35529667795998102, 35521146580628694, 35494758300774870, 31085836798781380, 30522904159700950,
++  29959953534154750, 30455833950418134, 25389284369626326, 30666518269777860, 31238281228158108,
++  31238264439952790, 30094909259632830, 30666947498312924, 30666947473147868, 30666535181453276,
++  30663648963430364, 30614170940180444, 27852180416075006, 31238247116957326, 30666947599003870,
++  30666947095672028, 30666930452165846, 30666913271772366, 28951537291092158, 27852163102516478]
++def part10 : List Nat := [
++  28414700738050046, 30666501223606212, 30666535181465540, 30666535181464796, 30666535179892700,
++  30666535144257534, 29540617958979582, 30455841265792220, 27289247777797340, 35598921112713154,
++  35527590239237710, 35597959037970372, 35528689742509766, 35528552311940750, 35519893657613518,
++  35511097564328654, 31156223797090244, 30593256931444686, 30663616884602818, 28904406265362430,
++  30455817977984206, 15256169235608782, 26426346963908288, 26998230323463552, 26998230036162496,
++  26855225092384704, 26426346838075328, 24710696381884352, 26426345898522560, 26426338382100416,
++  26426329791903680, 25872313620015042, 25872313236227498, 25872313578072042, 25872312948926442,
++  25872270670342122, 25729308005148650, 25300429750839274, 23584779294648298, 26425780000454594,
++  25872313236247938, 25872312948946882, 25729308005169090, 25300429750859714, 23584779294668738,
++  25872313236246698, 25872313234937258, 25872312948945642, 25729308005167850, 25300429750858474,
++  23584779294667498, 25872312947636202, 25729308003858410, 25300429749549034, 23584779293358058,
++  24174495350060994, 25871626425268162, 24710696885216192, 24710679738378176, 24710662557984704,
++  24710542288943042, 24640309853353922, 24147720926590914, 25520469899147202, 23057563852928962,
++  25728964743329110, 22424262670956508, 21922737680955356, 20136695192778702, 26996031279302036,
++  26424139337938884, 26433218754086876, 25306889360999358, 25870114192065982, 24743956551010292,
++  24744352249518038, 23618451816810174, 26432789365901270, 26432797552146430, 25870114192086422,
++  25870114192085182, 25870114190775742, 25870113920251902, 25729307982952446, 25298230705387518,
++  23582580249196542, 24744334264104958, 25869702277879748, 24708463513823172, 26857492499629460,
++  26285600558266308, 26848833834824924, 25722504441737406, 25731576083482006, 25731576041539006,
++  25731575412393406, 25731533133809086, 24033792690198486, 26822033212957172, 25731575412413846]
++def part11 : List Nat := [
++  25696528478757054, 25731575412412606, 25731575411103166, 25731575392237566, 25729307668379646,
++  25159691925714942, 23444041469523966, 25731163749873094, 25730888888735126, 25722367673365718,
++  25695979393511894, 24569924734150596, 24006992095070166, 25379732362614166, 22916826316395926,
++  22494621032482196, 21922737681053636, 22494483727746204, 22424252422489500, 21931671213016476,
++  21368721259333020, 21922737681052892, 21931670925707228, 21788665981929436, 21922737681041372,
++  19644137271429084, 21922737679480796, 21368687148115918, 21368171467867582, 21368703945246142,
++  19116886817473982, 21896211926335998, 21922187888031742, 21368703945266582, 21368703945265342,
++  21368703943955902, 21368703656654846, 21225698712877054, 20796820458567678, 19081170002376702,
++  20207739790680254, 19670903237638142, 20207053267003332, 26784848764712900, 25658923623622606,
++  25729274718681026, 24533022911231998, 17400457076880832, 17972477749560960, 17972477604861888,
++  17900940774283200, 17400456825214912, 16828435900864448, 17400454946109376, 17400448503461824,
++  17400422732871616, 15720644235696066, 15720643575088818, 15720644185364466, 15720643430389746,
++  15720618465892338, 15649106599811058, 15148622650742770, 14576601726392306, 17399872941422530,
++  16274505511958466, 15720643575113346, 15720643430414274, 15649106599835586, 15148622650767298,
++  14576601726416834, 15720643575111858, 15720643574326962, 15720643430412786, 15649106599834098,
++  15148622650765810, 14576601726415346, 15720643429627890, 15649106599049202, 15148622649980914,
++  14576601725630450, 16828436404196288, 16828419257358272, 16828402076964800, 16828127180191682,
++  16687662374025154, 16265443399399362, 15719819601999810, 15298431770654658, 14031794375456706,
++  15648488728524366, 13328139347965916, 12896846728542172, 12184081000462294, 17971378225383052,
++  17399348979283908, 17408290813872092, 15156181781414846, 16845065965504492, 16845307036280782]
++def part12 : List Nat := [
++  14593506705638846, 15719544050910910, 17407981826852814, 17408007193491454, 16845323544819710,
++  15719544050935438, 15719544050933950, 15719544050149054, 15719543913838590, 15649106586499070,
++  15147523125803006, 14575502201452542, 16827319733180356, 15718857527257028, 17902108804089484,
++  17330079557990340, 17893175252989148, 15641066220531902, 16204154416900046, 15650275434923662,
++  15650275384592062, 15650274629617342, 15650249665119934, 17884104265028332, 15650274629641870,
++  15650274629640382, 15650274628855486, 15632545005162686, 15650274618374142, 15649106397755390,
++  15078253704509438, 14506232780158974, 16758050311886788, 16195083446241230, 15649588231796422,
++  15649450801227406, 15640792146900174, 15631996053615310, 15228062969882254, 13961425574684302,
++  13468867384805004, 12896846728640452, 13468592775333020, 13328130164819612, 12905917699557020,
++  11217067838506652, 12896846728639708, 12905917554853852, 12834380724275164, 12896846728628188,
++  11761875850856412, 12896846727067612, 11217051050285014, 11216518047041214, 10091150617577150,
++  11217033210332862, 12887913160491774, 12896296935618558, 12325220806807742, 11770929506154494,
++  11217033210357390, 11217033210355902, 11217033209571006, 11217033064871934, 11145496234293246,
++  10645012285224958, 10072991360874494, 12324808892602308, 17760193554921412, 15508385686853590,
++  16634284922370046, 15649088346716098, 25382961842418410, 25382618580579670, 21038878712034270,
++  25523356115130308, 25523768029335742, 24978565373871070, 23289302793295606, 25523768386648062,
++  25366606941516246, 25382962134775806, 25382946205070030, 15233491204534770, 15232873333225038,
++  10834447794074590, 15303242131957700, 15303928655634622, 14776060480308190, 14212835380274670,
++  15303929273513982, 15249847043486414, 15233491757430782, 15233507779932630, 3357613613371582,
++  3216807426454250, 2215342238589118, 2144904787489266, 3357201699166148, 3216464164615510]
++def part13 : List Nat := [
++  2214655714912196, 2144286916179534]
++def candidates := part0 ++ part1 ++ part2 ++ part3 ++ part4 ++ part5 ++ part6 ++ part7 ++ part8 ++ part9 ++ part10 ++ part11 ++ part12 ++ part13
++
++end LeapsInBounds.Proofs.CoveringDesignTen
+diff --git a/formal/LeapsInBounds/Proofs/CoveringDesignTen/Enumeration.lean b/formal/LeapsInBounds/Proofs/CoveringDesignTen/Enumeration.lean
+new file mode 100644
+index 0000000..c370476
+--- /dev/null
++++ b/formal/LeapsInBounds/Proofs/CoveringDesignTen/Enumeration.lean
+@@ -0,0 +1,146 @@
++module
++public import LeapsInBounds.Proofs.CoveringDesignTen.Search
++
++/-! Completeness of the five-block decision tree. -/
++@[expose] public section
++namespace LeapsInBounds.Proofs.CoveringDesignTen
++open Finset
++set_option maxHeartbeats 12000000
++set_option maxRecDepth 8192
++
++theorem has_flag {α : Type} {f : α → Nat} {l : List α} {i : Nat}
++    (h : On (flags f l) i) : ∃ a ∈ l, f a = i := by
++  induction l with
++  | nil => simp [flags,On] at h
++  | cons a l ih =>
++    simp only [flags,On,Nat.testBit_or,Bool.or_eq_true,Nat.testBit_two_pow,decide_eq_true_eq] at h
++    rcases h with h|h
++    · exact ⟨a,by simp,h⟩
++    obtain ⟨z,hz,eq⟩ := ih h
++    exact ⟨z,List.mem_cons_of_mem _ hz,eq⟩
++
++theorem move_ok : ∀ j : Fin 19, ∀ i : Fin 70,
++    On (get single j.val) i.val → keep j.val i.val = both (cut j.val i.val) := by decide +kernel
++
++theorem missing_ok : ∀ j : Fin 19, ∀ i : Fin 70,
++    On (get missing i.val) j.val → ¬ On (get single j.val) i.val := by decide +kernel
++
++structure State (S : Finset Nat) (m u v : Nat) : Prop where
++  lim : ∀ i ∈ S, i < 70
++  cover : ∀ j, On m j → j < 19 ∧ ∃ i ∈ S, On (get single j) i
++  alive : ∀ i ∈ S, On u i
++  free : ∀ i ∈ S, ∀ j ∈ S, i < j → On v (70*i+j)
++
++theorem advance {α : Type} {f : Nat → Nat → Nat → Nat → α → Bool}
++    {S : Finset Nat} {m u v w : Nat} {l : Layer α} (st : State S m u v)
++    (h : node f m u v w l = true) :
++    ∃ i ∈ S, ∃ b, (i,b) ∈ l ∧
++      State (S.erase i) (m &&& get missing i) (u &&& cut m.log2 i) (v &&& keep m.log2 i) ∧
++      f (m &&& get missing i) (u &&& cut m.log2 i) (v &&& keep m.log2 i) (70*w+i) b = true := by
++  simp only [node,Bool.and_eq_true,bne_iff_ne,beq_iff_eq,List.all_eq_true] at h
++  let e := m.log2
++  obtain ⟨he,z,hz,pos⟩ := st.cover e (Nat.testBit_log2 h.1.1)
++  let T := S.filter (fun j => On (get single e) j)
++  have ht : T.Nonempty := ⟨z, mem_filter.mpr ⟨hz,pos⟩⟩
++  let i := T.min' ht
++  obtain ⟨hi,hp⟩ := mem_filter.mp (T.min'_mem ht)
++  have live : On (flags Prod.fst l) i := by
++    rw [← h.1.2]
++    exact (Nat.testBit_and _ _ _).trans (Bool.and_eq_true_iff.mpr ⟨hp,st.alive _ hi⟩)
++  obtain ⟨⟨a,b⟩,hb,ha⟩ := has_flag live
++  change a = i at ha
++  subst a
++  have good (j) (hj : j ∈ S.erase i) : On (cut e i) j := by
++    obtain ⟨ne,hj⟩ := mem_erase.mp hj
++    have no : ¬(On (get single e) j ∧ j < i+1) := by
++      rintro ⟨p,k⟩
++      have : i ≤ j := min'_le _ _ (mem_filter.mpr ⟨hj,p⟩)
++      omega
++    rw [On,cut,Nat.testBit_xor,Nat.testBit_and,Nat.testBit_two_pow_sub_one,
++        Nat.testBit_two_pow_sub_one,decide_eq_true (st.lim _ hj)]
++    by_cases hh : j < i+1
++    · have hn : (get single e).testBit j = false := Bool.eq_false_iff.mpr (fun p => no ⟨p,hh⟩)
++      simp [hn]
++    · simp [hh]
++  refine ⟨i,hi,b,hb,⟨fun j hj => st.lim _ (mem_erase.mp hj).2,?_,?_,?_⟩,h.2 _ hb⟩
++  · intro j h
++    simp only [On,Nat.testBit_and,Bool.and_eq_true] at h
++    obtain ⟨hj,k,hk,hkp⟩ := st.cover _ h.1
++    exact ⟨hj,k,mem_erase.mpr ⟨by
++      rintro rfl
++      exact missing_ok ⟨_,hj⟩ ⟨_,st.lim _ hi⟩ h.2 hkp,hk⟩,hkp⟩
++  · intro j hj
++    rw [On,Nat.testBit_and]
++    exact Bool.and_eq_true_iff.mpr ⟨st.alive _ (mem_erase.mp hj).2,good j hj⟩
++  · intro j hj k hk lt
++    have kj := st.lim _ (mem_erase.mp hj).2
++    have kk := st.lim _ (mem_erase.mp hk).2
++    have eq : keep m.log2 i = both (cut e i) := move_ok ⟨_,he⟩ ⟨_,st.lim _ hi⟩ hp
++    rw [eq,On,Nat.testBit_and]
++    refine Bool.and_eq_true_iff.mpr ⟨st.free _ (mem_erase.mp hj).2 _ (mem_erase.mp hk).2 lt,?_⟩
++    rw [both,Nat.testBit_and,show 70*j+k=k+j*70 by omega]
++    exact Bool.and_eq_true_iff.mpr ⟨rep_on (good k hk) kj,spread_on (good j hj) kk kj⟩
++
++theorem finish {S : Finset Nat} {m u v w : Nat} {l : Leaf}
++    (st : State S m u v) (h : last m u v w l = true) (hs : S.card = 2) :
++    ∃ r ∈ l, first r*4900+second r*70+third r = w ∧ S = {fourth r, fifth r} := by
++  obtain ⟨i,j,ne,eq⟩ := card_eq_two.mp hs
++  obtain ⟨a,b,lt,eq⟩ : ∃ a b, a < b ∧ S = {a,b} := by
++    rcases lt_or_gt_of_ne ne with hh|hh
++    · exact ⟨i,j,hh,eq⟩
++    · exact ⟨j,i,hh,eq.trans (pair_comm _ _)⟩
++  have ha : a ∈ S := by simp [eq]
++  have hb : b ∈ S := by simp [eq]
++  have la := st.lim _ ha
++  have lb := st.lim _ hb
++  have ok : On (screen pairTests m v) (70*a+b) := by
++    apply screen_on (st.free a ha b hb lt)
++    intro k hk hp
++    have eq' : get pairTests k = either (get single k) := by
++      simp only [pairTests,List.length_map] at hk
++      simp [get,pairTests,hk]
++    rw [eq',either,On,Nat.testBit_or,show 70*a+b=b+a*70 by omega]
++    obtain ⟨_,z,hz,hy⟩ := st.cover _ hp
++    rw [eq,mem_insert,mem_singleton] at hz
++    rcases hz with rfl|rfl
++    · exact Bool.or_eq_true_iff.mpr (.inr (spread_on hy lb la))
++    · exact Bool.or_eq_true_iff.mpr (.inl (rep_on hy la))
++  simp only [last,Bool.and_eq_true,beq_iff_eq,List.all_eq_true] at h
++  rw [On,← h.1,Nat.testBit_and,Bool.and_eq_true] at ok
++  obtain ⟨r,hr,he⟩ := has_flag ok.2
++  refine ⟨r,hr,h.2 r hr,?_⟩
++  have h1 : fourth r = a := by unfold fourth; omega
++  have h2 : fifth r = b := by unfold fifth; omega
++  rwa [h1,h2]
++
++theorem ordered_ok : ∀ i j : Fin 70, i.val < j.val → On ordered (70*i.val+j.val) := by decide +kernel
++
++theorem classified (S : Finset Nat) (sz : S.card = 5)
++    (lim : ∀ i ∈ S, i < 70) (cov : ∀ j, j < 19 → ∃ i ∈ S, On (get single j) i) :
++    ∃ r ∈ records, (unpack r).toFinset = S := by
++  have st : State S 524287 (2^70-1) ordered := by
++    refine ⟨lim,?_,?_,fun i hi j hj lt => ordered_ok ⟨_,lim _ hi⟩ ⟨_,lim _ hj⟩ lt⟩
++    · intro j h
++      change On (2^19-1) j at h
++      rw [On,Nat.testBit_two_pow_sub_one,decide_eq_true_eq] at h
++      exact ⟨h,cov j h⟩
++    · intro i hi
++      rw [On,Nat.testBit_two_pow_sub_one,decide_eq_true_eq]; exact lim _ hi
++  obtain ⟨a,ha,t,ht,sa,h1⟩ := advance st checked
++  obtain ⟨b,hb,p,hp,sb,h2⟩ := advance sa h1
++  obtain ⟨c,hc,l,hl,sc,h3⟩ := advance sb h2
++  obtain ⟨r,hr,he,eq⟩ := finish sc h3 (by
++    rw [card_erase_of_mem hc,card_erase_of_mem hb,card_erase_of_mem ha,sz])
++  have aa := lim _ ha
++  have bb := sa.lim _ hb
++  have cc := sb.lim _ hc
++  have ra : first r = a := by unfold first second third at *; omega
++  have rb : second r = b := by unfold first second third at *; omega
++  have rc : third r = c := by unfold first second third at *; omega
++  refine ⟨r,?_,?_⟩
++  · exact List.mem_flatMap.mpr ⟨_,ht,List.mem_flatMap.mpr ⟨_,hp,List.mem_flatMap.mpr ⟨_,hl,hr⟩⟩⟩
++  · simp only [unpack,List.toFinset_cons,List.toFinset_nil,ra,rb,rc]
++    rw [show insert (fourth r) (insert (fifth r) ∅) = ((S.erase a).erase b).erase c from eq.symm,
++      insert_erase hc,insert_erase hb,insert_erase ha]
++
++end LeapsInBounds.Proofs.CoveringDesignTen
+diff --git a/formal/LeapsInBounds/Proofs/CoveringDesignTen/Frame.lean b/formal/LeapsInBounds/Proofs/CoveringDesignTen/Frame.lean
+new file mode 100644
+index 0000000..5f624eb
+--- /dev/null
++++ b/formal/LeapsInBounds/Proofs/CoveringDesignTen/Frame.lean
+@@ -0,0 +1,200 @@
++module
++public import LeapsInBounds.Proofs.CoveringDesignTen.Relabel
++
++/-!
++# Fixing a pair that occurs three times
++
++A sixteen-block covering must have all degrees equal to eight. The
++three blocks on a least frequent pair cover the other eight points
++in nine positions. Two rows repeat a single point, and the third is
++disjoint from both off the chosen pair.
++-/
++@[expose] public section
++namespace LeapsInBounds.Proofs.CoveringDesignTen
++open Finset LeapsInBounds.CoveringDesign CoveringDesignCounts
++abbrev V := Fin 10
++abbrev Family := Finset (Finset V)
++variable {B : Family}
++
++theorem degree (hB : IsCovering 10 5 3 B) (x : V) : 8 ≤ deg B x := by
++  let pull (b : Finset V) := univ.filter fun i : P => x.succAbove i ∈ b
++  have eq (b : Finset V) : (pull b).image x.succAbove = b.erase x := by
++    ext a
++    simp only [pull,mem_image,mem_filter,mem_univ,true_and,mem_erase]
++    constructor
++    · rintro ⟨z,hz,rfl⟩
++      exact ⟨Fin.succAbove_ne x z,hz⟩
++    · rintro ⟨ne,h⟩
++      obtain ⟨z,rfl⟩ := Fin.exists_succAbove_eq ne
++      exact ⟨z,h,rfl⟩
++  refine (CoveringDesignMoments.lower_9_4_2 ((rows B x).image pull) ⟨?_,?_⟩).trans card_image_le
++  · intro a ha
++    obtain ⟨b,hb,rfl⟩ := mem_image.mp ha
++    rw [← card_image_of_injective _ Fin.succAbove_right_injective,eq,
++        card_erase_of_mem (mem_rows.mp hb).2,hB.1 b (mem_rows.mp hb).1]
++  · intro T hT
++    obtain ⟨b,hb,hs⟩ := hB.2 (insert x (T.image x.succAbove)) (by
++      rw [card_insert_of_notMem (by simp),card_image_of_injective _ Fin.succAbove_right_injective,hT])
++    exact ⟨_,mem_image_of_mem pull (mem_rows.mpr ⟨hb,hs (mem_insert_self _ _)⟩),
++      fun i hi => mem_filter.mpr ⟨mem_univ _,hs (mem_insert_of_mem (mem_image_of_mem _ hi))⟩⟩
++
++structure Regular (B : Family) : Prop where
++  cov : IsCovering 10 5 3 B
++  size : B.card = 16
++  eight : ∀ x, deg B x = 8
++
++theorem regular (hB : IsCovering 10 5 3 B) (small : B.card < 17) : Regular B := by
++  have eq (x) : deg B x = 8 := by
++    have := point_max hB (degree hB) x
++    have := degree hB x
++    omega
++  have := point_max hB (degree hB) 0
++  rw [eq] at this
++  exact ⟨hB,by omega,eq⟩
++
++theorem light (h : Regular B) (x : V) : ∃ y, y ≠ x ∧ mult B x y = 3 := by
++  by_contra! no
++  have lo (y) (hy : y ∈ univ.erase x) : 4 ≤ mult B x y := by
++    have ny := (mem_erase.mp hy).1
++    have := pairs_three (p := 3) h.cov (by decide) x y ny
++    have := no y ny
++    omega
++  have e := sum_le_sum lo
++  rw [others h.cov, h.eight, sum_const, Nat.nsmul_eq_mul,card_erase_of_mem (mem_univ _),
++    card_univ,Fintype.card_fin] at e
++  omega
++
++def proj (f : P → V) (a : Finset V) := univ.filter (fun i => f i ∈ a)
++@[simp] theorem proj_mem {f : P → V} {a : Finset V} {i} : i ∈ proj f a ↔ f i ∈ a := by
++  simp [proj]
++
++structure Frame (B : Family) (x : V) (f : P → V) : Prop where
++  inj : Function.Injective f
++  avoid : ∀ i, f i ≠ x
++  shared : ∀ a ∈ rows (rows B x) (f 8), ∃ z ∈ fixed, proj f a = pts z
++
++private theorem rotate (A D E : Finset V) (card : A.card = 3) (cd : D.card = 3)
++    (ce : E.card = 3) (hu : (A ∪ D ∪ E).card = 8) :
++    ∃ U W Z, ({U,W,Z} : Family) = {A,D,E} ∧ (U ∩ W).Nonempty := by
++  have h := card_union_add_card_inter (A ∪ D) E
++  have k := card_union_add_card_inter A D
++  by_cases p : 0 < (A ∩ D).card
++  · exact ⟨A,D,E,rfl,card_pos.mp p⟩
++  obtain ⟨i,hi⟩ := card_pos.mp (show 0 < ((A ∪ D) ∩ E).card by omega)
++  obtain ⟨u,v⟩ := mem_inter.mp hi
++  rcases mem_union.mp u with q|q
++  · exact ⟨A,E,D,by ext; simp; tauto,i,mem_inter.mpr ⟨q,v⟩⟩
++  · exact ⟨D,E,A,by ext; simp; tauto,i,mem_inter.mpr ⟨q,v⟩⟩
++
++def label (o a b c d e g h y : V) (i : P) : V :=
++  match i.val with
++  | 0 => o | 1 => a | 2 => b | 3 => c | 4 => d | 5 => e | 6 => g | 7 => h | _ => y
++
++private theorem arrange {x y : V} (ne : y ≠ x) (A D E : Finset V)
++    (ca : A.card = 3) (cd : D.card = 3) (ce : E.card = 3)
++    (hu : A ∪ D ∪ E = (univ.erase x).erase y) (ho : (A ∩ D).Nonempty) :
++    ∃ f : P → V, f 8 = y ∧ Function.Injective f ∧ (∀ i, f i ≠ x) ∧
++      ∀ R ∈ ({A,D,E} : Family), ∃ z ∈ fixed, (pts z).image f = insert y R := by
++  obtain ⟨o,ho⟩ := ho
++  obtain ⟨oa,od⟩ := mem_inter.mp ho
++  obtain ⟨a,b,_,ea⟩ := card_eq_two.mp (show (A.erase o).card = 2 by rw [card_erase_of_mem oa,ca])
++  obtain ⟨c,d,_,ed⟩ := card_eq_two.mp (show (D.erase o).card = 2 by rw [card_erase_of_mem od,cd])
++  obtain ⟨e,g,h,_,_,_,ee⟩ := card_eq_three.mp ce
++  have ua : A = {o,a,b} := (insert_erase oa).symm.trans (congrArg (insert o) ea)
++  have ud : D = {o,c,d} := (insert_erase od).symm.trans (congrArg (insert o) ed)
++  let f := label o a b c d e g h y
++  have main : ∀ R ∈ ({A,D,E} : Family), ∃ z ∈ fixed, (pts z).image f = insert y R := by
++    intro R hr
++    simp only [mem_insert,mem_singleton] at hr
++    rcases hr with rfl|rfl|rfl
++    · refine ⟨263,by decide,?_⟩
++      rw [show pts 263 = {8,0,1,2} by decide,ua]; simp only [image_insert,image_singleton]; rfl
++    · refine ⟨281,by decide,?_⟩
++      rw [show pts 281 = {8,0,3,4} by decide,ud]; simp only [image_insert,image_singleton]; rfl
++    · refine ⟨480,by decide,?_⟩
++      rw [show pts 480 = {8,5,6,7} by decide,ee]; simp only [image_insert,image_singleton]; rfl
++  have sub (R) (hr : R ∈ ({A,D,E} : Family)) : insert y R ⊆ univ.image f := by
++    obtain ⟨z,_,hz⟩ := main R hr
++    rw [← hz]; exact image_mono f (subset_univ _)
++  have all : univ.image f = univ.erase x := by
++    symm
++    refine eq_of_subset_of_card_le ?_ (card_image_le.trans (by simp))
++    have eq : univ.erase x = insert y (A ∪ D ∪ E) := by
++      rw [hu,insert_erase (mem_erase.mpr ⟨ne,mem_univ y⟩)]
++    rw [eq]
++    have u := sub A (by simp)
++    have v := sub D (by simp)
++    have w := sub E (by simp)
++    intro i hi
++    simp only [mem_insert,mem_union] at hi
++    rcases hi with rfl|((p|p)|p)
++    · exact u (by simp)
++    · exact u (mem_insert_of_mem p)
++    · exact v (mem_insert_of_mem p)
++    · exact w (mem_insert_of_mem p)
++  have inj := card_image_iff.mp (show (univ.image f).card = univ.card by rw [all]; simp)
++  refine ⟨f,rfl,fun i j eq => inj (mem_univ i) (mem_univ j) eq,?_,main⟩
++  intro i
++  have := mem_image_of_mem f (mem_univ i)
++  rw [all] at this
++  exact (mem_erase.mp this).1
++
++theorem initial_frame (h : Regular B) (x : V) : ∃ f, Frame B x f := by
++  obtain ⟨y,ne,hy⟩ := light h x
++  let J := rows (rows B x) y
++  let rest := fun a : Finset V => (a.erase x).erase y
++  let T := (univ.erase x).erase y
++  obtain ⟨a,b,c,_,_,_,eq⟩ := card_eq_three.mp (show J.card = 3 from hy)
++  have each (d) (hd : d ∈ J) : (rest d).card = 3 := by
++    obtain ⟨hd,yd⟩ := mem_rows.mp hd
++    obtain ⟨hd,xd⟩ := mem_rows.mp hd
++    unfold rest
++    rw [card_erase_of_mem (mem_erase.mpr ⟨ne,yd⟩),card_erase_of_mem xd,h.cov.1 d hd]
++  have all : rest a ∪ rest b ∪ rest c = T := by
++    ext z
++    constructor
++    · simp [T,rest]; tauto
++    intro hz
++    obtain ⟨zy,hz⟩ := mem_erase.mp hz
++    have zx := (mem_erase.mp hz).1
++    obtain ⟨d,hd,sub⟩ := h.cov.2 {z,y,x} (by
++      rw [card_insert_of_notMem (by simp [zx,zy]),card_pair_eq_two_iff.mpr ne])
++    have mem : d ∈ J := mem_rows.mpr ⟨mem_rows.mpr ⟨hd,sub (by simp)⟩,sub (by simp)⟩
++    have zz : z ∈ rest d := by simp [rest,zy,zx,show z ∈ d from sub (by simp)]
++    rw [eq,mem_insert,mem_insert,mem_singleton] at mem
++    rcases mem with rfl|rfl|rfl <;> simp [zz]
++  have sz : T.card = 8 := by
++    unfold T; rw [card_erase_of_mem (mem_erase.mpr ⟨ne,mem_univ y⟩)]; simp
++  obtain ⟨A,D,E,ord,inter⟩ := rotate (rest a) (rest b) (rest c)
++    (each a (by simp [eq])) (each b (by simp [eq])) (each c (by simp [eq])) (by rw [all,sz])
++  have fam : ({A,D,E} : Family) = J.image rest := by rw [ord,eq]; simp
++  have size (d) (hd : d ∈ ({A,D,E} : Family)) : d.card = 3 := by
++    rw [fam] at hd
++    obtain ⟨q,hq,rfl⟩ := mem_image.mp hd
++    exact each q hq
++  have rel : A ∪ D ∪ E = T := by
++    rw [← all]
++    ext z
++    have := congrArg (fun l : Family => ∃ q ∈ l, z ∈ q) ord
++    simp at this
++    simp; tauto
++  obtain ⟨f,fy,inj,avoid,rows'⟩ := arrange ne A D E (size _ (by simp)) (size _ (by simp))
++    (size _ (by simp)) rel inter
++  refine ⟨f,inj,avoid,?_⟩
++  intro d hd
++  rw [fy] at hd
++  obtain ⟨z,hz,ze⟩ := rows' (rest d) (by rw [fam]; exact mem_image_of_mem rest hd)
++  have yd := (mem_rows.mp hd).2
++  rw [show insert y (rest d) = d.erase x from insert_erase (mem_erase.mpr ⟨ne,yd⟩)] at ze
++  refine ⟨z,hz,?_⟩
++  ext i
++  have iff' : f i ∈ (pts z).image f ↔ i ∈ pts z := by
++    constructor
++    · intro h
++      obtain ⟨j,hj,eq⟩ := mem_image.mp h
++      exact inj eq ▸ hj
++    · exact mem_image_of_mem f
++  rw [ze,mem_erase] at iff'
++  simpa [avoid] using iff'
++
++end LeapsInBounds.Proofs.CoveringDesignTen
+diff --git a/formal/LeapsInBounds/Proofs/CoveringDesignTen/Kernel.lean b/formal/LeapsInBounds/Proofs/CoveringDesignTen/Kernel.lean
+new file mode 100644
+index 0000000..11b4448
+--- /dev/null
++++ b/formal/LeapsInBounds/Proofs/CoveringDesignTen/Kernel.lean
+@@ -0,0 +1,55 @@
++module
++
++public import LeapsInBounds.Proofs.CoveringDesignTen.Compact
++
++@[expose] public section
++namespace LeapsInBounds.Proofs.CoveringDesignTen
++set_option maxRecDepth 10000
++set_option Elab.async false
++set_option maxHeartbeats 50000000
++
++/-- For each normalized first link, test every possible second link
++against all choices of the remaining three blocks. -/
++theorem clear0 : passed 35528689742509766 = true := by decide +kernel
++theorem clear1 : passed 15649588231796422 = true := by decide +kernel
++theorem clear2 : passed 30368918904100544 = true := by decide +kernel
++theorem clear3 : passed 30394619931010806 = true := by decide +kernel
++theorem clear4 : passed 28494663838045942 = true := by decide +kernel
++theorem clear5 : passed 18012433427660852 = true := by decide +kernel
++theorem clear6 : passed 15725449240864324 = true := by decide +kernel
++theorem clear7 : passed 18012432341369268 = true := by decide +kernel
++theorem clear8 : passed 33739881024645056 = true := by decide +kernel
++theorem clear9 : passed 35597959037970372 = true := by decide +kernel
++theorem clear10 : passed 15725448154571252 = true := by decide +kernel
++theorem clear11 : passed 15725454546495476 = true := by decide +kernel
++theorem clear12 : passed 15725448154376180 = true := by decide +kernel
++theorem clear13 : passed 22505330801869732 = true := by decide +kernel
++theorem clear14 : passed 29256625270261748 = true := by decide +kernel
++theorem clear15 : passed 31196163215450612 = true := by decide +kernel
++theorem clear16 : passed 15303929273513982 = true := by decide +kernel
++
++theorem no_match {x y : Nat} (hx : x ∈ seeds) (hy : y ∈ candidates) :
++    screen compact (x &&& y) (2^27720-1) = 0 := by
++  have h : passed x = true := by
++    simp only [seeds,List.mem_cons,List.not_mem_nil,or_false] at hx
++    rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
++    · exact clear0
++    · exact clear1
++    · exact clear2
++    · exact clear3
++    · exact clear4
++    · exact clear5
++    · exact clear6
++    · exact clear7
++    · exact clear8
++    · exact clear9
++    · exact clear10
++    · exact clear11
++    · exact clear12
++    · exact clear13
++    · exact clear14
++    · exact clear15
++    · exact clear16
++  exact beq_iff_eq.mp (List.all_eq_true.mp h y hy)
++
++end LeapsInBounds.Proofs.CoveringDesignTen
+diff --git a/formal/LeapsInBounds/Proofs/CoveringDesignTen/Lookup.lean b/formal/LeapsInBounds/Proofs/CoveringDesignTen/Lookup.lean
+new file mode 100644
+index 0000000..f565e50
+--- /dev/null
++++ b/formal/LeapsInBounds/Proofs/CoveringDesignTen/Lookup.lean
+@@ -0,0 +1,52 @@
++module
++public import LeapsInBounds.Proofs.CoveringDesignTen.Relabel
++
++/-! Give combinatorial meanings to the small tables of incidence bits. -/
++@[expose] public section
++namespace LeapsInBounds.Proofs.CoveringDesignTen
++open Finset
++set_option maxRecDepth 10000
++set_option maxHeartbeats 80000000
++set_option Elab.async false
++
++def outside : Finset P := univ.erase 8
++def quad (i : Nat) := pts (get quads i)
++def large (i : Nat) := pts (get big i)
++def edge (j : Nat) := pts (get edges j)
++def tri (j : Nat) := pts (get triangles j)
++
++theorem all_quad : ∀ a ∈ outside.powersetCard 4, ∃ i : Fin 70, quad i.val = a := by decide +kernel
++theorem all_large : ∀ a ∈ outside.powersetCard 5, ∃ i : Fin 56, large i.val = a := by decide +kernel
++
++theorem edge_ok : ∀ j : Fin 19, edge j.val ⊆ outside ∧ (edge j.val).card = 2 ∧
++    (∀ b ∈ fixed, ¬edge j.val ⊆ pts b) := by decide +kernel
++theorem pair_ok : ∀ j : Fin 19, ∀ i : Fin 70,
++    edge j.val ⊆ quad i.val → On (get single j.val) i.val := by decide +kernel
++
++theorem tri_ok : ∀ j : Fin 56, On initial j.val →
++    tri j.val ⊆ outside ∧ (tri j.val).card = 3 ∧ (∀ b ∈ fixed, ¬tri j.val ⊆ pts b) := by decide +kernel
++theorem quad_ok : ∀ j : Fin 56, ∀ i : Fin 70,
++    On (get trio i.val) j.val → ¬tri j.val ⊆ quad i.val := by decide +kernel
++theorem large_ok : ∀ j : Fin 56, ∀ i : Fin 56,
++    tri j.val ⊆ large i.val → On (get columns j.val) i.val := by decide +kernel
++theorem seed_ok : ∀ z : Fin 17, ∀ j : Fin 56, On (get seeds z.val) j.val →
++    On initial j.val ∧ ∀ q ∈ get standard z.val, ¬tri j.val ⊆ pts q := by decide +kernel
++
++theorem standard_ok : ∀ z : Fin 17, ∀ q ∈ get standard z.val, (8 : P) ∉ pts q := by decide +kernel
++
++theorem below {r : Nat} (i : Nat) (hi : i ∈ unpack r) : i < 70 := by
++  simp only [unpack,first,second,third,fourth,fifth,List.mem_cons,List.not_mem_nil,or_false] at hi
++  omega
++
++theorem from_demand {r j i : Nat} (h : On (demand r) j) (hi : i ∈ unpack r) :
++    On (get trio i) j := by
++  simp only [unpack,List.mem_cons,List.not_mem_nil,or_false] at hi
++  simp only [On,demand,Nat.testBit_and,Bool.and_eq_true] at h
++  rcases hi with rfl|rfl|rfl|rfl|rfl
++  · exact h.1.1.1.1
++  · exact h.1.1.1.2
++  · exact h.1.1.2
++  · exact h.1.2
++  · exact h.2
++
++end LeapsInBounds.Proofs.CoveringDesignTen
+diff --git a/formal/LeapsInBounds/Proofs/CoveringDesignTen/Masks.lean b/formal/LeapsInBounds/Proofs/CoveringDesignTen/Masks.lean
+new file mode 100644
+index 0000000..702a21b
+--- /dev/null
++++ b/formal/LeapsInBounds/Proofs/CoveringDesignTen/Masks.lean
+@@ -0,0 +1,83 @@
++module
++
++public import LeapsInBounds.Proofs.CoveringDesignMoments
++public import Mathlib.Data.Finset.Powerset
++
++/-!
++A list of bit masks represents constraints on a finite set of choices.
++Only masks whose corresponding bit in the demand is set are imposed.
++-/
++@[expose] public section
++namespace LeapsInBounds.Proofs.CoveringDesignTen
++abbrev On (v i : Nat) := v.testBit i = true
++
++def get {α : Type} [Inhabited α] (l : List α) (i : Nat) := l[i]?.getD default
++
++theorem get_mem {α : Type} [Inhabited α] {l : List α} {i : Nat} (h : i < l.length) :
++    get l i ∈ l := by simp [get,h]
++
++theorem mem_get {α : Type} [Inhabited α] {l : List α} {a : α} (h : a ∈ l) :
++    ∃ i, i < l.length ∧ get l i = a := by
++  obtain ⟨i,hi,rfl⟩ := List.getElem_of_mem h
++  exact ⟨i, hi, by simp [get,hi]⟩
++
++def screen : List Nat → Nat → Nat → Nat
++  | [], _, a => a
++  | h::r, m, a => if a == 0 then 0 else screen r (m >>> 1) (if m.testBit 0 then a &&& h else a)
++
++theorem screen_on {l : List Nat} {m a i : Nat} (ha : On a i)
++    (ok : ∀ j, j < l.length → On m j → On (get l j) i) : On (screen l m a) i := by
++  induction l generalizing m a with
++  | nil => exact ha
++  | cons h r ih =>
++    have ne : a ≠ 0 := by rintro rfl; simp [On] at ha
++    rw [screen,ite_eq_right (by simpa using ne)]
++    apply ih
++    · split
++      · rename_i hm
++        have hh := ok 0 (by simp) hm
++        simp only [On,Nat.testBit_and,Bool.and_eq_true]
++        exact ⟨ha,hh⟩
++      · exact ha
++    · intro j hj hp
++      apply ok (j+1) (by simpa)
++      simpa only [On,Nat.testBit_shiftRight,Nat.add_comm 1] using hp
++
++/-- Concatenate n copies of a word or n constant runs of a given width. -/
++def repeatWord (w s : Nat) : Nat → Nat
++  | 0 => 0
++  | n+1 => w ||| (repeatWord w s n <<< s)
++
++def spread (w s : Nat) : Nat → Nat
++  | 0 => 0
++  | n+1 => spread w s n ||| (if w.testBit n then ((2^s-1) <<< (n*s)) else 0)
++
++theorem rep_on {w s n i j : Nat} (hw : On w i) (hj : j < n) :
++    On (repeatWord w s n) (i + j*s) := by
++  induction n generalizing j with
++  | zero => omega
++  | succ n ih =>
++    rw [repeatWord]
++    simp only [On,Nat.testBit_or,Bool.or_eq_true]
++    cases j with
++    | zero => left; simpa
++    | succ j =>
++      right
++      rw [Nat.succ_mul,Nat.testBit_shiftLeft]
++      simp only [Bool.and_eq_true,decide_eq_true_eq]
++      exact ⟨by omega, by rw [show i + (j*s+s) - s = i+j*s by omega]; exact ih (by omega)⟩
++
++theorem spread_on {w s n i j : Nat} (hw : On w j) (hi : i < s) (hj : j < n) :
++    On (spread w s n) (i + j*s) := by
++  induction n with
++  | zero => omega
++  | succ n ih =>
++    simp only [spread,On,Nat.testBit_or,Bool.or_eq_true]
++    by_cases h : j = n
++    · subst j
++      right
++      simp [show w.testBit n = true from hw, Nat.testBit_shiftLeft,
++        Nat.testBit_two_pow_sub_one,hi]
++    · left; exact ih (by omega)
++
++end LeapsInBounds.Proofs.CoveringDesignTen
+diff --git a/formal/LeapsInBounds/Proofs/CoveringDesignTen/Relabel.lean b/formal/LeapsInBounds/Proofs/CoveringDesignTen/Relabel.lean
+new file mode 100644
+index 0000000..c103f90
+--- /dev/null
++++ b/formal/LeapsInBounds/Proofs/CoveringDesignTen/Relabel.lean
+@@ -0,0 +1,74 @@
++module
++public import LeapsInBounds.Proofs.CoveringDesignTen.Enumeration
++
++/-!
++A leaf records a permutation of the nine remaining points to one of
++17 explicit links. Check that the permutation is onto and sends every
++row into that link. It may send the marked partner to a different point.
++-/
++@[expose] public section
++namespace LeapsInBounds.Proofs.CoveringDesignTen
++open Finset
++set_option maxRecDepth 10000
++set_option maxHeartbeats 80000000
++set_option Elab.async false
++
++abbrev P := Fin 9
++def pts (a : Nat) : Finset P := univ.filter (fun i => On a i.val)
++@[simp] theorem mem_pts {a : Nat} {i : P} : i ∈ pts a ↔ On a i.val := by simp [pts]
++def fixed : List Nat := [263,281,480]
++def link (q : List Nat) := fixed ++ q
++def layout (r : Nat) := link ((unpack r).map (get quads))
++def shape (r : Nat) := link (get standard (number r))
++
++def turn (p : Nat) (i : P) : P := ⟨(p >>> (4*i.val)) % 16 % 9, by omega⟩
++def points : List P := [0,1,2,3,4,5,6,7,8]
++def place (p a : Nat) :=
++  flags (fun i => (turn p i).val) (points.filter fun i => a.testBit i.val)
++def valid (r : Nat) :=
++  flags (fun i => (turn (perm r) i).val) points == 511 &&
++    (layout r).all (fun a => (shape r).contains (place (perm r) a))
++
++theorem perms_checked : records.all valid = true := by decide +kernel
++
++theorem has_point (i : P) : i ∈ points := by revert i; decide
++
++theorem flag_of_mem {α : Type} {l : List α} {f : α → Nat} {a : α} (h : a ∈ l) :
++    On (flags f l) (f a) := by
++  induction l with
++  | nil => contradiction
++  | cons x l ih =>
++    simp only [On,flags,Nat.testBit_or,Bool.or_eq_true,Nat.testBit_two_pow,decide_eq_true_eq]
++    rcases List.mem_cons.mp h with rfl|hh
++    · left; rfl
++    · right; exact ih hh
++
++theorem relabel {r : Nat} (hr : r ∈ records) :
++    ∃ e : P ≃ P, ∀ a ∈ layout r, ∃ b ∈ shape r, ∀ i : P, i ∈ pts a ↔ e i ∈ pts b := by
++  have h := List.all_eq_true.mp perms_checked r hr
++  simp only [valid,Bool.and_eq_true,beq_iff_eq,List.all_eq_true,List.contains_iff_mem] at h
++  have sur : Function.Surjective (turn (perm r)) := by
++    intro j
++    have hj : On 511 j.val := by
++      change On (2^9-1) j.val
++      rw [On,Nat.testBit_two_pow_sub_one,decide_eq_true_eq]; exact j.isLt
++    rw [← h.1] at hj
++    obtain ⟨i,_,eq⟩ := has_flag hj
++    exact ⟨i,Fin.ext eq⟩
++  have bij := (Fintype.bijective_iff_surjective_and_card _).mpr ⟨sur,rfl⟩
++  refine ⟨Equiv.ofBijective _ bij,?_⟩
++  intro a ha
++  refine ⟨_,h.2 a ha,fun i => ?_⟩
++  rw [mem_pts,mem_pts]
++  change On a i.val ↔ On (place (perm r) a) (turn (perm r) i).val
++  constructor
++  · intro hh
++    exact flag_of_mem (f := fun i => (turn (perm r) i).val)
++      (List.mem_filter.mpr ⟨has_point i,hh⟩)
++  · intro hh
++    obtain ⟨z,hz,he⟩ := has_flag hh
++    have : z = i := bij.injective (Fin.ext he)
++    subst z
++    exact (List.mem_filter.mp hz).2
++
++end LeapsInBounds.Proofs.CoveringDesignTen
+diff --git a/formal/LeapsInBounds/Proofs/CoveringDesignTen/Search.lean b/formal/LeapsInBounds/Proofs/CoveringDesignTen/Search.lean
+new file mode 100644
+index 0000000..1d15f87
+--- /dev/null
++++ b/formal/LeapsInBounds/Proofs/CoveringDesignTen/Search.lean
+@@ -0,0 +1,71 @@
++module
++
++public import LeapsInBounds.Proofs.CoveringDesignTen.Census
++
++/-!
++# A decision tree for five four-sets
++
++Branch on the first selected four-set covering a required pair, ruling
++out earlier choices for that pair. After three choices a single 70 by 70
++bit matrix represents every ordered completion. Each nonzero bit must
++have a corresponding entry in the supplied list of leaves.
++-/
++@[expose] public section
++namespace LeapsInBounds.Proofs.CoveringDesignTen
++open Finset
++set_option maxRecDepth 10000
++set_option maxHeartbeats 80000000
++
++def flags {α : Type} (f : α → Nat) : List α → Nat
++  | [] => 0
++  | x :: xs => 2^(f x) ||| flags f xs
++
++def cut (e i : Nat) := 2^70-1 ^^^ (get single e &&& (2^(i+1)-1))
++
++def both (w : Nat) := repeatWord w 70 70 &&& spread w 70 70
++def either (w : Nat) := repeatWord w 70 70 ||| spread w 70 70
++
++def ordered := 0x200000000000000000c0000000000000000380000000000000000f00000000000000003e0000000000000000fc0000000000000003f8000000000000000ff0000000000000003fe000000000000000ffc000000000000003ff800000000000000fff000000000000003ffe00000000000000fffc00000000000003fff80000000000000ffff00000000000003fffe0000000000000ffffc0000000000003ffff8000000000000fffff0000000000003ffffe000000000000fffffc000000000003fffff800000000000ffffff000000000003fffffe00000000000ffffffc00000000003ffffff80000000000fffffff00000000003ffffffe0000000000fffffffc0000000003fffffff8000000000ffffffff0000000003fffffffe000000000ffffffffc000000003ffffffff800000000fffffffff000000003ffffffffe00000000fffffffffc00000003fffffffff80000000ffffffffff00000003fffffffffe0000000ffffffffffc0000003ffffffffff8000000fffffffffff0000003ffffffffffe000000fffffffffffc000003fffffffffff800000ffffffffffff000003fffffffffffe00000ffffffffffffc00003ffffffffffff80000fffffffffffff00003ffffffffffffe0000fffffffffffffc0003fffffffffffff8000ffffffffffffff0003fffffffffffffe000ffffffffffffffc003ffffffffffffff800fffffffffffffff003ffffffffffffffe00fffffffffffffffc03fffffffffffffff80ffffffffffffffff03fffffffffffffffe0ffffffffffffffffc3ffffffffffffffff8fffffffffffffffff3ffffffffffffffffe
++
++def pairTests := single.map either
++
++def moveTable := (List.range 19).map fun e =>
++  (get options e).map fun i => (i, both (cut e i))
++
++def keep (e i : Nat) := ((get moveTable e).lookup i).getD 0
++
++def node {α : Type} (f : Nat → Nat → Nat → Nat → α → Bool)
++    (m u v w : Nat) (l : Layer α) : Bool :=
++  let e := m.log2
++  m != 0 && (get single e &&& u == flags Prod.fst l) &&
++    l.all fun z => f (m &&& get missing z.1) (u &&& cut e z.1)
++      (v &&& keep e z.1) (70*w + z.1) z.2
++
++def last (m _ v w : Nat) (l : Leaf) : Bool :=
++  let a := screen pairTests m v
++  let codes := flags (fun r => (r / 343000) % 4900) l
++  (a &&& codes == a) &&
++    l.all fun r => r % 70 * 4900 + (r / 70 % 70) * 70 + (r / 4900 % 70) == w
++
++def start := node (node (node last)) 524287 (2^70-1) ordered 0 tree
++
++def collect {α : Type} (f : α → List Nat) (l : Layer α) :=
++  l.flatMap (fun z => f z.2)
++
++def records := collect (collect (collect id)) tree
++def first (r : Nat) := r % 70
++def second (r : Nat) := r / 70 % 70
++def third (r : Nat) := r / 4900 % 70
++def fourth (r : Nat) := r / 343000 % 4900 / 70
++def fifth (r : Nat) := r / 343000 % 70
++def unpack (r : Nat) := [first r, second r, third r, fourth r, fifth r]
++def number (r : Nat) := r / 1680700000 % 17
++def perm (r : Nat) := r / 28571900000
++def demand (r : Nat) :=
++  get trio (first r) &&& get trio (second r) &&& get trio (third r) &&&
++  get trio (fourth r) &&& get trio (fifth r)
++
++theorem checked : start = true := by decide +kernel
++theorem table_ok : records.map demand = candidates := by decide +kernel
++
++end LeapsInBounds.Proofs.CoveringDesignTen
+diff --git a/notes/covering-design.md b/notes/covering-design.md
+index 4865b02..089df79 100644
+--- a/notes/covering-design.md
++++ b/notes/covering-design.md
+@@ -31,6 +31,12 @@ For 2 ≤ r < k, call a point tight if its degree is r. Each pair through it occ
+ 
+ For (10,5,3), (12,6,3) and (14,7,3), counting incidences at the candidate sizes 16, 14 and 14 forces every point to have the same degree. To test the limits of the local argument, represent each other point by the set of incident rows in a single point link. Fill columns in decreasing size, requiring pairwise intersection, column size at least three, distinct rows and row sum k − 1. Feasible single links survive in all three cases. A further test is to match the multiplicity of each triple across its three links.
+ 
++## Completing two point links on ten points
++
++[CoveringDesignTen.lean](../formal/LeapsInBounds/Proofs/CoveringDesignTen.lean) fixes a pair x,y in three blocks of a hypothetical sixteen-block covering. The three blocks cover the other eight points in nine positions. Relabel their traces as 012, 034 and 567. The five blocks through x alone must cover the 19 remaining pairs on these eight points. The same holds for y.
++
++Branch three times on a missed pair, choosing the first four-set covering it in lexicographic order and excluding earlier choices for that pair. A 70 by 70 bit matrix checks the last two choices. The resulting 1,302 lists have explicit permutations to 17 representatives of the entire link through x. This step may change the marked partner, so use all 1,302 possibilities for the second link after the first is normalized. For each triple still uncovered, intersect a bit mask of choices for the three final five-sets that cover it. Ranking their strictly increasing indices a, b, c by a + choose(b,2) + choose(c,3) uses 27,720 bits per mask. The tree, permutations and final exclusions are checked in Lean.
++
+ ## Ideas not yet tried
+ 
+ - coveringrepository.com lists C(15,7,5) <= 186 against the repository's 189, with no covering available to automated access; a covering of that size would be a certificate.

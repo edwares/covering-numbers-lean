@@ -1,0 +1,7 @@
+certificates/covering-design/covering-design-12-6-3-lower-15.yml
+certificates/covering-design/covering-design-13-7-3-lower-13.yml
+certificates/covering-design/covering-design-13-7-4-lower-28.yml
+certificates/covering-design/covering-design-14-7-3-lower-15.yml
+certificates/covering-design/covering-design-14-8-4-lower-23.yml
+certificates/covering-design/covering-design-14-8-5-lower-49.yml
+certificates/covering-design/covering-design-15-8-4-lower-29.yml

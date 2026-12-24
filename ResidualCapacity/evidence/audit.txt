@@ -1,0 +1,38 @@
+ResidualCapacity.extension_identity.{u_1, u_2} {V : Type u_1} {I : Type u_2} [DecidableEq V] [Fintype V] [Fintype I]
+  (R : I → Finset V) (S : Finset V) : total (fun q => (through R q).card) S = ∑ u ∈ through R S, (R u \ S).card
+ResidualCapacity.total_le_slots.{u_1, u_2} {V : Type u_1} {I : Type u_2} [DecidableEq V] [Fintype V] [Fintype I]
+  {R : I → Finset V} {d : Finset V → ℕ} (h : Supported R d) (S : Finset V) :
+  total d S ≤ ∑ u ∈ through R S, (R u \ S).card
+ResidualCapacity.iterate_supported.{u_1, u_2} {V : Type u_1} {I : Type u_2} [DecidableEq V] [Fintype V] [Fintype I]
+  {R : I → Finset V} {d c : Finset V → ℕ} (cap : Fits R c) (h : Supported R d) (n : ℕ) : Supported R (iterate c d n)
+ResidualCapacity.iterated_bound.{u_1, u_2} {V : Type u_1} {I : Type u_2} [DecidableEq V] [Fintype V] [Fintype I]
+  {R : I → Finset V} {d c : Finset V → ℕ} (cap : Fits R c) (h : Supported R d) (n : ℕ) :
+  ∑ i, iterate c d n {i} ≤ ∑ u, (R u).card
+ResidualCapacity.residual_bound.{u_1, u_2} {V : Type u_1} {I : Type u_2} [DecidableEq V] [Fintype V] [Fintype I]
+  {R : I → Finset V} {U : Finset (Finset V)} {k : ℕ} (width : ∀ (u : I), (R u).card ≤ k) (cov : Covers R U) :
+  ∑ i, demand k U i ≤ ∑ u, (R u).card
+ResidualCapacity.excluded.{u_1, u_2} {V : Type u_1} {I : Type u_2} [DecidableEq V] [Fintype V] [Fintype I]
+  {R : I → Finset V} {U : Finset (Finset V)} {k : ℕ} (width : ∀ (u : I), (R u).card ≤ k)
+  (large : Fintype.card I * k < ∑ i, demand k U i) : ¬Covers R U
+ResidualCapacity.two_link_excluded.{u_1, u_2} {V : Type u_1} {I : Type u_2} [DecidableEq V] [Fintype V] {U : Family V}
+  {L H : Finset (Family V)} {l r : Finset V → ℕ} [Fintype I] (left : SideBounds U L l) (right : SideBounds U H r)
+  (k n b : ℕ) (large : b * k < ∑ i, iterate (slots k) (commonDemand U l r (slots k)) n {i}) (X : Family V) :
+  X ∈ L → ∀ Y ∈ H, ∀ (R : I → Finset V), Fintype.card I ≤ b → (∀ (u : I), (R u).card ≤ k) → ¬Covers R (X ∩ Y)
+ResidualCapacity.surplus_bound.{u_1, u_2} {V : Type u_1} {I : Type u_2} [DecidableEq V] [Fintype V] [Fintype I]
+  {R : I → Finset V} {d : Finset V → ℕ} (supported : Supported R d) (minimum used lower : V → ℕ)
+  (minDegree : ∀ (i : V), minimum i ≤ used i + (through R {i}).card) (known : ∀ (i : V), lower i ≤ used i) :
+  ∑ i, minimum i + ∑ i, (lower i + d {i} - minimum i) ≤ ∑ i, used i + ∑ u, (R u).card
+ResidualCapacity.surplus_excluded.{u_1, u_2} {V : Type u_1} {I : Type u_2} [DecidableEq V] [Fintype V] [Fintype I]
+  {R : I → Finset V} {d : Finset V → ℕ} {k b n : ℕ} {c : Finset V → ℕ} (cap : Fits R c) (supported : Supported R d)
+  (minimum used lower : V → ℕ) (known : ∀ (i : V), lower i ≤ used i) (budget : ∑ i, used i ≤ b)
+  (width : ∀ (u : I), (R u).card ≤ k)
+  (large : b + Fintype.card I * k < ∑ i, minimum i + ∑ i, (lower i + iterate c d n {i} - minimum i)) :
+  ¬∀ (i : V), minimum i ≤ used i + (through R {i}).card
+'ResidualCapacity.extension_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidualCapacity.iterate_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidualCapacity.iterated_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidualCapacity.residual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidualCapacity.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidualCapacity.two_link_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidualCapacity.surplus_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidualCapacity.surplus_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]

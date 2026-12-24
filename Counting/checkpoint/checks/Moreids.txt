@@ -1,0 +1,14 @@
+covering-design-12-6-3-lower-15
+covering-design-12-6-3-upper-15
+covering-design-13-7-3-lower-13
+covering-design-13-7-3-upper-13
+covering-design-13-7-4-lower-28
+covering-design-13-7-4-upper-30
+covering-design-14-7-3-lower-15
+covering-design-14-7-3-upper-15
+covering-design-14-8-4-lower-23
+covering-design-14-8-4-upper-24
+covering-design-14-8-5-lower-49
+covering-design-14-8-5-upper-55
+covering-design-15-8-4-lower-29
+covering-design-15-8-4-upper-30

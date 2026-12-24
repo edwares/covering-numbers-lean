@@ -1,0 +1,13 @@
+constant: covering-design-12-7-5
+bound: lower
+value: 55
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CoveringDesignTen
+  theorem: LeapsInBounds.Proofs.CoveringDesignTen.lower_12_7_5
+submitted_by: edwares
+date: 2026-12-22
+notes: >-
+  Applying the point-deletion inequality from PR #621 to C(11,6,4) ≥ 32
+  gives the ceiling of 12 × 32 / 7. OpenAI ChatGPT and Codex developed and
+  formalized the argument.

@@ -1,0 +1,10 @@
+First half: 1278686 labelled families, 604 orbits. Larger traces 4 and 56
+Uniform trace multisets tested (modulo triple-system symmetry): 389, min D = 3, max C = 3
+Direct seed orbits 0
+6 lines: 56369 sorted assignments, 2764 seed orbits, 264017 initial options, 352 splits, 3116 integer exclusions, 0 direct octets.
+Affine leaf at size 11 (ordinary masks): 127 15367 14873 13610 11444 3916 5842 6625 9625 13108 10922
+Affine leaf at size 8 (ordinary masks): 127 15367 13081 10922 9652 6604 5842 3937
+Direct seed orbits 1
+7 lines: 891753 sorted assignments, 6392 seed orbits, 2608713 initial options, 678 splits, 7068 integer exclusions, 2 direct octets.
+DFS first-half visits 1278686, cross-checked integer witnesses 10838, signed evaluations 3128552, affine leaves 2
+Separation attempts 11874, pivots 281987, largest absolute witness coefficient 768

@@ -1,0 +1,8 @@
+k=6: 4 completed paths, gain counts {2: 2, 6: 2}
+k=7: 32 completed paths, gain counts {5: 3, 3: 15, 7: 8, 6: 6}
+j=3, t=1: 52 candidates, no 5-clique
+j=5, t=1: 64 candidates, no 5-clique
+j=5, t=2: 58 candidates, no 5-clique
+j=5, t=3: 72 candidates, no 5-clique
+j=6, t=2: 64 candidates, no 5-clique
+j=6, t=3: 64 candidates, no 5-clique

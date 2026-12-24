@@ -1,0 +1,13 @@
+constant: covering-design-14-8-5
+bound: lower
+value: 49
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CoveringDesignSeven
+  theorem: LeapsInBounds.Proofs.CoveringDesignSeven.lower_14_8_5
+submitted_by: edwares
+date: 2026-12-22
+notes: >-
+  Apply the point-deletion theorem from PR #621 to C(13,7,4) ≥ 28, giving
+  the ceiling of 14 × 28 / 8. OpenAI ChatGPT and Codex developed and
+  formalized the argument.
