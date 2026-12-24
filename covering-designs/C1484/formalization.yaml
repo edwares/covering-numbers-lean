@@ -1,0 +1,116 @@
+version: "v0.4"
+project:
+  name: "The covering number C(14,8,4) is 24"
+  description: >-
+    Every family of eight-element subsets of a fourteen-element set that
+    covers all four-element subsets has at least 24 blocks. A family with
+    exactly 24 blocks exists. The lower bound analyzes two points of
+    degree 13 in a hypothetical 23-block covering. In every remaining
+    case, covering the missed quadruples would take at least 27 point
+    incidences in three blocks that supply only 24.
+  authors: ["Eric Dwares"]
+  responsible_maintainers: ["Eric Dwares"]
+  license: "MIT"
+sources:
+  - title: "The covering number C(14,8,4)"
+    authors: ["Eric Dwares"]
+    type: paper
+    id: "https://hexagonmath.org/2612.05802v1"
+    location: "Version 1.0, 21 December 2026, Theorem 1"
+    relationship: formalizes
+    note: "The formalization proves the same minimum. It checks coverage of the search cases in Lean and uses the GPPT lower bound for the equality case in Section 2."
+  - title: "La Jolla Coverings Repository"
+    authors: ["D. M. Gordon"]
+    contributors:
+      - name: "R. Belic"
+        role: "Constructed the 24-block (14,8,4) covering on 25 April 1997"
+    type: other
+    id: "https://doi.org/10.5281/zenodo.24119701"
+    location: "v1.2.1, (14,8,4) covering"
+    relationship: formalizes
+    note: "The upper-bound proof verifies the given blocks with labels shifted from 1–14 to 0–13."
+  - title: "Minimum (12,6,3) Covers"
+    authors: ["D. M. Gordon", "O. Patashnik", "J. Petro", "H. Taylor"]
+    type: paper
+    id: "https://combinatorialpress.com/ars-articles/volume-040-ars-articles/minimum-12-6-3-covers/"
+    location: "Ars Combinatoria 40 (1995), 161–177, Theorem 4.4"
+    relationship: formalizes
+    note: "The lower bound C(12,6,3) ≥ 15 is supplied by the included Lean development of Rob Gardiner."
+  - title: "Computational supplement to The covering number C(14,8,4)"
+    authors: ["Eric Dwares"]
+    type: other
+    id: "https://doi.org/10.5281/zenodo.25510313"
+    relationship: background
+    note: "Provides the paper's separate enumeration and table. The Lean proof does not assume its output or verify its programs."
+  - title: "A multilevel cooperative tabu search algorithm for the covering design problem"
+    authors: ["Chaoying Dai", "(Ben) Pak Ching Li", "Michel Toulouse"]
+    type: paper
+    id: "https://combinatorialpress.com/jcmcc-articles/volume-068/a-multilevel-cooperative-tabu-search-algorithm-for-the-covering-design-problem/"
+    location: "J. Combin. Math. Combin. Comput. 68 (2009), 33–65, Table 3, row (14,8)"
+    relationship: background
+    note: "Table 3 gives the previous bounds 23 and 24 for t = 4."
+  - title: "New constructions for covering designs"
+    authors: ["D. M. Gordon", "G. Kuperberg", "O. Patashnik"]
+    type: paper
+    id: "J. Combin. Des. 3 (1995), 269–284"
+    location: "Table 3"
+    relationship: background
+    note: "The source paper cites the known value C(13,7,3) = 13. The Lean proof establishes the needed lower bound."
+  - title: "Links of minimum degree and exact covering numbers"
+    authors: ["A. Gippini Requeijo"]
+    type: paper
+    id: "https://arxiv.org/abs/2610.31696"
+    relationship: background
+    note: "The source paper discusses minimum-degree links."
+  - title: "The covering number C(16,7,3)"
+    authors: ["Eric Dwares"]
+    type: paper
+    id: "https://hexagonmath.org/2612.05611v1"
+    relationship: background
+    note: "The source paper relates its two-link approach to this earlier work."
+related_formalizations:
+  - id: "https://github.com/renidrag/covering/tree/26628d5f9a21b4262aa6b540163e37c87041d97f/lean/CoveringDesigns"
+    relationship: builds-on
+    note: "Ports 40 MIT-licensed modules of Rob Gardiner's Covering designs, v2.0.0, to Lean's module system. Uses CoveringDesigns.GPPTStructural.lower_bound_fifteen and adapts the axiom checks."
+  - id: "https://github.com/daniel-munro/leaps-in-bounds/blob/85d33939f3f76471a928050bd7bbcef44fa7804c/formal/LeapsInBounds/Statements/CoveringDesign.lean"
+    relationship: builds-on
+    note: "Includes Daniel Munro's MIT-licensed definitions unchanged. The compared statement spells out the finite sets and quantifiers directly."
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B40"]
+status:
+  scope: >-
+    Both bounds in Theorem 1. The Challenge has one intentional hole.
+    The solution has none. Counts in the paper's table are not claimed as separate results.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "covering_14_8_4"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI ChatGPT and Codex"
+      tool_setup: "Mathematical arguments, computational searches, Lean proof development and local testing. Python and C++ helped generate certificate data."
+      prompting_notes: "Eric Dwares selected and directed the work."
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: "Module port, explicit statement, build configuration, local audits and documentation."
+  notes: "Primarily AI-generated. This disclosure concerns the present work. See related_formalizations for the reused code."
+fidelity:
+  divergences: >-
+    The source permits repeated blocks. Removing duplicates preserves
+    coverage, so the minimum agrees with the Finset formulation. The proof verifies
+    sufficient search coverage via checked transitions and symmetries.
+    It does not formalize the paper's separate appendix argument,
+    certify exact orbit sizes or verify the supplement's programs.
+review:
+  status: "self-assessed"
+  notes: >-
+    Local Lean checks and axiom audits. No independent human review of the
+    formalization, priority determination or Palomar verification is claimed.
